@@ -1,0 +1,65 @@
+{
+  "format": "ADI-development-docs",
+  "version": "1.0-md-conversion",
+  "status": "FORMAT_CONVERSION_ONLY",
+  "items": [
+    {
+      "file": "ADI_Implementation_DAG_v1.0.json",
+      "sha256": "925259a69254353f82094c2e76f867e08269445f62290658efa5e562bf8cddc6",
+      "bytes": 14703
+    },
+    {
+      "file": "ADI_Master_Architecture_Execution_Spec_v1.0.md",
+      "sha256": "3c92111a384a5f270de62a79ec96be392f696012b29ba14457144fa86a82b3ba",
+      "bytes": 81136
+    },
+    {
+      "file": "ADI_T014_GUI_Live_Prompt_Spec_v0.2.md",
+      "sha256": "4505c8ea74aa545a6d8b5f904d4d67212cc08675ed995af1c085fca3cdfa8df9",
+      "bytes": 24828
+    },
+    {
+      "file": "ADI_T015_Project_Onboarding_Import_Adoption_Spec_v0.1.md",
+      "sha256": "3699a0e889da0035c63c9a5ecf1fa3ff9d7d2df2886922227a440f0ebcd02013",
+      "bytes": 21119
+    },
+    {
+      "file": "ADI_Traceability_v1.0.csv",
+      "sha256": "f6e057beb5ba1cb1666a0902f1ecf7113209fb95b178d5dea24bbdcdf8f9ffe6",
+      "bytes": 23141
+    },
+    {
+      "file": "README.md",
+      "sha256": "ae175262282bc36f513684529248957e8d8a3aa9a4e52957aeb7a98c41ba6690",
+      "bytes": 3156
+    }
+  ],
+  "validation": [
+    {
+      "name": "ADI_Master_Architecture_Execution_Spec_v1.0.md",
+      "bytes": 81136,
+      "tables": 21,
+      "headers": 81,
+      "source_bytes": 91937
+    },
+    {
+      "name": "ADI_T014_GUI_Live_Prompt_Spec_v0.2.md",
+      "bytes": 24828,
+      "tables": 5,
+      "headers": 25,
+      "source_bytes": 27367
+    },
+    {
+      "name": "ADI_T015_Project_Onboarding_Import_Adoption_Spec_v0.1.md",
+      "bytes": 21119,
+      "tables": 4,
+      "headers": 21,
+      "source_bytes": 23454
+    },
+    {
+      "dag_nodes": 49,
+      "csv_entries": 201,
+      "table_rows_total": 503
+    }
+  ]
+}
