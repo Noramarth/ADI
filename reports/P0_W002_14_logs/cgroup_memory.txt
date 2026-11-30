@@ -1,0 +1,12 @@
+=== cgroup memory before ===
+/sys/fs/cgroup/memory.max
+8589934592
+/sys/fs/cgroup/memory.current
+16797696
+/sys/fs/cgroup/memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0

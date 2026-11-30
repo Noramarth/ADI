@@ -216,7 +216,7 @@ Interfața este utilizabilă complet cu tastatura, oferă focus vizibil, contras
 | GUI-12 | Restartul între dispatch și confirmare nu duce la reemitere duplicată. |
 | GUI-13 | Schimbarea generației sesiunii nu poate livra mesajul destinatarului greșit. |
 | GUI-14 | Lipsa suportului live este indicată onest, cu fallback explicit. |
-| GUI-15 | UI read-only și încercările de API fără autoritate sunt refuzate de backend. |
+| GUI-15 | În modul read-only, citirile autorizate funcționează; mutațiile din UI sau direct prin API fără autoritate sunt refuzate de backend. |
 | GUI-16 | Niciun secret de autentificare Codex/ADI nu ajunge în transcript/export. |
 | GUI-17 | Quota insuficientă nu declanșează acces la servicii facturabile. |
 | GUI-18 | Stările GEC, PCR și IID sunt vizibile și semantic distincte. |
@@ -277,8 +277,8 @@ Prototipul GUI va include de la început un wizard simulat pentru creare/import/
 
 - [Gas City Dashboard: LiveSessionPeek](https://github.com/gastownhall/gascity/blob/main/internal/api/dashboardspa/web/frontend/src/components/LiveSessionPeek.tsx)
 
-# Text propus pentru adoptare
+# Textul adoptat (formulare inițială păstrată)
 
 **ADI-T014:** ADI va furniza un GUI desktop-first, local-first, ca interfață operațională principală, fără dependență de utilizarea unei console pentru fluxurile normale de lucru. GUI-ul va oferi vizibilitate asupra proiectelor, sesiunilor, taskurilor, dependențelor, dovezilor, Git, costurilor, incidentelor și deciziilor. Operatorul va putea trimite instrucțiuni *în timpul execuției* prin mecanisme native de steering negociate și verificate, fără oprire sau restart necerut. Revizia obiectivelor persistente va fi separată și versionată. Toate operațiunile vor avea identitate, autoritate, jurnal și stări de livrare verificabile. Interfața nu va confunda un mesaj înregistrat, livrat, observat sau executat și nu va ocoli politicile de securitate, acceptare ori cost. GUI-ul va fi specificat și prototipat înaintea implementării autonome și validat independent în pilot.
 
-*Document de arhitectură propus. Adoptarea ADI-T014 și autorizarea implementării sunt decizii distincte.*
+*ADI-T014 v0.2 este ADOPTATĂ; implementarea rămâne supusă gates-urilor separate ale Masterului.*

@@ -37,3 +37,7 @@ docs/adi/
 ## Non-normative formatting note
 
 The original LaTeX sources and PDF remain historical/rendering artifacts. The Markdown conversion turns tabular environments into GitHub-flavored Markdown tables and the original TikZ process chart into an equivalent Mermaid diagram. Normative wording has not been intentionally changed. Review the conversion diff before design freeze.
+
+## P0-R1 candidate overlay (NOT ACCEPTED)
+
+Files in this bundle propose repairs to the P0 audit findings, without changing the adoption status of T015 or authorizing P1. The original ADI-MASTER-v1.0 remains in `ARCHITECTURE_FREEZE_REVIEW`. Reaudit hashes and cross-file consistency after controlled installation. More host/baseline evidence and explicit T015 adoption are required. See `P0_R1_DECISION_AND_NEXT_STEPS.md` in the bundle root.

@@ -1,0 +1,18 @@
+ADI P0 / W002.14 — MEMORY-GUARDED CMDGC RETRY
+source_commit=6dce31bbb68e31a95482815050a0ace951be47ce
+previous_failure=/opt/go/pkg/tool/linux_amd64/compile: signal: killed
+previous_container_memory_limit=4GiB
+retry_container_memory_limit=8GiB
+network=none; rootfs=ro; candidate=ro; modules=ro; capabilities=none; no Codex; no AI credits
+P0_OPEN=YES; BASELINE_FREEZE=NO; P1_AUTHORIZATION=NO
+=== PRECHECK ===
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       6.4Gi       3.4Gi        32Mi        21Gi        24Gi
+Swap:           59Gi       2.0Gi        57Gi
+HOST_MemTotal_GiB=31.17
+HOST_MemAvailable_GiB=24.80
+MEMORY_PREFLIGHT=PASS
+PREFLIGHT=PASS
+=== OFFLINE ISOLATED TESTS (cmd/gc ONLY) ===
+CONTAINER_GO=go version go1.27.4 linux/amd64
+CONTAINER_SECURITY=PASS

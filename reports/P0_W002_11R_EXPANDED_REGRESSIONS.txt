@@ -1,0 +1,106 @@
+ADI P0 / W002.11R — MOUNT-AWARE OFFLINE ROOTLESS REGRESSIONS
+pinned_commit=6dce31bbb68e31a95482815050a0ace951be47ce
+candidate=/home/noramarth/projects/adi/.p0/candidates/w0028-research
+network=none; container_rootfs=read-only; candidate=read-only; module_cache=read-only
+host_home=not_mounted; docker_socket=not_mounted; capabilities=none
+paid_ai_credits=none; Codex=not_invoked; no_baseline_freeze; no_P1_authorization
+
+=== PREFLIGHT ===
+PREFLIGHT=PASS
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb2       857G  568G  246G  70% /
+
+=== CONTAINER SECURITY PROBE ===
+  PASS: userns keep-id UID
+  PASS: host home absent
+  PASS: Docker socket absent
+  PASS: mount /=ro
+  PASS: mount /src=ro
+  PASS: mount /opt/go=ro
+  PASS: mount /gomod=ro
+  PASS: mount /go-work=rw
+  PASS: mount /go-cache=rw
+  PASS: Go GOTMPDIR is isolated
+  PASS: write/remove on /go-work
+  PASS: write/remove on /go-cache
+CONTAINER_ISOLATION=PASS
+
+=== SUITE ACP_STARTUP: ./internal/runtime/acp ===
+  FAIL      TestStartupBlockedHandshakeWrite
+  FAIL      TestStartupHandshakeCancellationDisarmedOnSuccess
+  EXPECTED=2 PASSED=0 SKIPPED=0 FAILED=6 JSON_ERRORS=0 PACKAGE_PASS=False
+SUITE_RESULT=FAIL_OR_BLOCKED suite=ACP_STARTUP go_exit=1 evidence_exit=1
+1104c46c530950c945d8c9bdfe148f593bf51037edab8718ab6c7578ef210083  reports/P0_W002_11R_logs/ACP_STARTUP.jsonl
+
+=== SUITE CLAUDE_APPROVAL_GUARD: ./internal/runtime/tmux ===
+  PASS      TestNudgeNowRefusesPromptThatAppearsUnderTheNudgeLock
+  PASS      TestNudgeNowRefusesEnterWhenPromptAppearsAfterThePaste
+  PASS      TestSubmitEnterAndConfirmStopsAtPendingPrompt
+  PASS      TestNudgeNowRefusesWrappedPermissionQuestion
+  EXPECTED=4 PASSED=4 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=True
+SUITE_RESULT=PASS suite=CLAUDE_APPROVAL_GUARD
+9dad8ccc5819414109da94fd1a25795eb524ae76421118a7e0aa2cfbd95767dd  reports/P0_W002_11R_logs/CLAUDE_APPROVAL_GUARD.jsonl
+
+=== SUITE BEADS_ATOMIC_CLOSE: ./internal/beads ===
+  PASS      TestFileStoreAtomicCloserConformance
+  PASS      TestFileStoreAtomicCloseFencesAcrossInstances
+  PASS      TestSQLiteStoreAtomicCloseRefusedOnLayoutWithoutRevisionColumn
+  PASS      TestSQLiteStoreAtomicCloseFencesAcrossConnections
+  EXPECTED=4 PASSED=4 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=True
+SUITE_RESULT=PASS suite=BEADS_ATOMIC_CLOSE
+910e41eddb57ac7f2d4dfc449959cbab1ab5731c9e8c0dbe3001ff037b48ba45  reports/P0_W002_11R_logs/BEADS_ATOMIC_CLOSE.jsonl
+
+=== SUITE SESSION_FENCING: ./internal/session ===
+  PASS      TestKillPendingMetadata
+  PASS      TestManagerRefusesKillFencedSession
+  PASS      TestStartAndRollbackHoldMutationLockAcrossReadAndWrite
+  EXPECTED=3 PASSED=3 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=True
+SUITE_RESULT=PASS suite=SESSION_FENCING
+6251a2c75a298dba9c2d3ee1f2c8372b03bb9d0432e321d121aa5a9c7b0a834b  reports/P0_W002_11R_logs/SESSION_FENCING.jsonl
+
+=== SUITE DOLT_ORPHAN_INTEGRITY: ./internal/doltorphan ===
+  PASS      TestSweep_KeepMarkersAndFailClosedLsofScanCompose
+  PASS      TestSweep_HomeShapedTreeIsNeverACandidate
+  PASS      TestSweep_SiblingStoresNeverWidenToContainer
+  EXPECTED=3 PASSED=3 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=True
+SUITE_RESULT=PASS suite=DOLT_ORPHAN_INTEGRITY
+53ef3f6254f4821b79dc95db6e29677e5fb1b42edfc07de7b2e1abdedc898010  reports/P0_W002_11R_logs/DOLT_ORPHAN_INTEGRITY.jsonl
+
+=== SUITE GC_ROUTE_AND_KILL: ./cmd/gc ===
+  NOT_RUN   TestRouteRecoveryLeavesAFencedGraphStepAlone
+  NOT_RUN   TestRouteRecoveryKeepsARouteStampedAfterItsLiveRead
+  NOT_RUN   TestRouteRecoveryLostRaceIsNotCountedAsARestore
+  NOT_RUN   TestRouteRecoveryFallsBackToTheBatchWriteWhenTheCASIsUnsupported
+  NOT_RUN   TestCmdSessionKill_RecordsKillIntentBeforeStoppingRuntime
+  NOT_RUN   TestCmdSessionKill_StopFailureRestoresRow
+  EXPECTED=6 PASSED=0 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=False
+SUITE_RESULT=FAIL_OR_BLOCKED suite=GC_ROUTE_AND_KILL go_exit=1 evidence_exit=1
+=== STDERR TAIL ===
+go: downloading github.com/spf13/cobra v1.10.2
+go: downloading github.com/rogpeppe/go-internal v1.14.1
+go: downloading github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
+go: downloading pgregory.net/rapid v1.2.0
+go: downloading github.com/shirou/gopsutil/v4 v4.26.5
+go: downloading github.com/oapi-codegen/runtime v1.4.0
+go: downloading github.com/danielgtaylor/huma/v2 v2.37.3
+go: downloading github.com/invopop/jsonschema v0.14.0
+go: downloading github.com/Masterminds/semver/v3 v3.4.0
+go: downloading k8s.io/api v0.35.2
+go: downloading k8s.io/apimachinery v0.35.2
+go: downloading k8s.io/client-go v0.35.2
+go: downloading github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
+go: downloading github.com/pb33f/libopenapi v0.36.1
+go: downloading github.com/pb33f/libopenapi-validator v0.13.4
+go: downloading github.com/go-jose/go-jose/v4 v4.1.6
+go: downloading github.com/golang-jwt/jwt/v5 v5.3.0
+387d20d02388eb914c079f4f68e6e21b81e0cae1aef355712f5547b0b2fb514c  reports/P0_W002_11R_logs/GC_ROUTE_AND_KILL.jsonl
+
+=== INTEGRITY / FINAL VERDICT ===
+RESEARCH_SOURCE_INTEGRITY=PASS
+CANDIDATE_SOURCE_INTEGRITY=PASS
+SUITES_TOTAL=6 SUITES_FAILED_OR_BLOCKED=2
+914M	/home/noramarth/projects/adi/.p0/test-cache/w0029-modules
+759M	/home/noramarth/projects/adi/.p0/test-cache/w00210-go-cache
+4.0K	/home/noramarth/projects/adi/.p0/test-cache/w00210-go-work
+NO_BASELINE_FREEZE; NO_P1_AUTHORIZATION
+RESULT=SELECTED_TESTS_NOT_ALL_VERIFIED; INSPECT JSON LOGS

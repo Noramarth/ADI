@@ -1,0 +1,124 @@
+ADI P0 / W002.12 — ACP FIXTURE + CMDGC DEPENDENCY RETRY
+research_pin=6dce31bbb68e31a95482815050a0ace951be47ce
+candidate=/home/noramarth/projects/adi/.p0/candidates/w0028-research
+test_network=none; rootfs=read-only; source=read-only; module_cache=read-only
+host_home=not_mounted; docker_socket=not_mounted; capabilities=none
+public_prep_opt_in=1; no_codex; no_paid_AI; no_baseline_freeze; no_P1_authorization
+
+PREFLIGHT=PASS
+
+=== ACTUAL PREVIOUS ACP FAILURE EVIDENCE ===
+PREVIOUS_ACP_FAILED_TESTS=TestStartupBlockedHandshakeWrite/cancel, TestStartupBlockedHandshakeWrite/same-provider-stop, TestStartupBlockedHandshakeWrite/cross-provider-deadline, TestStartupBlockedHandshakeWrite/configured-deadline, TestStartupBlockedHandshakeWrite, TestStartupHandshakeCancellationDisarmedOnSuccess
+  ACP_LOG: === RUN   TestStartupBlockedHandshakeWrite
+  ACP_LOG: === RUN   TestStartupBlockedHandshakeWrite/cancel
+  ACP_LOG: startup_test.go:130: acp handshake for "gc-acp-test-1": connection closed during initialize
+  ACP_LOG: sh: exec: line 0: python3: not found
+  ACP_LOG: --- FAIL: TestStartupBlockedHandshakeWrite/cancel (0.00s)
+  ACP_LOG: === RUN   TestStartupBlockedHandshakeWrite/same-provider-stop
+  ACP_LOG: startup_test.go:130: acp handshake for "gc-acp-test-2": connection closed during initialize
+  ACP_LOG: sh: exec: line 0: python3: not found
+  ACP_LOG: --- FAIL: TestStartupBlockedHandshakeWrite/same-provider-stop (0.00s)
+  ACP_LOG: === RUN   TestStartupBlockedHandshakeWrite/cross-provider-deadline
+  ACP_LOG: startup_test.go:130: acp handshake for "gc-acp-test-3": connection closed during initialize
+  ACP_LOG: sh: exec: line 0: python3: not found
+  ACP_LOG: --- FAIL: TestStartupBlockedHandshakeWrite/cross-provider-deadline (0.00s)
+  ACP_LOG: === RUN   TestStartupBlockedHandshakeWrite/configured-deadline
+  ACP_LOG: startup_test.go:108: Start error = acp handshake for "gc-acp-test-4": sending initialize: write: write |1: file already closed
+  ACP_LOG: sh: exec: line 0: python3: not found
+  ACP_LOG: startup_test.go:130: acp handshake for "gc-acp-test-4": connection closed during initialize
+  ACP_LOG: sh: exec: line 0: python3: not found
+  ACP_LOG: --- FAIL: TestStartupBlockedHandshakeWrite/configured-deadline (0.00s)
+  ACP_LOG: --- FAIL: TestStartupBlockedHandshakeWrite (0.01s)
+  ACP_LOG: === RUN   TestStartupHandshakeCancellationDisarmedOnSuccess
+  ACP_LOG: startup_test.go:151: acp handshake for "gc-acp-test-5": connection closed during initialize
+  ACP_LOG: sh: exec: line 0: python3: not found
+  ACP_LOG: --- FAIL: TestStartupHandshakeCancellationDisarmedOnSuccess (0.00s)
+=== PYTHON3 FIXTURE RUNTIME ===
+Building local Alpine+Python3 test fixture image (public package retrieval only).
+STEP 1/2: FROM docker.io/library/alpine@sha256:644c1ad8fc45cc581ab1b5ea7ec1bebc9b037fd4801ad697ca124deb3f9c9332
+STEP 2/2: RUN apk add --no-cache python3
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_CHOWN: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_DAC_OVERRIDE: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_FOWNER: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_FSETID: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_KILL: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_NET_BIND_SERVICE: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_SETFCAP: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_SETGID: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_SETPCAP: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_SETUID: operation not permitted"
+time="2026-11-28T21:47:33+02:00" level=warning msg="can't raise ambient capability CAP_SYS_CHROOT: operation not permitted"
+( 1/17) Installing libexpat (2.11.0-r0)
+( 2/17) Installing libbz2 (1.0.8-r6)
+( 3/17) Installing libffi (3.8.2-r0)
+( 4/17) Installing gdbm (1.26-r0)
+( 5/17) Installing xz-libs (5.8.4-r0)
+( 6/17) Installing libgcc (15.2.0-r2)
+( 7/17) Installing libstdc++ (15.2.0-r2)
+( 8/17) Installing mpdecimal (4.0.1-r0)
+( 9/17) Installing ncurses-terminfo-base (6.5_p20251123-r0)
+(10/17) Installing libncursesw (6.5_p20251123-r0)
+(11/17) Installing libpanelw (6.5_p20251123-r0)
+(12/17) Installing readline (8.3.1-r0)
+(13/17) Installing sqlite-libs (3.53.4-r0)
+(14/17) Installing python3 (3.12.16-r0)
+(15/17) Installing python3-pycache-pyc0 (3.12.16-r0)
+(16/17) Installing pyc (3.12.16-r0)
+(17/17) Installing python3-pyc (3.12.16-r0)
+Executing busybox-1.37.0-r30.trigger
+OK: 47.1 MiB in 33 packages
+COMMIT localhost/adi-w00212-python3:alpine-pinned
+--> 1dc5d25da769
+Successfully tagged localhost/adi-w00212-python3:alpine-pinned
+1dc5d25da7696ac87eadb85254fef315e67a88344233de2baa7031fbe0053899
+Python 3.12.16
+PYTHON_RUNTIME_PROBE=PASS; NETWORK=NONE; NO_CREDENTIALS_MOUNTED
+RUNTIME_IMAGE_ID=1dc5d25da7696ac87eadb85254fef315e67a88344233de2baa7031fbe0053899
+
+=== OFFLINE CMD/GC MODULE PROBE ===
+CMDGC_DEPENDENCIES=INCOMPLETE (offline check)
+go: downloading k8s.io/api v0.35.2
+go: downloading k8s.io/apimachinery v0.35.2
+go: downloading k8s.io/client-go v0.35.2
+go: downloading github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
+go: downloading github.com/danielgtaylor/huma/v2 v2.37.3
+go: downloading github.com/pb33f/libopenapi v0.36.1
+go: downloading github.com/pb33f/libopenapi-validator v0.13.4
+go: downloading github.com/go-jose/go-jose/v4 v4.1.6
+go: downloading github.com/golang-jwt/jwt/v5 v5.3.0
+go: can't load test package: internal/api/city_scope.go:8:2: mkdir /gomod/cache/download/github.com/danielgtaylor: read-only file system
+
+=== PUBLIC GO DEPENDENCY PREP (NETWORKED, NO TESTS) ===
+GO_MODULE_PREP=PASS
+=== POST-PREP OFFLINE PROBE ===
+CMDGC_DEPENDENCIES=OFFLINE_READY
+
+=== ISOLATED TARGETED TEST RETRIES ===
+
+=== RETRY SUITE ACP_STARTUP (./internal/runtime/acp) ===
+  PASS     TestStartupBlockedHandshakeWrite
+  PASS     TestStartupHandshakeCancellationDisarmedOnSuccess
+  EXPECTED=2 PASSED=2 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=True PACKAGE_FAIL=False
+SUITE_RESULT=PASS suite=ACP_STARTUP
+9a73d17d6388b3c7339c1a019597e398358dddb2946f8ceba6bd1037522efd3f  reports/P0_W002_12_logs/ACP_STARTUP.jsonl
+
+=== RETRY SUITE GC_ROUTE_AND_KILL (./cmd/gc) ===
+  NOT_RUN  TestRouteRecoveryLeavesAFencedGraphStepAlone
+  NOT_RUN  TestRouteRecoveryKeepsARouteStampedAfterItsLiveRead
+  NOT_RUN  TestRouteRecoveryLostRaceIsNotCountedAsARestore
+  NOT_RUN  TestRouteRecoveryFallsBackToTheBatchWriteWhenTheCASIsUnsupported
+  NOT_RUN  TestCmdSessionKill_RecordsKillIntentBeforeStoppingRuntime
+  NOT_RUN  TestCmdSessionKill_StopFailureRestoresRow
+  EXPECTED=6 PASSED=0 SKIPPED=0 FAILED=0 JSON_ERRORS=0 PACKAGE_PASS=False PACKAGE_FAIL=True
+SUITE_RESULT=FAIL_OR_BLOCKED suite=GC_ROUTE_AND_KILL go_exit=1 validator_exit=1
+=== STDERR TAIL ===
+=== GO JSON ERROR HINTS ===
+   FAIL	github.com/gastownhall/gascity/cmd/gc [build failed]
+29cf3a4b3dfa2f142e90a896c186dd8d2a7eeac19037b57ae33cd21de5f9ac9f  reports/P0_W002_12_logs/GC_ROUTE_AND_KILL.jsonl
+
+=== FINAL SOURCE INTEGRITY ===
+RESEARCH_INTEGRITY=PASS
+CANDIDATE_INTEGRITY=PASS
+SUITES_RETRIED=2 SUITES_FAILED_OR_BLOCKED=1
+NO_BASELINE_FREEZE; NO_P1_AUTHORIZATION
+RESULT=TARGETED_REVIEW_STILL_BLOCKED; INSPECT NEW JSON LOGS

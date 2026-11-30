@@ -1,0 +1,14 @@
+ADI P0 / W002.11 — EXPANDED OFFLINE ROOTLESS REGRESSIONS
+pinned_commit=6dce31bbb68e31a95482815050a0ace951be47ce
+candidate=/home/noramarth/projects/adi/.p0/candidates/w0028-research
+network=none; container_rootfs=read-only; candidate=read-only; module_cache=read-only
+host_home=not_mounted; docker_socket=not_mounted; capabilities=none
+paid_ai_credits=none; Codex=not_invoked; no_baseline_freeze; no_P1_authorization
+
+=== PREFLIGHT ===
+PREFLIGHT=PASS
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb2       857G  568G  246G  70% /
+
+=== CONTAINER SECURITY PROBE ===
+BLOCKED: container security probe failed

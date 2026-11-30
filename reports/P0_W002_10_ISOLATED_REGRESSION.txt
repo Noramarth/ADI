@@ -1,0 +1,95 @@
+ADI P0 / W002.10 — DISK-BACKED ROOTLESS REGRESSION RETRY
+research_pin=6dce31bbb68e31a95482815050a0ace951be47ce
+candidate=/home/noramarth/projects/adi/.p0/candidates/w0028-research
+image=docker.io/library/alpine@sha256:644c1ad8fc45cc581ab1b5ea7ec1bebc9b037fd4801ad697ca124deb3f9c9332
+worker_network=none
+source_mount=read-only
+worker_rootfs=read-only
+worker_capabilities=none
+host_home_mounted=no
+docker_socket_mounted=no
+codex_invoked=no
+public_dependency_fetch=disabled
+go_build_temp=disk-backed_ADI_only
+go_build_cache=disk-backed_ADI_only
+baseline_freeze=no
+p1_authorization=no
+
+=== PREFLIGHT ===
+PREFLIGHT=PASS
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb2       857G  568G  246G  70% /
+
+=== ISOLATED TESTS — NO NETWORK, NO GO DOWNLOADS ===
+=== ISOLATION AND BUILD DIRECTORY PROBE ===
+go version go1.27.4 linux/amd64
+PROBE=PASS; NETWORK=NONE; HOME=HIDDEN; DOCKER_SOCKET=HIDDEN
+
+=== TEST PACKAGE ./internal/runtime/acp ===
+=== RUN   TestIsPipeWriteError
+=== RUN   TestIsPipeWriteError/io.ErrClosedPipe
+=== RUN   TestIsPipeWriteError/EPIPE
+=== RUN   TestIsPipeWriteError/os.ErrClosed
+=== RUN   TestIsPipeWriteError/wrapped_os.ErrClosed_from_a_closed_os.File_pipe
+=== RUN   TestIsPipeWriteError/wrapped_EPIPE
+=== RUN   TestIsPipeWriteError/unrelated_error
+=== RUN   TestIsPipeWriteError/nil
+--- PASS: TestIsPipeWriteError (0.00s)
+    --- PASS: TestIsPipeWriteError/io.ErrClosedPipe (0.00s)
+    --- PASS: TestIsPipeWriteError/EPIPE (0.00s)
+    --- PASS: TestIsPipeWriteError/os.ErrClosed (0.00s)
+    --- PASS: TestIsPipeWriteError/wrapped_os.ErrClosed_from_a_closed_os.File_pipe (0.00s)
+    --- PASS: TestIsPipeWriteError/wrapped_EPIPE (0.00s)
+    --- PASS: TestIsPipeWriteError/unrelated_error (0.00s)
+    --- PASS: TestIsPipeWriteError/nil (0.00s)
+=== RUN   TestNudge_ReturnsNilWhenStdinAlreadyClosedByWait
+acp: nudge to "gc-acp-test-1" skipped (agent exiting): write: write |1: file already closed
+--- PASS: TestNudge_ReturnsNilWhenStdinAlreadyClosedByWait (0.00s)
+PASS
+ok  	github.com/gastownhall/gascity/internal/runtime/acp	0.002s
+PACKAGE_RESULT=PASS package=./internal/runtime/acp
+
+=== TEST PACKAGE ./internal/runtime/tmux ===
+=== RUN   TestNewSessionKeepsSecretEnvOutOfArgv
+--- PASS: TestNewSessionKeepsSecretEnvOutOfArgv (0.00s)
+=== RUN   TestNewSessionFailsClosedWhenFileUnwritable
+--- PASS: TestNewSessionFailsClosedWhenFileUnwritable (0.00s)
+=== RUN   TestNoSecretEnvValueReachesAnyTmuxArgv
+--- PASS: TestNoSecretEnvValueReachesAnyTmuxArgv (0.00s)
+=== RUN   TestSetEnvironmentStagesSecretValue
+--- PASS: TestSetEnvironmentStagesSecretValue (0.00s)
+=== RUN   TestSetEnvironmentFailsClosedWhenFileUnwritable
+--- PASS: TestSetEnvironmentFailsClosedWhenFileUnwritable (0.00s)
+PASS
+ok  	github.com/gastownhall/gascity/internal/runtime/tmux	0.377s
+PACKAGE_RESULT=PASS package=./internal/runtime/tmux
+
+=== TEST PACKAGE ./internal/doltorphan ===
+=== RUN   TestSweep_LsofErrorFailsClosed
+--- PASS: TestSweep_LsofErrorFailsClosed (0.00s)
+=== RUN   TestSweep_LsofTimeoutFailsClosed
+--- PASS: TestSweep_LsofTimeoutFailsClosed (0.05s)
+=== RUN   TestSweep_LsofKilledBySignalFailsClosed
+--- PASS: TestSweep_LsofKilledBySignalFailsClosed (0.00s)
+=== RUN   TestSweep_LsofUnexpectedExitStatusFailsClosed
+--- PASS: TestSweep_LsofUnexpectedExitStatusFailsClosed (0.00s)
+=== RUN   TestSweep_LsofEmptyOutputFailsClosed
+=== RUN   TestSweep_LsofEmptyOutputFailsClosed/exit_0
+=== RUN   TestSweep_LsofEmptyOutputFailsClosed/exit_1
+--- PASS: TestSweep_LsofEmptyOutputFailsClosed (0.00s)
+    --- PASS: TestSweep_LsofEmptyOutputFailsClosed/exit_0 (0.00s)
+    --- PASS: TestSweep_LsofEmptyOutputFailsClosed/exit_1 (0.00s)
+PASS
+ok  	github.com/gastownhall/gascity/internal/doltorphan	0.057s
+PACKAGE_RESULT=PASS package=./internal/doltorphan
+
+=== POST-RUN INTEGRITY ===
+SOURCE_INTEGRITY=PASS
+FAILED_PACKAGES=0
+914M	/home/noramarth/projects/adi/.p0/test-cache/w0029-modules
+4.0K	/home/noramarth/projects/adi/.p0/test-cache/w00210-go-work
+509M	/home/noramarth/projects/adi/.p0/test-cache/w00210-go-cache
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb2       857G  568G  246G  70% /
+RESULT=GO_TEST_EXIT_ZERO; inspect for SKIP before certifying
+NO_BASELINE_FREEZE; NO_P1_AUTHORIZATION

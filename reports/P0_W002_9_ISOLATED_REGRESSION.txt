@@ -1,0 +1,445 @@
+ADI P0 / W002.9 — ROOTLESS ISOLATED REGRESSION EVIDENCE
+source_pin=6dce31bbb68e31a95482815050a0ace951be47ce
+image=docker.io/library/alpine@sha256:644c1ad8fc45cc581ab1b5ea7ec1bebc9b037fd4801ad697ca124deb3f9c9332
+worker_network=none
+worker_rootfs=read-only
+worker_capabilities=none
+host_home_mounted=no
+docker_socket_mounted=no
+codex_invoked=no
+public_dependency_fetch_opt_in=1
+baseline_freeze=no
+p1_authorization=no
+
+=== CONTAINER GO TOOLCHAIN AND ISOLATION PROBE ===
+go version go1.27.4 linux/amd64
+NETWORK=NONE ; HOME=HIDDEN ; DOCKER_SOCKET=HIDDEN
+CANDIDATE_READ_ONLY=PASS
+
+=== PUBLIC GO DEPENDENCIES: PREP ONLY ===
+Prep network: rootless slirp4netns, no secrets; only Go package metadata fetching.
+Tests are NEVER run in this networked step.
+go: downloading golang.org/x/sync v0.24.0
+go: downloading golang.org/x/sys v0.49.0
+go: downloading github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
+go: downloading github.com/steveyegge/beads v1.3.4
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading modernc.org/sqlite v1.50.1
+go: downloading github.com/BurntSushi/toml v1.6.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading go.opentelemetry.io/otel v1.47.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.21.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.45.0
+go: downloading go.opentelemetry.io/otel/log v1.47.0
+go: downloading go.opentelemetry.io/otel/metric v1.47.0
+go: downloading go.opentelemetry.io/otel/sdk/log v1.47.0
+go: downloading go.opentelemetry.io/otel/sdk v1.47.0
+go: downloading go.opentelemetry.io/otel/sdk/metric v1.47.0
+go: downloading golang.org/x/mod v0.41.0
+go: downloading github.com/go-sql-driver/mysql v1.10.0
+go: downloading github.com/gastownhall/gascity-packs v0.3.1-0.20261102001238-66897e7132c9
+go: downloading github.com/fsnotify/fsnotify v1.10.1
+go: downloading github.com/go-logr/logr v1.4.4
+go: downloading go.opentelemetry.io/otel/trace v1.47.0
+go: downloading go.opentelemetry.io/proto/otlp v1.11.0
+go: downloading google.golang.org/protobuf v1.36.11
+go: downloading filippo.io/edwards25519 v1.2.0
+go: downloading github.com/dolthub/dolt/go v0.40.5-0.20260806213044-796d07497741
+go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+go: downloading golang.org/x/term v0.47.0
+go: downloading github.com/go-logr/stdr v1.2.2
+go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/cenkalti/backoff/v5 v5.0.3
+go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0
+go: downloading google.golang.org/grpc v1.83.2
+go: downloading github.com/spf13/viper v1.21.0
+go: downloading github.com/dolthub/go-mysql-server v0.20.1-0.20260805191915-e5eafe0da809
+go: downloading gopkg.in/yaml.v2 v2.4.0
+go: downloading github.com/dolthub/fslock v0.0.5
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260803160001-6ac0973c030d
+go: downloading google.golang.org/genproto v0.0.0-20260128011058-8636f8732409
+go: downloading golang.org/x/net v0.62.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260803160001-6ac0973c030d
+go: downloading github.com/go-viper/mapstructure/v2 v2.4.0
+go: downloading github.com/sagikazarmark/locafero v0.11.0
+go: downloading github.com/spf13/afero v1.15.0
+go: downloading github.com/spf13/cast v1.10.0
+go: downloading github.com/spf13/pflag v1.0.10
+go: downloading modernc.org/libc v1.72.3
+go: downloading github.com/edsrzf/mmap-go v1.2.0
+go: downloading github.com/sourcegraph/conc v0.3.1-0.20240121214520-5f936abd7ae8
+go: downloading golang.org/x/text v0.43.0
+go: downloading github.com/subosito/gotenv v1.6.0
+go: downloading github.com/pelletier/go-toml/v2 v2.2.4
+go: downloading go.yaml.in/yaml/v3 v3.0.5
+go: downloading github.com/cockroachdb/apd/v3 v3.2.3
+go: downloading github.com/dolthub/vitess v0.0.0-20260728212736-0542037326d7
+go: downloading github.com/hashicorp/golang-lru v1.0.2
+go: downloading github.com/sirupsen/logrus v1.9.4
+go: downloading gopkg.in/src-d/go-errors.v1 v1.0.0
+go: downloading github.com/dustin/go-humanize v1.0.1
+go: downloading modernc.org/mathutil v1.7.1
+go: downloading modernc.org/memory v1.11.0
+go: downloading github.com/olebedev/when v1.1.0
+go: downloading golang.org/x/tools v0.51.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+go: downloading github.com/AlekSi/pointer v1.0.0
+PUBLIC_DEPENDENCY_PREP=PASS
+
+=== ISOLATED TESTS: NETWORK DISABLED ===
+=== RUN   TestIsPipeWriteError
+=== RUN   TestIsPipeWriteError/io.ErrClosedPipe
+=== RUN   TestIsPipeWriteError/EPIPE
+=== RUN   TestIsPipeWriteError/os.ErrClosed
+=== RUN   TestIsPipeWriteError/wrapped_os.ErrClosed_from_a_closed_os.File_pipe
+=== RUN   TestIsPipeWriteError/wrapped_EPIPE
+=== RUN   TestIsPipeWriteError/unrelated_error
+=== RUN   TestIsPipeWriteError/nil
+--- PASS: TestIsPipeWriteError (0.00s)
+    --- PASS: TestIsPipeWriteError/io.ErrClosedPipe (0.00s)
+    --- PASS: TestIsPipeWriteError/EPIPE (0.00s)
+    --- PASS: TestIsPipeWriteError/os.ErrClosed (0.00s)
+    --- PASS: TestIsPipeWriteError/wrapped_os.ErrClosed_from_a_closed_os.File_pipe (0.00s)
+    --- PASS: TestIsPipeWriteError/wrapped_EPIPE (0.00s)
+    --- PASS: TestIsPipeWriteError/unrelated_error (0.00s)
+    --- PASS: TestIsPipeWriteError/nil (0.00s)
+=== RUN   TestNudge_ReturnsNilWhenStdinAlreadyClosedByWait
+acp: nudge to "gc-acp-test-1" skipped (agent exiting): write: write |1: file already closed
+--- PASS: TestNudge_ReturnsNilWhenStdinAlreadyClosedByWait (0.00s)
+PASS
+ok  	github.com/gastownhall/gascity/internal/runtime/acp	0.002s
+# google.golang.org/grpc/balancer/base
+compile: writing output: write $WORK/b492/_pkg_.a: no space left on device
+google.golang.org/grpc/balancer/pickfirst/internal: write /tmp/go-build85444419/b494/importcfg: no space left on device
+google.golang.org/grpc/experimental/balancer/weight: write /tmp/go-build85444419/b495/importcfg: no space left on device
+google.golang.org/grpc/internal/grpclog: write /tmp/go-build85444419/b496/importcfg: no space left on device
+google.golang.org/protobuf/internal/encoding/json: write /tmp/go-build85444419/b499/importcfg: no space left on device
+google.golang.org/grpc/credentials/insecure: write /tmp/go-build85444419/b502/importcfg: no space left on device
+google.golang.org/grpc/internal/grpcutil: write /tmp/go-build85444419/b505/importcfg: no space left on device
+google.golang.org/grpc/internal/mem: write /tmp/go-build85444419/b507/importcfg: no space left on device
+google.golang.org/grpc/internal/backoff: write /tmp/go-build85444419/b509/importcfg: no space left on device
+google.golang.org/grpc/internal/balancerload: write /tmp/go-build85444419/b511/importcfg: no space left on device
+google.golang.org/protobuf/types/known/durationpb: write /tmp/go-build85444419/b514/importcfg: no space left on device
+google.golang.org/protobuf/types/known/timestamppb: write /tmp/go-build85444419/b515/importcfg: no space left on device
+google.golang.org/grpc/internal/buffer: write /tmp/go-build85444419/b517/importcfg: no space left on device
+google.golang.org/grpc/internal/idle: write /tmp/go-build85444419/b518/importcfg: no space left on device
+google.golang.org/grpc/internal/metadata: write /tmp/go-build85444419/b519/importcfg: no space left on device
+google.golang.org/grpc/internal/serviceconfig: write /tmp/go-build85444419/b521/importcfg: no space left on device
+google.golang.org/grpc/internal/proxyattributes: write /tmp/go-build85444419/b523/importcfg: no space left on device
+golang.org/x/text/unicode/bidi: write /tmp/go-build85444419/b529/importcfg: no space left on device
+golang.org/x/net/http2/hpack: write /tmp/go-build85444419/b530/importcfg: no space left on device
+golang.org/x/net/internal/httpsfv: write /tmp/go-build85444419/b532/importcfg: no space left on device
+google.golang.org/grpc/internal/stats: write /tmp/go-build85444419/b533/importcfg: no space left on device
+google.golang.org/grpc/internal/syscall: write /tmp/go-build85444419/b534/importcfg: no space left on device
+google.golang.org/grpc/internal/transport/networktype: write /tmp/go-build85444419/b536/importcfg: no space left on device
+google.golang.org/grpc/keepalive: write /tmp/go-build85444419/b538/importcfg: no space left on device
+google.golang.org/grpc/peer: write /tmp/go-build85444419/b539/importcfg: no space left on device
+google.golang.org/grpc/tap: write /tmp/go-build85444419/b540/importcfg: no space left on device
+net/http/httputil: write /tmp/go-build85444419/b541/importcfg: no space left on device
+google.golang.org/grpc/internal/resolver/passthrough: write /tmp/go-build85444419/b542/importcfg: no space left on device
+google.golang.org/grpc/balancer/grpclb/state: write /tmp/go-build85444419/b546/importcfg: no space left on device
+google.golang.org/grpc/internal/resolver/dns/internal: write /tmp/go-build85444419/b547/importcfg: no space left on device
+google.golang.org/protobuf/types/known/fieldmaskpb: write /tmp/go-build85444419/b549/importcfg: no space left on device
+google.golang.org/protobuf/types/known/wrapperspb: write /tmp/go-build85444419/b551/importcfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal: write /tmp/go-build85444419/b553/importcfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/x: write /tmp/go-build85444419/b556/importcfg: no space left on device
+go.opentelemetry.io/proto/otlp/metrics/v1: write /tmp/go-build85444419/b557/importcfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/envconfig: write /tmp/go-build85444419/b559/importcfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/retry: write /tmp/go-build85444419/b560/importcfg: no space left on device
+go.opentelemetry.io/otel/sdk/metric/exemplar: write /tmp/go-build85444419/b562/importcfg: no space left on device
+go.opentelemetry.io/otel/sdk/metric/internal/finish: write /tmp/go-build85444419/b566/importcfg: no space left on device
+go.opentelemetry.io/otel/sdk/metric/metricdata: write /tmp/go-build85444419/b567/importcfg: no space left on device
+go.opentelemetry.io/otel/sdk/metric/internal/attrnorm: write /tmp/go-build85444419/b568/importcfg: no space left on device
+go.opentelemetry.io/otel/sdk/metric/internal/observ: write /tmp/go-build85444419/b569/importcfg: no space left on device
+go.opentelemetry.io/otel/semconv/v1.26.0: write /tmp/go-build85444419/b573/importcfg: no space left on device
+github.com/steveyegge/beads/internal/git: write /tmp/go-build85444419/b576/importcfg: no space left on device
+github.com/edsrzf/mmap-go: write /tmp/go-build85444419/b581/importcfg: no space left on device
+github.com/dolthub/dolt/go/libraries/utils/iohelp: write /tmp/go-build85444419/b582/importcfg: no space left on device
+github.com/dolthub/dolt/go/libraries/utils/lockutil: write /tmp/go-build85444419/b583/importcfg: no space left on device
+github.com/dolthub/dolt/go/libraries/utils/osutil: write /tmp/go-build85444419/b584/importcfg: no space left on device
+github.com/dolthub/fslock: write /tmp/go-build85444419/b585/importcfg: no space left on device
+gopkg.in/yaml.v2: write /tmp/go-build85444419/b586/importcfg: no space left on device
+github.com/steveyegge/beads/internal/fdhygiene: write /tmp/go-build85444419/b587/importcfg: no space left on device
+github.com/steveyegge/beads/internal/githooksenv: write /tmp/go-build85444419/b588/importcfg: no space left on device
+github.com/steveyegge/beads/internal/gittraceenv: write /tmp/go-build85444419/b589/importcfg: no space left on device
+github.com/steveyegge/beads/internal/lockfile: write /tmp/go-build85444419/b590/importcfg: no space left on device
+github.com/steveyegge/beads/internal/doltremote: write /tmp/go-build85444419/b592/importcfg: no space left on device
+github.com/cenkalti/backoff/v4: write /tmp/go-build85444419/b595/importcfg: no space left on device
+github.com/steveyegge/beads/internal/creds: write /tmp/go-build85444419/b596/importcfg: no space left on device
+github.com/steveyegge/beads/internal/memoryapi: write /tmp/go-build85444419/b597/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storecounter: write /tmp/go-build85444419/b600/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storequerier: write /tmp/go-build85444419/b601/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storereader: write /tmp/go-build85444419/b602/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storereadycounter: write /tmp/go-build85444419/b603/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storestats: write /tmp/go-build85444419/b604/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storeversionreconciler: write /tmp/go-build85444419/b605/importcfg: no space left on device
+github.com/steveyegge/beads/internal/workapi/storeworkspaceconfig: write /tmp/go-build85444419/b606/importcfg: no space left on device
+golang.org/x/sync/singleflight: write /tmp/go-build85444419/b608/importcfg: no space left on device
+github.com/dustin/go-humanize: write /tmp/go-build85444419/b611/importcfg: no space left on device
+modernc.org/libc/uuid/uuid: write /tmp/go-build85444419/b612/importcfg: no space left on device
+github.com/remyoudompheng/bigfft: write /tmp/go-build85444419/b614/importcfg: no space left on device
+modernc.org/memory: write /tmp/go-build85444419/b615/importcfg: no space left on device
+modernc.org/libc/sys/types: write /tmp/go-build85444419/b616/importcfg: no space left on device
+modernc.org/sqlite/vtab: write /tmp/go-build85444419/b618/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/testpolicy/waiverclock: write /tmp/go-build85444419/b620/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/agent: write /tmp/go-build85444419/b622/importcfg: no space left on device
+# github.com/dolthub/vitess/go/vt/sqlparser
+compile: writing output: write $WORK/b309/_pkg_.a: no space left on device
+github.com/gastownhall/gascity/examples/bd: write /tmp/go-build85444419/b625/importcfg: no space left on device
+github.com/gastownhall/gascity/examples/bd/dolt: write /tmp/go-build85444419/b626/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/bootstrap/packs/core: write /tmp/go-build85444419/b627/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/gchome: write /tmp/go-build85444419/b630/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/remotesource: write /tmp/go-build85444419/b631/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/promptsafe: write /tmp/go-build85444419/b633/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/platform/livefile: write /tmp/go-build85444419/b638/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/pathdurability: write /tmp/go-build85444419/b639/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/pricing: write /tmp/go-build85444419/b640/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/runtime/programstatus: write /tmp/go-build85444419/b641/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/worker/builtin: write /tmp/go-build85444419/b642/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/execgrace: write /tmp/go-build85444419/b643/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/runtime/acp: write /tmp/go-build85444419/b644/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/nudgepoller: write /tmp/go-build85444419/b646/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/platform/localsocket: write /tmp/go-build85444419/b648/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/modelwindow: write /tmp/go-build85444419/b650/importcfg: no space left on device
+github.com/google/shlex: write /tmp/go-build85444419/b651/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/transcriptmeta: write /tmp/go-build85444419/b655/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/usage: write /tmp/go-build85444419/b656/importcfg: no space left on device
+github.com/gastownhall/gascity/test/tmuxtest: write /tmp/go-build85444419/b657/importcfg: no space left on device
+testing/iotest: write /tmp/go-build85444419/b659/importcfg: no space left on device
+github.com/gastownhall/gascity/internal/userscope: write /tmp/go-build85444419/b661/importcfg: no space left on device
+uuid: write /tmp/go-build85444419/b244/vet.cfg: no space left on device
+database/sql/driver: write /tmp/go-build85444419/b242/vet.cfg: no space left on device
+database/sql: write /tmp/go-build85444419/b241/vet.cfg: no space left on device
+encoding/csv: write /tmp/go-build85444419/b246/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/beadmeta: write /tmp/go-build85444419/b245/vet.cfg: no space left on device
+github.com/BurntSushi/toml/internal: write /tmp/go-build85444419/b249/vet.cfg: no space left on device
+github.com/BurntSushi/toml: write /tmp/go-build85444419/b248/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/types: write /tmp/go-build85444419/b253/vet.cfg: no space left on device
+log/slog/internal/buffer: write /tmp/go-build85444419/b258/vet.cfg: no space left on device
+log/slog: write /tmp/go-build85444419/b256/vet.cfg: no space left on device
+github.com/go-logr/logr: write /tmp/go-build85444419/b255/vet.cfg: no space left on device
+github.com/go-logr/logr/funcr: write /tmp/go-build85444419/b261/vet.cfg: no space left on device
+github.com/go-logr/stdr: write /tmp/go-build85444419/b260/vet.cfg: no space left on device
+go.opentelemetry.io/auto/sdk/internal/telemetry: write /tmp/go-build85444419/b263/vet.cfg: no space left on device
+go.opentelemetry.io/otel/attribute/internal: write /tmp/go-build85444419/b265/vet.cfg: no space left on device
+github.com/cespare/xxhash/v2: write /tmp/go-build85444419/b267/vet.cfg: no space left on device
+go.opentelemetry.io/otel/attribute/internal/xxhash: write /tmp/go-build85444419/b266/vet.cfg: no space left on device
+go.opentelemetry.io/otel/attribute: write /tmp/go-build85444419/b264/vet.cfg: no space left on device
+go.opentelemetry.io/otel/codes: write /tmp/go-build85444419/b268/vet.cfg: no space left on device
+go.opentelemetry.io/otel/semconv/v1.37.0: write /tmp/go-build85444419/b269/vet.cfg: no space left on device
+go.opentelemetry.io/otel/semconv/v1.43.0: write /tmp/go-build85444419/b271/vet.cfg: no space left on device
+go.opentelemetry.io/otel/trace/internal/telemetry: write /tmp/go-build85444419/b273/vet.cfg: no space left on device
+go.opentelemetry.io/otel/trace: write /tmp/go-build85444419/b270/vet.cfg: no space left on device
+go.opentelemetry.io/otel/trace/noop: write /tmp/go-build85444419/b274/vet.cfg: no space left on device
+go.opentelemetry.io/auto/sdk: write /tmp/go-build85444419/b262/vet.cfg: no space left on device
+go.opentelemetry.io/otel/internal/errorhandler: write /tmp/go-build85444419/b275/vet.cfg: no space left on device
+go.opentelemetry.io/otel/log: write /tmp/go-build85444419/b276/vet.cfg: no space left on device
+go.opentelemetry.io/otel/metric: write /tmp/go-build85444419/b278/vet.cfg: no space left on device
+go.opentelemetry.io/otel/internal/baggage: write /tmp/go-build85444419/b282/vet.cfg: no space left on device
+go.opentelemetry.io/otel/baggage: write /tmp/go-build85444419/b281/vet.cfg: no space left on device
+go.opentelemetry.io/otel/propagation: write /tmp/go-build85444419/b280/vet.cfg: no space left on device
+go.opentelemetry.io/otel/internal/global: write /tmp/go-build85444419/b259/vet.cfg: no space left on device
+go.opentelemetry.io/otel: write /tmp/go-build85444419/b254/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/hooks: write /tmp/go-build85444419/b252/vet.cfg: no space left on device
+github.com/steveyegge/beads/beadserrors: write /tmp/go-build85444419/b285/vet.cfg: no space left on device
+github.com/steveyegge/beads/issueops: write /tmp/go-build85444419/b284/vet.cfg: no space left on device
+github.com/steveyegge/beads/journalops: write /tmp/go-build85444419/b286/vet.cfg: no space left on device
+github.com/steveyegge/beads/memoryops: write /tmp/go-build85444419/b287/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage: write /tmp/go-build85444419/b251/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/backendnames: write /tmp/go-build85444419/b289/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/backends: write /tmp/go-build85444419/b288/vet.cfg: no space left on device
+github.com/steveyegge/beads/backend: write /tmp/go-build85444419/b250/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/debug: write /tmp/go-build85444419/b292/vet.cfg: no space left on device
+hash/adler32: write /tmp/go-build85444419/b296/vet.cfg: no space left on device
+compress/zlib: write /tmp/go-build85444419/b295/vet.cfg: no space left on device
+filippo.io/edwards25519/field: write /tmp/go-build85444419/b298/vet.cfg: no space left on device
+filippo.io/edwards25519: write /tmp/go-build85444419/b297/vet.cfg: no space left on device
+github.com/go-sql-driver/mysql: write /tmp/go-build85444419/b294/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/dberrors: write /tmp/go-build85444419/b293/vet.cfg: no space left on device
+github.com/google/uuid: write /tmp/go-build85444419/b300/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/depid: write /tmp/go-build85444419/b299/vet.cfg: no space left on device
+github.com/cockroachdb/apd/v3: write /tmp/go-build85444419/b303/vet.cfg: no space left on device
+github.com/dolthub/go-mysql-server/internal/similartext: write /tmp/go-build85444419/b304/vet.cfg: no space left on device
+github.com/dolthub/go-mysql-server/sql/encodings: write /tmp/go-build85444419/b305/vet.cfg: no space left on device
+golang.org/x/tools/container/intsets: write /tmp/go-build85444419/b307/vet.cfg: no space left on device
+github.com/dolthub/go-mysql-server/sql/sets: write /tmp/go-build85444419/b306/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/detrand: write /tmp/go-build85444419/b318/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/errors: write /tmp/go-build85444419/b317/vet.cfg: no space left on device
+google.golang.org/protobuf/encoding/protowire: write /tmp/go-build85444419/b316/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/pragma: write /tmp/go-build85444419/b319/vet.cfg: no space left on device
+google.golang.org/protobuf/reflect/protoreflect: write /tmp/go-build85444419/b315/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/descfmt: write /tmp/go-build85444419/b322/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/descopts: write /tmp/go-build85444419/b323/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/editiondefaults: write /tmp/go-build85444419/b324/vet.cfg: no space left on device
+go/token: write /tmp/go-build85444419/b119/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/strs: write /tmp/go-build85444419/b328/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/text: write /tmp/go-build85444419/b326/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/defval: write /tmp/go-build85444419/b325/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/messageset: write /tmp/go-build85444419/b329/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/genid: write /tmp/go-build85444419/b330/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/order: write /tmp/go-build85444419/b332/vet.cfg: no space left on device
+google.golang.org/protobuf/reflect/protoregistry: write /tmp/go-build85444419/b333/vet.cfg: no space left on device
+google.golang.org/protobuf/runtime/protoiface: write /tmp/go-build85444419/b334/vet.cfg: no space left on device
+google.golang.org/protobuf/proto: write /tmp/go-build85444419/b331/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/filedesc: write /tmp/go-build85444419/b321/vet.cfg: no space left on device
+google.golang.org/protobuf/encoding/prototext: write /tmp/go-build85444419/b337/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/tag: write /tmp/go-build85444419/b339/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/protolazy: write /tmp/go-build85444419/b340/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/impl: write /tmp/go-build85444419/b336/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/filetype: write /tmp/go-build85444419/b335/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/version: write /tmp/go-build85444419/b341/vet.cfg: no space left on device
+google.golang.org/protobuf/runtime/protoimpl: write /tmp/go-build85444419/b320/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/vttime: write /tmp/go-build85444419/b314/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/topodata: write /tmp/go-build85444419/b313/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/vtrpc: write /tmp/go-build85444419/b342/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/query: write /tmp/go-build85444419/b312/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/binlogdata: write /tmp/go-build85444419/b344/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/vtgate: write /tmp/go-build85444419/b343/vet.cfg: no space left on device
+google.golang.org/grpc/grpclog/internal: write /tmp/go-build85444419/b350/vet.cfg: no space left on device
+google.golang.org/grpc/grpclog: write /tmp/go-build85444419/b349/vet.cfg: no space left on device
+google.golang.org/grpc/connectivity: write /tmp/go-build85444419/b348/vet.cfg: no space left on device
+google.golang.org/grpc/internal: write /tmp/go-build85444419/b347/vet.cfg: no space left on device
+google.golang.org/grpc/codes: write /tmp/go-build85444419/b346/vet.cfg: no space left on device
+google.golang.org/protobuf/types/known/anypb: write /tmp/go-build85444419/b354/vet.cfg: no space left on device
+google.golang.org/genproto/googleapis/rpc/status: write /tmp/go-build85444419/b353/vet.cfg: no space left on device
+google.golang.org/protobuf/protoadapt: write /tmp/go-build85444419/b356/vet.cfg: no space left on device
+google.golang.org/grpc/internal/status: write /tmp/go-build85444419/b355/vet.cfg: no space left on device
+google.golang.org/grpc/status: write /tmp/go-build85444419/b352/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/vterrors: write /tmp/go-build85444419/b345/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/sqltypes: write /tmp/go-build85444419/b311/vet.cfg: no space left on device
+github.com/dolthub/go-mysql-server/sql/values: write /tmp/go-build85444419/b357/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/bucketpool: write /tmp/go-build85444419/b359/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/netutil: write /tmp/go-build85444419/b360/vet.cfg: no space left on device
+expvar: write /tmp/go-build85444419/b362/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/cache: write /tmp/go-build85444419/b364/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/sync2: write /tmp/go-build85444419/b363/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/log: write /tmp/go-build85444419/b365/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/stats: write /tmp/go-build85444419/b361/vet.cfg: no space left on device
+io/ioutil: write /tmp/go-build85444419/b367/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/tb: write /tmp/go-build85444419/b366/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/proto/replicationdata: write /tmp/go-build85444419/b368/vet.cfg: no space left on device
+github.com/dolthub/vitess/go/vt/vttls: write /tmp/go-build85444419/b369/vet.cfg: no space left on device
+os/signal: write /tmp/go-build85444419/b124/vet.cfg: no space left on device
+github.com/hashicorp/golang-lru/simplelru: write /tmp/go-build85444419/b371/vet.cfg: no space left on device
+github.com/hashicorp/golang-lru: write /tmp/go-build85444419/b370/vet.cfg: no space left on device
+github.com/sirupsen/logrus: write /tmp/go-build85444419/b372/vet.cfg: no space left on device
+golang.org/x/sync/errgroup: write /tmp/go-build85444419/b373/vet.cfg: no space left on device
+github.com/pkg/errors: write /tmp/go-build85444419/b375/vet.cfg: no space left on device
+gopkg.in/src-d/go-errors.v1: write /tmp/go-build85444419/b374/vet.cfg: no space left on device
+github.com/fsnotify/fsnotify/internal: write /tmp/go-build85444419/b379/vet.cfg: no space left on device
+github.com/fsnotify/fsnotify: write /tmp/go-build85444419/b378/vet.cfg: no space left on device
+github.com/go-viper/mapstructure/v2/internal/errors: write /tmp/go-build85444419/b381/vet.cfg: no space left on device
+github.com/go-viper/mapstructure/v2: write /tmp/go-build85444419/b380/vet.cfg: no space left on device
+github.com/sourcegraph/conc/panics: write /tmp/go-build85444419/b385/vet.cfg: no space left on device
+github.com/sourcegraph/conc: write /tmp/go-build85444419/b384/vet.cfg: no space left on device
+github.com/sourcegraph/conc/pool: write /tmp/go-build85444419/b383/vet.cfg: no space left on device
+github.com/spf13/afero/internal/common: write /tmp/go-build85444419/b387/vet.cfg: no space left on device
+github.com/spf13/afero/mem: write /tmp/go-build85444419/b388/vet.cfg: no space left on device
+golang.org/x/text/transform: write /tmp/go-build85444419/b390/vet.cfg: no space left on device
+golang.org/x/text/runes: write /tmp/go-build85444419/b389/vet.cfg: no space left on device
+golang.org/x/text/unicode/norm: write /tmp/go-build85444419/b391/vet.cfg: no space left on device
+github.com/spf13/afero: write /tmp/go-build85444419/b386/vet.cfg: no space left on device
+github.com/sagikazarmark/locafero: write /tmp/go-build85444419/b382/vet.cfg: no space left on device
+github.com/spf13/cast/internal: write /tmp/go-build85444419/b393/vet.cfg: no space left on device
+html: write /tmp/go-build85444419/b395/vet.cfg: no space left on device
+text/template/parse: write /tmp/go-build85444419/b397/vet.cfg: no space left on device
+text/template: write /tmp/go-build85444419/b396/vet.cfg: no space left on device
+html/template: write /tmp/go-build85444419/b394/vet.cfg: no space left on device
+github.com/spf13/cast: write /tmp/go-build85444419/b392/vet.cfg: no space left on device
+github.com/spf13/pflag: write /tmp/go-build85444419/b398/vet.cfg: no space left on device
+golang.org/x/text/encoding: write /tmp/go-build85444419/b402/vet.cfg: no space left on device
+golang.org/x/text/encoding/internal: write /tmp/go-build85444419/b404/vet.cfg: no space left on device
+golang.org/x/text/encoding/unicode: write /tmp/go-build85444419/b401/vet.cfg: no space left on device
+github.com/subosito/gotenv: write /tmp/go-build85444419/b400/vet.cfg: no space left on device
+github.com/spf13/viper/internal/encoding/dotenv: write /tmp/go-build85444419/b399/vet.cfg: no space left on device
+github.com/spf13/viper/internal/encoding/json: write /tmp/go-build85444419/b406/vet.cfg: no space left on device
+github.com/pelletier/go-toml/v2/internal/danger: write /tmp/go-build85444419/b410/vet.cfg: no space left on device
+github.com/pelletier/go-toml/v2/unstable: write /tmp/go-build85444419/b412/vet.cfg: no space left on device
+github.com/pelletier/go-toml/v2/internal/tracker: write /tmp/go-build85444419/b411/vet.cfg: no space left on device
+github.com/pelletier/go-toml/v2: write /tmp/go-build85444419/b408/vet.cfg: no space left on device
+github.com/spf13/viper/internal/encoding/toml: write /tmp/go-build85444419/b407/vet.cfg: no space left on device
+go.yaml.in/yaml/v3: write /tmp/go-build85444419/b414/vet.cfg: no space left on device
+github.com/spf13/viper/internal/encoding/yaml: write /tmp/go-build85444419/b413/vet.cfg: no space left on device
+github.com/spf13/viper: write /tmp/go-build85444419/b377/vet.cfg: no space left on device
+gopkg.in/yaml.v3: write /tmp/go-build85444419/b416/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/config: write /tmp/go-build85444419/b376/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/idgen: write /tmp/go-build85444419/b417/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/configfile: write /tmp/go-build85444419/b419/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/utils: write /tmp/go-build85444419/b421/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/validation: write /tmp/go-build85444419/b420/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/domain: write /tmp/go-build85444419/b418/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/rowid: write /tmp/go-build85444419/b422/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/storage/sqlbuild: write /tmp/go-build85444419/b423/vet.cfg: no space left on device
+github.com/olebedev/when/rules: write /tmp/go-build85444419/b428/vet.cfg: no space left on device
+github.com/AlekSi/pointer: write /tmp/go-build85444419/b430/vet.cfg: no space left on device
+github.com/olebedev/when/rules/br: write /tmp/go-build85444419/b429/vet.cfg: no space left on device
+github.com/olebedev/when/rules/common: write /tmp/go-build85444419/b431/vet.cfg: no space left on device
+github.com/olebedev/when/rules/en: write /tmp/go-build85444419/b432/vet.cfg: no space left on device
+github.com/olebedev/when/rules/nl: write /tmp/go-build85444419/b433/vet.cfg: no space left on device
+github.com/olebedev/when/rules/ru: write /tmp/go-build85444419/b434/vet.cfg: no space left on device
+github.com/olebedev/when: write /tmp/go-build85444419/b427/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/timeparsing: write /tmp/go-build85444419/b426/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/query: write /tmp/go-build85444419/b425/vet.cfg: no space left on device
+github.com/steveyegge/beads/internal/workapi: write /tmp/go-build85444419/b424/vet.cfg: no space left on device
+golang.org/x/term: write /tmp/go-build85444419/b436/vet.cfg: no space left on device
+golang.org/x/mod/internal/lazyregexp: write /tmp/go-build85444419/b438/vet.cfg: no space left on device
+golang.org/x/mod/semver: write /tmp/go-build85444419/b439/vet.cfg: no space left on device
+golang.org/x/mod/module: write /tmp/go-build85444419/b437/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/clock: write /tmp/go-build85444419/b441/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/deps: write /tmp/go-build85444419/b442/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/doltversion: write /tmp/go-build85444419/b443/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/fanout: write /tmp/go-build85444419/b444/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/rollout/gate: write /tmp/go-build85444419/b445/vet.cfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal: write /tmp/go-build85444419/b448/vet.cfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/x: write /tmp/go-build85444419/b450/vet.cfg: no space left on device
+go.opentelemetry.io/otel/metric/noop: write /tmp/go-build85444419/b452/vet.cfg: no space left on device
+go.opentelemetry.io/otel/semconv/internal/metricpool: write /tmp/go-build85444419/b453/vet.cfg: no space left on device
+go.opentelemetry.io/otel/semconv/v1.43.0/otelconv: write /tmp/go-build85444419/b451/vet.cfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/observ: write /tmp/go-build85444419/b449/vet.cfg: no space left on device
+github.com/cenkalti/backoff/v5: write /tmp/go-build85444419/b455/vet.cfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/retry: write /tmp/go-build85444419/b454/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/instrumentation: write /tmp/go-build85444419/b457/vet.cfg: no space left on device
+go.opentelemetry.io/otel/log/noop: write /tmp/go-build85444419/b459/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/log/internal/attrnorm: write /tmp/go-build85444419/b461/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/log/internal/x: write /tmp/go-build85444419/b464/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/log/internal/observ: write /tmp/go-build85444419/b463/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/internal/attrnorm: write /tmp/go-build85444419/b466/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/internal/x: write /tmp/go-build85444419/b467/vet.cfg: no space left on device
+os/user: write /tmp/go-build85444419/b468/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/resource: write /tmp/go-build85444419/b465/vet.cfg: no space left on device
+go.opentelemetry.io/otel/sdk/log: write /tmp/go-build85444419/b458/vet.cfg: no space left on device
+go.opentelemetry.io/proto/otlp/common/v1: write /tmp/go-build85444419/b469/vet.cfg: no space left on device
+go.opentelemetry.io/proto/otlp/resource/v1: write /tmp/go-build85444419/b471/vet.cfg: no space left on device
+go.opentelemetry.io/proto/otlp/logs/v1: write /tmp/go-build85444419/b470/vet.cfg: no space left on device
+go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/transform: write /tmp/go-build85444419/b456/vet.cfg: no space left on device
+github.com/grpc-ecosystem/grpc-gateway/v2/utilities: write /tmp/go-build85444419/b475/vet.cfg: no space left on device
+github.com/grpc-ecosystem/grpc-gateway/v2/internal/httprule: write /tmp/go-build85444419/b474/vet.cfg: no space left on device
+google.golang.org/genproto/googleapis/api/httpbody: write /tmp/go-build85444419/b476/vet.cfg: no space left on device
+golang.org/x/net/internal/timeseries: write /tmp/go-build85444419/b479/vet.cfg: no space left on device
+text/tabwriter: write /tmp/go-build85444419/b131/vet.cfg: no space left on device
+golang.org/x/net/trace: write /tmp/go-build85444419/b478/vet.cfg: no space left on device
+google.golang.org/grpc/backoff: write /tmp/go-build85444419/b480/vet.cfg: no space left on device
+google.golang.org/grpc/attributes: write /tmp/go-build85444419/b485/vet.cfg: no space left on device
+google.golang.org/grpc/internal/credentials: write /tmp/go-build85444419/b486/vet.cfg: no space left on device
+google.golang.org/grpc/internal/envconfig: write /tmp/go-build85444419/b487/vet.cfg: no space left on device
+google.golang.org/grpc/credentials: write /tmp/go-build85444419/b484/vet.cfg: no space left on device
+google.golang.org/grpc/internal/channelz: write /tmp/go-build85444419/b483/vet.cfg: no space left on device
+google.golang.org/grpc/channelz: write /tmp/go-build85444419/b482/vet.cfg: no space left on device
+google.golang.org/grpc/metadata: write /tmp/go-build85444419/b490/vet.cfg: no space left on device
+google.golang.org/grpc/stats: write /tmp/go-build85444419/b489/vet.cfg: no space left on device
+google.golang.org/grpc/experimental/stats: write /tmp/go-build85444419/b488/vet.cfg: no space left on device
+google.golang.org/grpc/resolver: write /tmp/go-build85444419/b491/vet.cfg: no space left on device
+google.golang.org/grpc/balancer: write /tmp/go-build85444419/b481/vet.cfg: no space left on device
+runtime/pprof: write /tmp/go-build85444419/b127/vet.cfg: no space left on device
+go/scanner: write /tmp/go-build85444419/b118/vet.cfg: no space left on device
+go/ast: write /tmp/go-build85444419/b117/vet.cfg: no space left on device
+go/build/constraint: write /tmp/go-build85444419/b122/vet.cfg: no space left on device
+go/parser: write /tmp/go-build85444419/b121/vet.cfg: no space left on device
+github.com/gastownhall/gascity/internal/doltorphan: write /tmp/go-build85444419/b663/importcfg: no space left on device
+github.com/gastownhall/gascity-packs: write /tmp/go-build85444419/b624/importcfg: no space left on device
+FAIL	github.com/gastownhall/gascity/internal/runtime/tmux [build failed]
+FAIL	github.com/gastownhall/gascity/internal/doltorphan [build failed]
+FAIL
+RESULT=TEST_FAILED_OR_OFFLINE_DEPENDENCY_BLOCKED

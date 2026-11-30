@@ -1,0 +1,9 @@
+OUTER MOUNT NAMESPACE:
+mnt:[4026533124]
+INNER MOUNT NAMESPACE:
+mnt:[4026533203]
+PASS: home hidden
+PASS: workspace writable
+/bin/sh: can't create /dev/null: Permission denied
+PASS: system read-only
+INNER_TEST_PASS

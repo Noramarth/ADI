@@ -1,0 +1,24 @@
+ADI P0 HOST PREFLIGHT
+timestamp_utc: 2026-11-27T16:50:53Z
+kernel: 6.8.0-151-generic
+architecture: x86_64
+uid: 1000
+repo: /home/noramarth/projects/adi
+filesystem: ext2/ext3
+/      /dev/sdb2 ext4   rw,relatime
+git: git version 2.43.0
+repo_detected: /home/noramarth/projects/adi
+git_identity_configured: no
+python3: /usr/bin/python3
+go: MISSING
+bazel: MISSING
+podman: MISSING
+bwrap: /usr/bin/bwrap
+codex: /home/noramarth/.local/bin/codex
+apparmor_status: enabled
+user_namespace_test: refused_or_unavailable
+financial_provider_side_credit_block: UNVERIFIED (no AI call made)
+codex_acp_live_turn_proof: UNVERIFIED (no AI call made)
+sandbox_nested_proof: UNVERIFIED (requires separate controlled W014 testing)
+project_real_admission: NOT_AUTHORIZED
+P0 host observational preflight complete; not a security certification.

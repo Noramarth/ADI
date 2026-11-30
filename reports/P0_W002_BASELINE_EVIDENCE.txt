@@ -1,0 +1,18 @@
+GAS CITY RESEARCH BASELINE
+commit: 6dce31bbb68e31a95482815050a0ace951be47ce
+
+Bazel requirement:
+9.3.1
+
+Go requirement:
+module github.com/gastownhall/gascity
+
+go 1.27.4
+
+License:
+MIT License
+
+Copyright (c) 2026 Gas City Contributors
+
+
+Upstream worktree status:

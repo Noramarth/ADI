@@ -78,8 +78,8 @@
       "phase": "P1",
       "title": "Bazel local și test suite baseline",
       "depends_on": [
-        "W007",
-        "W005"
+        "W005",
+        "W007"
       ],
       "acceptance": "Teste upstream executabile local, gaps catalogate",
       "kind": "implementation_work_package"
@@ -178,9 +178,11 @@
       "depends_on": [
         "W006",
         "W013",
-        "W014"
+        "W014",
+        "W015",
+        "W016"
       ],
-      "acceptance": "Bypass adversarial refuzat; teste independente",
+      "acceptance": "Bypass adversarial refuzat pe brokerul W015 și evidence store W016 reale; teste independente",
       "kind": "implementation_work_package"
     },
     {
@@ -199,8 +201,8 @@
       "phase": "P3",
       "title": "Compilation obligations→Formula v2 DAG",
       "depends_on": [
-        "W018",
-        "W011"
+        "W011",
+        "W018"
       ],
       "acceptance": "DAG tipizat, coverage și dependențe condiționale",
       "kind": "implementation_work_package"
@@ -210,9 +212,9 @@
       "phase": "P3",
       "title": "Beads/Dolt fenced state și op journal",
       "depends_on": [
+        "W008",
         "W013",
-        "W016",
-        "W008"
+        "W016"
       ],
       "acceptance": "CAS conditional, pending unknown, replay fără dublare",
       "kind": "implementation_work_package"
@@ -222,8 +224,8 @@
       "phase": "P3",
       "title": "Backup și restore multi-store",
       "depends_on": [
-        "W020",
-        "W017"
+        "W017",
+        "W020"
       ],
       "acceptance": "Restore din copii izolate, fixture + evidențe validate",
       "kind": "implementation_work_package"
@@ -245,10 +247,10 @@
       "phase": "P3",
       "title": "Git signals, candidate admission, promotion",
       "depends_on": [
-        "W022",
-        "W013"
+        "W013",
+        "W022"
       ],
-      "acceptance": "Ref CAS + rollback/reconcile cross-system dovedit",
+      "acceptance": "Broker Git și CAS pe referințe sintetice, candidate admission; PROMOTION reală dezactivată până când W024 certifică gate-ul independent",
       "kind": "implementation_work_package"
     },
     {
@@ -257,11 +259,11 @@
       "title": "Independent acceptance validator",
       "depends_on": [
         "W016",
+        "W017",
         "W018",
-        "W023",
-        "W017"
+        "W023"
       ],
-      "acceptance": "Implementatorul nu poate accepta/promova singur",
+      "acceptance": "Implementatorul nu acceptă/promovează singur; gate independent de promovare protejată demonstrat",
       "kind": "implementation_work_package"
     },
     {
@@ -281,9 +283,9 @@
       "phase": "P3",
       "title": "Onboarding 4 fluxuri + intake sandbox",
       "depends_on": [
-        "W025",
         "W015",
-        "W018"
+        "W018",
+        "W025"
       ],
       "acceptance": "Surse snapshot read-only, fără scripts/hook-uri",
       "kind": "implementation_work_package"
@@ -293,8 +295,8 @@
       "phase": "P3",
       "title": "Audit/assessment și spec reconciliation",
       "depends_on": [
-        "W026",
-        "W019"
+        "W019",
+        "W026"
       ],
       "acceptance": "Dosar import cu fapte/draft/ambiguități și plan",
       "kind": "implementation_work_package"
@@ -302,12 +304,12 @@
     {
       "id": "W028",
       "phase": "P4",
-      "title": "Codex ACP steering / app-server PoC",
+      "title": "Codex ACP steering / app-server offline PoC (fake only)",
       "depends_on": [
-        "W014",
-        "W008"
+        "W008",
+        "W014"
       ],
-      "acceptance": "Capabilities v1/v2 verificate empiric; turn ID exact",
+      "acceptance": "Doar protocolul/capabilitățile v1/v2 analizate și testate cu fake/replay, fără login sau turn de model AI; live probe numai după W030+W033",
       "kind": "implementation_work_package"
     },
     {
@@ -318,7 +320,7 @@
         "W015",
         "W028"
       ],
-      "acceptance": "Doar ChatGPT valid, unknown deny, no API keys",
+      "acceptance": "Validare metodă ChatGPT și logică quota cu mock; citirile reale de account status necesită autorizare separată, fără turn AI",
       "kind": "implementation_work_package"
     },
     {
@@ -328,7 +330,7 @@
       "depends_on": [
         "W029"
       ],
-      "acceptance": "Dovada controlului provider-side fără credit-use; gate dur",
+      "acceptance": "Control provider-side contra creditelor plătite demonstrat pentru contul/calea aleasă; dacă indisponibil, fail-closed și W031 blocat",
       "kind": "implementation_work_package"
     },
     {
@@ -336,12 +338,14 @@
       "phase": "P4",
       "title": "Codex turn lifecycle + live steer durabil",
       "depends_on": [
+        "W013",
+        "W020",
         "W028",
         "W029",
-        "W020",
-        "W013"
+        "W030",
+        "W033"
       ],
-      "acceptance": "No accidental new turn, receipts și restart reconcile",
+      "acceptance": "Real live turn și steer numai după W030+W033; no accidental new turn, receipts, restart reconciliation",
       "kind": "implementation_work_package"
     },
     {
@@ -349,10 +353,10 @@
       "phase": "P4",
       "title": "GUI Prompt Studio și versiuni obiectiv",
       "depends_on": [
-        "W031",
-        "W025"
+        "W025",
+        "W031"
       ],
-      "acceptance": "GUI-01..24; live status != applied, edit diff",
+      "acceptance": "GUI Prompt Studio și diff/status; teste GUI componente; acceptarea GUI-01..24 end-to-end se finalizează la W040/W042",
       "kind": "implementation_work_package"
     },
     {
@@ -361,10 +365,10 @@
       "title": "Sandbox tool subprocess + credențiale",
       "depends_on": [
         "W014",
-        "W028",
-        "W017"
+        "W017",
+        "W028"
       ],
-      "acceptance": "Worker code nu accesează secrete/control plane",
+      "acceptance": "Sandboxul tool subprocess și frontiera credențialelor demonstrate cu procese fake, fără consum de model AI",
       "kind": "implementation_work_package"
     },
     {
@@ -372,10 +376,10 @@
       "phase": "P4",
       "title": "Admission activare Codex unattended",
       "depends_on": [
+        "W024",
         "W030",
-        "W033",
         "W031",
-        "W024"
+        "W033"
       ],
       "acceptance": "Gates securitate, quota, acceptance obligatorii",
       "kind": "implementation_work_package"
@@ -385,8 +389,8 @@
       "phase": "P5",
       "title": "Dynamic discovery și frontieră bounded",
       "depends_on": [
-        "W019",
         "W018",
+        "W019",
         "W020"
       ],
       "acceptance": "Nu există muncă inventată; fairness și coverage",
@@ -397,9 +401,9 @@
       "phase": "P5",
       "title": "Project state machine + GEC validator",
       "depends_on": [
-        "W035",
         "W021",
-        "W024"
+        "W024",
+        "W035"
       ],
       "acceptance": "READY gol nu certifică epuizare; quiescence fence",
       "kind": "implementation_work_package"
@@ -409,8 +413,8 @@
       "phase": "P5",
       "title": "PCR și IID separate",
       "depends_on": [
-        "W036",
-        "W021"
+        "W021",
+        "W036"
       ],
       "acceptance": "Completed!=human blocked!=incident",
       "kind": "implementation_work_package"
@@ -420,8 +424,8 @@
       "phase": "P5",
       "title": "Human resolution dossier și aplicare parțială",
       "depends_on": [
-        "W036",
-        "W025"
+        "W025",
+        "W036"
       ],
       "acceptance": "Blocaje deduplicate; reia tot progresul legitim",
       "kind": "implementation_work_package"
@@ -431,8 +435,8 @@
       "phase": "P5",
       "title": "Semantic evidence invalidation",
       "depends_on": [
-        "W024",
         "W023",
+        "W024",
         "W035"
       ],
       "acceptance": "Contract/base changes invalidează dovezi relevante",
@@ -445,10 +449,11 @@
       "depends_on": [
         "W025",
         "W032",
+        "W037",
         "W038",
         "W039"
       ],
-      "acceptance": "Operatorul poate gestiona fără CLI",
+      "acceptance": "Operatorul poate gestiona fără CLI; GUI-01..24 validate complet inclusiv GEC/PCR/IID și rezoluții parțiale",
       "kind": "implementation_work_package"
     },
     {
@@ -459,9 +464,10 @@
         "W034",
         "W035",
         "W036",
+        "W037",
         "W039"
       ],
-      "acceptance": "Rulare unattended până la GEC/PCR/IID/WAIT",
+      "acceptance": "Rulare unattended până la GEC/PCR/IID/WAIT; PCR/IID trebuie efectiv implementate în W037",
       "kind": "implementation_work_package"
     },
     {
@@ -484,9 +490,10 @@
       "title": "Pilot end-to-end dispensabil",
       "depends_on": [
         "W010",
-        "W042",
         "W027",
-        "W040"
+        "W037",
+        "W040",
+        "W042"
       ],
       "acceptance": "Aplicație sintetică, conflict, schimbare contract, GEC/PCR",
       "kind": "implementation_work_package"
@@ -496,9 +503,9 @@
       "phase": "P6",
       "title": "Teste adversariale și cost control",
       "depends_on": [
-        "W043",
         "W030",
-        "W042"
+        "W042",
+        "W043"
       ],
       "acceptance": "Politică, supply chain, quota, Git, prompts",
       "kind": "implementation_work_package"
@@ -508,9 +515,9 @@
       "phase": "P6",
       "title": "Certificare independentă finală",
       "depends_on": [
-        "W044",
         "W006",
-        "W024"
+        "W024",
+        "W044"
       ],
       "acceptance": "Oracle validează obligațiile, nu verdictul ADI",
       "kind": "implementation_work_package"
@@ -532,9 +539,9 @@
       "phase": "P7",
       "title": "Release reproducibil + manifest",
       "depends_on": [
+        "W021",
         "W045",
-        "W046",
-        "W021"
+        "W046"
       ],
       "acceptance": "Hash/SBOM/evidențe/teste, instalare locală",
       "kind": "implementation_work_package"
@@ -544,8 +551,8 @@
       "phase": "P7",
       "title": "Runbooks, operare GUI și recovery",
       "depends_on": [
-        "W047",
-        "W040"
+        "W040",
+        "W047"
       ],
       "acceptance": "Operator read-only/status/restore/incident documentate",
       "kind": "implementation_work_package"
@@ -555,12 +562,13 @@
       "phase": "P7",
       "title": "Real-project admission gate",
       "depends_on": [
+        "W045",
         "W047",
-        "W048",
-        "W045"
+        "W048"
       ],
       "acceptance": "Verifică baseline pilot și revocare cert la update",
       "kind": "implementation_work_package"
     }
-  ]
+  ],
+  "candidate_revision": "P0-R1 (review only; not adopted, not authorizing P1)"
 }

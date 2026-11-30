@@ -1,0 +1,7 @@
+=== OUTER CONTAINER ===
+uid=1000(noramarth) gid=1000(noramarth) groups=1000(noramarth)
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+=== START INNER BUBBLEWRAP ===
+bwrap: Can't mount proc on /proc: Operation not permitted

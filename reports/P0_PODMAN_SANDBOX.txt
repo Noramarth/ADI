@@ -1,0 +1,18 @@
+=== CONTAINER IDENTITY ===
+uid=1000(noramarth) gid=1000(noramarth) groups=1000(noramarth)
+=== NETWORK ISOLATION ===
+Host: net:[4026531840]
+Container: net:[4026533145]
+PASS: separate network namespace
+=== HOME ISOLATION ===
+PASS: host home hidden
+=== WORKSPACE ACCESS ===
+PASS: workspace readable and writable
+=== ROOT FILESYSTEM ===
+PASS: root filesystem read-only
+=== NETWORK ROUTES ===
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+=== EFFECTIVE CAPABILITIES ===
+CapEff:	0000000000000000
+PASS: no effective Linux capabilities
+=== CONTAINER TEST PASSED ===

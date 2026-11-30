@@ -1,0 +1,13 @@
+ADI P0 / W002.8 CANDIDATE PREPARED — NO BUILD OR TEST
+source_research_commit=6dce31bbb68e31a95482815050a0ace951be47ce
+candidate_path=/home/noramarth/projects/adi/.p0/candidates/w0028-research
+candidate_provenance=/home/noramarth/projects/adi/.p0/candidates/w0028-research/W0028_PROVENANCE.txt
+candidate_go_pin=1.27.4
+host_go=go version go1.27.4 linux/amd64
+source_checkout_head=6dce31bbb68e31a95482815050a0ace951be47ce
+source_checkout_clean=PASS
+execution=NONE
+tests=NONE
+paid_ai_credits=NOT_USED_BY_THIS_SCRIPT
+baseline_freeze=NO
+p1_authorization=NO

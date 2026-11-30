@@ -1,65 +1,39 @@
 {
   "format": "ADI-development-docs",
-  "version": "1.0-md-conversion",
-  "status": "FORMAT_CONVERSION_ONLY",
+  "version": "1.0-P0-R1-review",
+  "status": "P0_R1_CANDIDATE_NOT_ADOPTED",
+  "candidate_of": "ADI-MASTER-v1.0",
   "items": [
     {
       "file": "ADI_Implementation_DAG_v1.0.json",
-      "sha256": "925259a69254353f82094c2e76f867e08269445f62290658efa5e562bf8cddc6",
-      "bytes": 14703
+      "bytes": 15670,
+      "sha256": "f53610b7ab09e10f312d1dd8cfff3b3f0434a322f10cc176f7795f71faf4041e"
     },
     {
       "file": "ADI_Master_Architecture_Execution_Spec_v1.0.md",
-      "sha256": "3c92111a384a5f270de62a79ec96be392f696012b29ba14457144fa86a82b3ba",
-      "bytes": 81136
+      "bytes": 84182,
+      "sha256": "0db58a46e9e72ff524eb1bf77e8cca7794a5e6a2cf2a434f73db1ad3c05df93c"
     },
     {
       "file": "ADI_T014_GUI_Live_Prompt_Spec_v0.2.md",
-      "sha256": "4505c8ea74aa545a6d8b5f904d4d67212cc08675ed995af1c085fca3cdfa8df9",
-      "bytes": 24828
+      "bytes": 24898,
+      "sha256": "6a05dba385de26ee3a076ee463e348f94f28527e103297be9a24983682d2d7a5"
     },
     {
       "file": "ADI_T015_Project_Onboarding_Import_Adoption_Spec_v0.1.md",
-      "sha256": "3699a0e889da0035c63c9a5ecf1fa3ff9d7d2df2886922227a440f0ebcd02013",
-      "bytes": 21119
+      "bytes": 21627,
+      "sha256": "7821f92980b7a941bca5fcf0e0d621515e19397f478fba0023ff5567e3d663c9"
     },
     {
       "file": "ADI_Traceability_v1.0.csv",
-      "sha256": "f6e057beb5ba1cb1666a0902f1ecf7113209fb95b178d5dea24bbdcdf8f9ffe6",
-      "bytes": 23141
+      "bytes": 23302,
+      "sha256": "f08fb8efff6d09aeb942bd96b4d8e9678f357446ce35bfaceadc4b84c4e7056f"
     },
     {
       "file": "README.md",
-      "sha256": "ae175262282bc36f513684529248957e8d8a3aa9a4e52957aeb7a98c41ba6690",
-      "bytes": 3156
+      "bytes": 3598,
+      "sha256": "a5b01c92cecae2e3ddf0ffa40a0073b230d18f70ebb0b8ab4462b7187844df3a"
     }
   ],
-  "validation": [
-    {
-      "name": "ADI_Master_Architecture_Execution_Spec_v1.0.md",
-      "bytes": 81136,
-      "tables": 21,
-      "headers": 81,
-      "source_bytes": 91937
-    },
-    {
-      "name": "ADI_T014_GUI_Live_Prompt_Spec_v0.2.md",
-      "bytes": 24828,
-      "tables": 5,
-      "headers": 25,
-      "source_bytes": 27367
-    },
-    {
-      "name": "ADI_T015_Project_Onboarding_Import_Adoption_Spec_v0.1.md",
-      "bytes": 21119,
-      "tables": 4,
-      "headers": 21,
-      "source_bytes": 23454
-    },
-    {
-      "dag_nodes": 49,
-      "csv_entries": 201,
-      "table_rows_total": 503
-    }
-  ]
+  "note": "Review-only remediation; docs are not release-authorized; T015 details remain proposed."
 }

@@ -1,0 +1,105 @@
+priority	stable_commit	patch_identity	title	relevant_paths	exact_blob_match	different_content	only_stable	only_research	possible_research_commits	disposition	evidence_notes
+HIGH	0065784e207b13ac3e9345e077954b1423cab07d	NO_PATCH_EQUIVALENT	fix(controller): count pool demand over the same legs the claim reader federates on a split city	4	0	4	0	0		NOT_REVIEWED	
+HIGH	0b9643be7f44f76c75f3a8fc1b6451ee626f12ad	NO_PATCH_EQUIVALENT	[release-only, temporary] chore(beads): pin beads v1.3.2-rc.3 for 1.5.1 validation	18	0	18	0	0		NOT_REVIEWED	
+HIGH	0f135623e60416bf555d3d5ed0f4803c92889536	NO_PATCH_EQUIVALENT	fix(beads): CAS the native metadata merge; route recovery skips fenced steps and CASes gc.routed_to (#6233) (#6589)	14	2	11	1	0	0262c0829b78	NOT_REVIEWED	
+HIGH	17844961fdc2b362ba60687c67c6b5104c2fb996	NO_PATCH_EQUIVALENT	fix(orphan-sweep): backport #7895 to hotfix/1.5.1 (protect foreign claims on shared rig stores by default) (#8230)	16	2	14	0	0	81928b7a925f	NOT_REVIEWED	
+HIGH	2affbf30c6bb2dbe8b2453190824669922605979	NO_PATCH_EQUIVALENT	fix(deps): bump otel log modules to v0.21.0 for GO-2026-6615 (#7056)	6	0	6	0	0	58b61ecd5848	NOT_REVIEWED	
+HIGH	31009eeba23bb0623f9dfbd910f519a7e3884ce7	NO_PATCH_EQUIVALENT	fix(dispatch): move the retry counter to gc.retry_attempt and keep gc.attempt the loop iteration (#6548) (#6605)	23	8	15	0	0	a630b39dbd99	NOT_REVIEWED	
+HIGH	3c7d79d1f4dd5bf769b4c01694b12609736145e8	NO_PATCH_EQUIVALENT	fix(session): never type into a pending Claude permission prompt; answer approvals by label (#6832)	28	0	28	0	0	278e904b9cd4,5cf1f4580446	NOT_REVIEWED	
+HIGH	3dcfe0969e26aac651c5c65c0a5d73f2d8cc16c5	NO_PATCH_EQUIVALENT	fix(orphan-sweep): avoid pipefail membership misses (#6728)	1	0	1	0	0	f9efab910010	NOT_REVIEWED	
+HIGH	3f3ef978ca72cc5afe5c5a8ee1e2073a2e32d9c8	NO_PATCH_EQUIVALENT	chore(beads): pin beads v1.3.2 for gc 1.5.1	18	0	18	0	0		NOT_REVIEWED	
+HIGH	4b55f28293cea61df2359cdaf9ca6a076557e88c	NO_PATCH_EQUIVALENT	fix(sessions): never drain a new pool worker that holds a live claim (rc1 slice) (#6665) (#6668)	10	0	10	0	0	77844c68b420	NOT_REVIEWED	
+HIGH	4cf6497abb548956689b0beefd7a32a560e3c388	NO_PATCH_EQUIVALENT	fix(security): backport fsspec CVE-2026-104851 and Go 1.26.9 / x/net v0.60.0 to hotfix/1.5.1 (#7388, #7387) (#7511)	4	0	4	0	0	a070dc3586a1,6127254ac925	NOT_REVIEWED	
+HIGH	4f60dd0d78fd22cb083566c31dafe4525c504e7e	NO_PATCH_EQUIVALENT	fix(beads): give SQLiteStore and FileStore the atomic terminal close (#6745)	15	3	12	0	0	f99ab5fc4226	NOT_REVIEWED	
+HIGH	59a9adfbaeb90ef5a6fe6ddbb5e759d3230bbf46	NO_PATCH_EQUIVALENT	docs(changelog): 1.5.1 security note for the Claude permission-prompt guard (#6832)	0	0	0	0	0	278e904b9cd4,5cf1f4580446	NOT_REVIEWED	
+HIGH	5cc547ede3922cd3cdf2049b109ead78128a45f7	NO_PATCH_EQUIVALENT	chore(beads): pin beads v1.3.1 (#6885) (#6887)	17	0	17	0	0	8870d710c060	NOT_REVIEWED	
+HIGH	6a817dc1b8230cc43e54dbe399a4523b4f2663a5	NO_PATCH_EQUIVALENT	fix(storage): clear the retained work-store copies after a proven migration (#7074)	25	2	23	0	0	fb076128589b	NOT_REVIEWED	
+HIGH	70cc5ed14203b29448d38107d23add7616502d5a	NO_PATCH_EQUIVALENT	revert(reconciler): remove the seat-claim (#6302) and named-seat execution (#6287) backstops (#6551) (#6595)	13	1	10	0	0	386211397c71,82d273424906,95e23252c308,b70c4903ddd7,790ec925a907	NOT_REVIEWED	
+HIGH	750ee90205f0496907cd4804ded06d868193d1bf	NO_PATCH_EQUIVALENT	fix(runtime): keep secret SetMeta values out of tmux argv (#6537) (#6650)	7	1	6	0	0	cdf5a0fff44e	NOT_REVIEWED	
+HIGH	7ca3e4f8a34b2653b2c6317478ad9c7df65e1cf1	NO_PATCH_EQUIVALENT	fix(session): record gc session kill's intent before stopping the runtime (#6749) (#6762)	16	0	15	1	0	5a10c58da6aa	NOT_REVIEWED	
+HIGH	877196c56a6a0aba770b7a34cc3fb1f5fdfdff22	NO_PATCH_EQUIVALENT	fix(split-storage): backport post-1.5.0 split-store fixes to hotfix/1.5.1 (batch 3) (#7502)	48	2	46	0	0		NOT_REVIEWED	
+HIGH	8caab8ec5ce1e35e698dd0e4a09e7a7e1607661d	NO_PATCH_EQUIVALENT	fix: protect beads initialization during concurrent migrations (#6658)	2	0	2	0	0	863c89b0e83a	NOT_REVIEWED	
+HIGH	93ee0831929938e8a22f1fe609a1d63b06043fcc	NO_PATCH_EQUIVALENT	fix(reaper): skip the session-prune backup gate when bd prune has nothing to delete (#6284) (backport #8206) (#8224)	1	0	1	0	0	aaaff91d5da3	NOT_REVIEWED	
+HIGH	a454831eedc7c7fd40f4b2fc5d0e7d2276b36e50	NO_PATCH_EQUIVALENT	fix(bd): ignore a stale or relative ambient BD_BIN instead of failing closed (#6550) (#6571)	4	0	4	0	0	13be50abb05b	NOT_REVIEWED	
+HIGH	a7b14d4cb61a0c0e7f8446802d0e5f50eb029896	NO_PATCH_EQUIVALENT	fix(work): hand-backport revision-guarded release from #7384 to 1.5.1 (without #7021) (#7581)	6	0	6	0	0	5139b90c346b,042193bad633	NOT_REVIEWED	
+HIGH	a7c6f217d3611b92673f3d0d5d239bc8a408bff8	NO_PATCH_EQUIVALENT	fix(pool): restore <template>-<beadID> runtime names without the vcjr9 leak (#6549) (#6570)	19	3	16	0	0	f9b8b2ebf022	NOT_REVIEWED	
+HIGH	a9e598adf6a4b04bde53e5571b559e0dfa9b4933	NO_PATCH_EQUIVALENT	fix(beads): run bd recompute-blocked once per scope after a bd upgrade (#7087)	17	4	13	0	0	bf395c1fe4c6	NOT_REVIEWED	
+HIGH	af584cc07ff2279b2a90d2c7f9a3065cbe6c53f8	NO_PATCH_EQUIVALENT	[release-only, temporary] chore(beads): pin beads v1.3.2-rc.2 for 1.5.1 RC Gate (#7535)	19	0	19	0	0		NOT_REVIEWED	
+HIGH	b1624ffee11f8d766e0077de2f1eb90709dad461	NO_PATCH_EQUIVALENT	fix(beads): never re-issue SQLite bead ids (strict suffix parse, no wrap, leading floor) (#6834)	21	11	10	0	0	e244b16f3a76	NOT_REVIEWED	
+HIGH	b54ed0394dac6dcca163190d026e971603a1aca8	NO_PATCH_EQUIVALENT	fix(acp): treat os.ErrClosed as an agent-exit pipe write error (#6540)	3	1	2	0	0	af2b084ff0b1	NOT_REVIEWED	
+HIGH	b8307276e2a92b75a840e6b77e1b00289eb4a2b3	NO_PATCH_EQUIVALENT	fix(split-storage): backport close-gate/cascade census legs and per-id relic refusal to hotfix/1.5.1 (#7480, #7487, #7430) (#7582)	37	2	33	2	0	d57f949728e5,60d6f0f85095,4b8c9234349e	NOT_REVIEWED	
+HIGH	b95d83a7efa0e6104ec1107d333605d20f90d953	NO_PATCH_EQUIVALENT	fix(beads): keep gc-owned proxied scopes out of bd's user-level shared server (#6697) (#6705)	20	5	15	0	0	f8d656f5d273	NOT_REVIEWED	
+HIGH	c58ab66ed26d0f6410347f12f40b73269b3e6d06	NO_PATCH_EQUIVALENT	fix(core): run reaper, jsonl-export and backup through gc bd on every topology (#6751) (#6804)	54	13	35	0	0	cdde41abc9a3	NOT_REVIEWED	
+HIGH	c61ed85c1dca231a8715c1d556893550917bd157	NO_PATCH_EQUIVALENT	fix(security): backport #7579 x/net v0.60.0 for rebuilt gh, dolt and bd to hotfix/1.5.1 (#7621)	3	0	3	0	0	01286f8a43c6	NOT_REVIEWED	
+HIGH	d06ba8bafabc9dfe082cba1f658aa00b89c08978	NO_PATCH_EQUIVALENT	test: harden three RC Gate flakes (events RLIMIT_FSIZE, metadata stress bound, ssh tmux socket) (#6675) (#6680)	5	1	4	0	0	70546c6b1067	NOT_REVIEWED	
+HIGH	d97e6f377e83de3d21854cbe5d5d85ac57ec4f01	NO_PATCH_EQUIVALENT	fix(beads): emit bead.deleted for every deleted id, so a burned run leaves the run census (#5934) (backport #8207) (#8223)	7	1	6	0	0	feeb3300293b	NOT_REVIEWED	
+HIGH	d9bc8e6385afd10bd2df94ac0305c4dd4c084da4	NO_PATCH_EQUIVALENT	fix: gc 1.5.1 supervisor core fixes (split from #6881) (#7076)	120	28	91	1	0	f176ae42f54d,9d1f0159f3c1	NOT_REVIEWED	
+HIGH	dd95e7fd60100f470b7a0f3e4aa5fde9e8cfbc7b	NO_PATCH_EQUIVALENT	fix(escalate): backport #6363 to hotfix/1.5.1 (deduplicate unchanged backup and reaper incidents) (#8218)	8	2	6	0	0	2796da2919d4	NOT_REVIEWED	
+HIGH	dedbb25ad365eb6aaf711e98a88e0a62920429a5	NO_PATCH_EQUIVALENT	fix(dispatch): stop passing retry attempts from aborting their scope (#6534) (#6648)	4	0	4	0	0	792305a916a4,44aabe04a561	NOT_REVIEWED	
+HIGH	e0cb0c5e4f53339061747370b58e30eb96fdc67d	NO_PATCH_EQUIVALENT	chore(beads): pin beads v1.3.1-rc.2 (#6824) (#6829)	23	3	20	0	0	0b94547bef9c	NOT_REVIEWED	
+HIGH	ea79917d9db27779f7a6336102b59c20b7335676	NO_PATCH_EQUIVALENT	fix(reconciler): honor stable pool aliases in awake, drain and reuse guards (#6766)	12	0	12	0	0	eb4c8d7db051	NOT_REVIEWED	
+HIGH	ecbae9f9d2644930b75c8231fceeda56ef3b1a34	NO_PATCH_EQUIVALENT	fix(reaper): preserve durable extmsg records (#6385) (#6587)	3	0	3	0	0	c660bc2bcd80	NOT_REVIEWED	
+HIGH	edff726d80fc69dcdecf54d217ba8023595f2c00	NO_PATCH_EQUIVALENT	fix(core): give the orphan-sweep order a timeout below its 5m interval (backport #8205) (#8219)	2	0	2	0	0	0297e3d17cdf	NOT_REVIEWED	
+HIGH	fa6751337f6e53cefc184db08fd803a57d4e6754	NO_PATCH_EQUIVALENT	fix(session): fence ACP startup ownership and pending-create rollback (#6114)	16	0	16	0	0	81363b907fee	NOT_REVIEWED	
+MEDIUM	02a37513dc3796a0ce936df35f3f65e88f9d7d1a	NO_PATCH_EQUIVALENT	fix(pool): backport #7763 to hotfix/1.5.1 (foreign <rig>/<name> claims are unobservable, not dead) (#8210)	6	0	6	0	0	7edc2b5661d2	NOT_REVIEWED	
+MEDIUM	02c398e15b19598ab466cd8c809bbd0d357163f8	NO_PATCH_EQUIVALENT	test(controller): drive the #6019 pool-demand leg tests through hotfix's buildDesiredState	1	0	1	0	0		NOT_REVIEWED	
+MEDIUM	0efc61872c59afa1828eddbe1ee57f9ae3793743	NO_PATCH_EQUIVALENT	fix(orders): order history has_output reflects recorded output; a timed-out order says it timed out (backport #8208) (#8222)	6	0	6	0	0	2230eea0a29f	NOT_REVIEWED	
+MEDIUM	1125ef0923e49b913a68872b4c50a9d6a646992f	NO_PATCH_EQUIVALENT	fix(stop): fail closed when gc stop cannot confirm every session stopped (#6764)	4	0	4	0	0	82fb15a653eb	NOT_REVIEWED	
+MEDIUM	1e07a03d9ee7e4e4532c4fb12063a4bc5a43d89e	NO_PATCH_EQUIVALENT	fix(tmux): target sessions by exact name, never by prefix (#6876)	14	1	13	0	0	83df7b8ae146	NOT_REVIEWED	
+MEDIUM	1f03a281c29e7348ee769a52bf47bfc1589ce137	NO_PATCH_EQUIVALENT	fix(execgrace): backport #7018 SIGTERM cancellation (+ #7108 execgrace test fix) to hotfix/1.5.1 (#7953)	11	3	7	1	0	968e8754b7f1,37aa5a424abe	NOT_REVIEWED	
+MEDIUM	274c1cfb70ec5b4ad30c5791ad695d793cda93a7	NO_PATCH_EQUIVALENT	chore(packs): [release-only] pin the bundled packs to a hotfix/1.5.1 commit	1	0	1	0	0		NOT_REVIEWED	
+MEDIUM	2a223a3dc404a22a4dce2187a0ad241661e4d1cf	NO_PATCH_EQUIVALENT	docs: correct wisp_ttl, exec provider, Claude option_defaults, order override and API reference claims (backport #8212) (#8221)	2	0	2	0	0	ca17c379f6f3	NOT_REVIEWED	
+MEDIUM	39172bf7f187784b41435ba3643aead35148e8b8	NO_PATCH_EQUIVALENT	test: rebase test-inventory baselines for the 1.5.1 pick set (mechanical)	3	0	3	0	0		NOT_REVIEWED	
+MEDIUM	3992f80e70cb59cff0ed8b81ec42bf0814768219	NO_PATCH_EQUIVALENT	fix(deps): backport #8165 to hotfix/1.5.1 (Go 1.26.10 for GO-2026-6809, certifi 2026.10.19) (#8235)	3	0	3	0	0	b941bd330f41	NOT_REVIEWED	
+MEDIUM	3ee35bccff247a4a987c6f0658c90f8081acf261	NO_PATCH_EQUIVALENT	fix(tmux): stop feedback-survey dismissal from submitting stray input (#7013)	5	0	5	0	0	248c0c0bc1bf	NOT_REVIEWED	
+MEDIUM	40404c6cfd6e93d2d56e63b6764a122495e735ac	NO_PATCH_EQUIVALENT	[release-only] chore(pins): re-pin bundled core pack to 505dcdcbce after #7498 (#7820)	1	0	1	0	0		NOT_REVIEWED	
+MEDIUM	4525e666190753fe00769dbe5206b3f210dd2ddf	NO_PATCH_EQUIVALENT	fix(controller): backport #7023 to hotfix/1.5.1 (drop duplicate bead.updated events only, hand-port) (#8228)	4	0	4	0	0	a79c26b6c8de	NOT_REVIEWED	
+MEDIUM	4ac4a815e3c445eb2774465f80c69abf67e1c16b	NO_PATCH_EQUIVALENT	fix(controller): probe each city leg for named-session partial retention	2	0	2	0	0		NOT_REVIEWED	
+MEDIUM	58dfd3c9dfd75fa7c22ab66490959e23ed08e059	NO_PATCH_EQUIVALENT	fix(runtime): confirm the workspace-trust dialog only from a frame with the cursor on the trust row (#6547) (#6594)	8	0	8	0	0	e94c367203ca	NOT_REVIEWED	
+MEDIUM	5c9fd037c93282c236c2f111ecb3c08bfac68511	NO_PATCH_EQUIVALENT	fix(packs): embedded pins at the latest releases; superseded bundled pins never fetch June content (#7070)	21	1	20	0	0	529ee83c9f79	NOT_REVIEWED	
+MEDIUM	7bf0235d277cdc239a0c1313b26370acf8917a67	NO_PATCH_EQUIVALENT	test(workflow): adapt the #6129 child-source test to hotfix/1.5.1's signature	1	0	1	0	0		NOT_REVIEWED	
+MEDIUM	80189e3fc5d7828509ca840ed2faeb5f455b13a2	NO_PATCH_EQUIVALENT	fix(bd): serve gc bd show --watch in proxied mode (#6681) + tutorial gc pack binding (#6676) (#6686)	5	0	5	0	0	f69622e41bf0,19f258b32707	NOT_REVIEWED	
+MEDIUM	82f3052d1b56045dc1e595f8cd4c34b335367cd1	NO_PATCH_EQUIVALENT	fix(api): /agents reports live bounded-pool workers and no provider for the control dispatcher (backport #8211) (#8216)	10	0	10	0	0	3dc8c58967d4	NOT_REVIEWED	
+MEDIUM	9f28c61e6b60629f848d62aff3b1ea626b675bd4	NO_PATCH_EQUIVALENT	fix(tmux): stop steady invalidation from starving StateCache into all-absent (#6800)	3	0	3	0	0	f9b624b80513	NOT_REVIEWED	
+MEDIUM	a99f9067bdbe181103bd82bb6bece293867b6353	NO_PATCH_EQUIVALENT	fix(session): roll back drifted pending creates so a creating row stops holding its alias (#6744) (#6755)	10	1	9	0	0	9065afbd7c7c	NOT_REVIEWED	
+MEDIUM	ba848d6928f8ed88720f71781239642f281c9eb5	NO_PATCH_EQUIVALENT	fix(packs): serve gascity/roles as a bundled subpack of the gascity pack (ga-73eoo) (#7005)	9	2	7	0	0	a913e735bdec	NOT_REVIEWED	
+MEDIUM	bae3ebb2b4f9c49e60cbb134b4b086b37ac8661d	NO_PATCH_EQUIVALENT	[release-only] chore(pins): re-pin bundled core pack to 2e643dc2eb after the LEGO backports	1	0	1	0	0		NOT_REVIEWED	
+MEDIUM	bb47a7d25b2a9f5c66ab6e09c48473cd639f283c	NO_PATCH_EQUIVALENT	fix(identity): re-stamp ready-tier claims and recognise bead-id pool claims in sling (#6640) (#6644)	7	1	6	0	0	1337499b71e1	NOT_REVIEWED	
+MEDIUM	be90359536918c4efb481cc9973b1b2736bf50aa	NO_PATCH_EQUIVALENT	fix(doctor): never start a stopped proxied store (#6817) (#6823)	10	2	8	0	0	084b3e7cc912	NOT_REVIEWED	
+MEDIUM	c7228d6172eb176691570d6375130f16515543a0	NO_PATCH_EQUIVALENT	fix(sling): route a --formula root through the store that minted it on a split city (#7059)	9	0	9	0	0	1855be42a3d5	NOT_REVIEWED	
+MEDIUM	e3e76c30448a5bf9b212b5b1c71e7d53da7d7061	NO_PATCH_EQUIVALENT	fix(controller): state the pool-demand tick doctrine, surface plan errors, pin the relic case	4	1	3	0	0		NOT_REVIEWED	
+MEDIUM	ebee7df32bb73de584b478484045cf87c0fa6b1b	NO_PATCH_EQUIVALENT	fix(api): /runs shows formula-v1 steps and /sessions?state=closed lists closed sessions (backport #8209) (#8225)	10	2	8	0	0	cff13efe0f68	NOT_REVIEWED	
+LOW	0e1e2e31f7c23a96f781c9c27773abafc2d8c7d3	NO_PATCH_EQUIVALENT	test: renew approved v1.5 runtime waivers through October 31 (#6634) (#6641)	3	0	3	0	0	51460d847a53	NOT_REVIEWED	
+LOW	1ee10bb0b18b017ca18b42db3993426c008c54dc	NO_PATCH_EQUIVALENT	fix(pricing): backport #6384 and #7713 to hotfix/1.5.1 (Claude 5 family and Opus 5.5 prices) (#8213)	2	0	2	0	0	d361d41919fb,35fc9bb2ee7f	NOT_REVIEWED	
+LOW	2e643dc2eb5ff84d9853ecaa6961a87a8e4043ae	NO_PATCH_EQUIVALENT	fix(escalate): backport #8231 to hotfix/1.5.1 (keep alerting through an escalate.sh override that predates incident keys) (#8232)	4	1	3	0	0	ab2ff1edd17e	NOT_REVIEWED	
+LOW	2fdca453195c413f5a0446f63f90d61826288063	NO_PATCH_EQUIVALENT	build(bazel): register herdr errorcode_test.go for the #6637 backport	1	0	1	0	0	b191701a787a	NOT_REVIEWED	
+LOW	36357380ec595db0ccc9bbd6ccf3a739b9a7c748	NO_PATCH_EQUIVALENT	test(testenv): drop GC_TEST_ALLOW_HOST_CLAUDE from the hotfix env-read baseline	0	0	0	0	0		NOT_REVIEWED	
+LOW	4f698fe2a7eefae49e545c5e38189f1b63fb9b39	NO_PATCH_EQUIVALENT	chore: release v1.5.1 (#8260)	0	0	0	0	0		NOT_REVIEWED	
+LOW	617ea2849ae0b1f62d4fac6469a3264ab9b1d7ec	NO_PATCH_EQUIVALENT	docs(changelog): gc 1.5.1 release notes (#7819)	0	0	0	0	0		NOT_REVIEWED	
+LOW	742dc64d5978471fdf55bd50979639c53c9ed982	NO_PATCH_EQUIVALENT	fix(runtime): an exec adapter's start or provision that exits 2 is a failure (backport #8204) (#8220)	4	0	4	0	0	330f8b4a0b36	NOT_REVIEWED	
+LOW	a0f4b43d94258de613cc3fedcdd549e53507dc84	NO_PATCH_EQUIVALENT	ci(bazel): hotfix/1.5.1 executes on rbe-west, not the retired cherry loopback farm	0	0	0	0	0		NOT_REVIEWED	
+LOW	ac91e898c6ec7b54c14242ca66602b33eef92a98	NO_PATCH_EQUIVALENT	ci(bazel): stop forwarding the runner's HOME and PATH into rbe-west test actions	2	0	2	0	0		NOT_REVIEWED	
+LOW	c1362ffbfe7b989cf0942b74d23471812a4add28	NO_PATCH_EQUIVALENT	fix(dolt): backport #7997 and #7993 to hotfix/1.5.1 (compactor skips rigs on another Dolt endpoint; shared-database docs) (#8215)	5	0	5	0	0	b0e03c924bda,4a1068a1da6d	NOT_REVIEWED	
+LOW	cd5a45acc3a80a2ade483131a24ca8fa1b3b87bb	NO_PATCH_EQUIVALENT	fix(doltorphan): never delete a live Dolt data dir when lsof times out (backport #7138) (#7507)	2	0	2	0	0	1fd5c3dc5858	NOT_REVIEWED	
+LOW	d0dde80e410744a287a63a1ef8d3df4b5f485345	NO_PATCH_EQUIVALENT	test(census): bank the hotfix all-source baselines CI measures	2	0	2	0	0		NOT_REVIEWED	
+LOW	f66474617d2bb7fbe51a3d746da5f3ceab2b8517	NO_PATCH_EQUIVALENT	chore: release v1.5.0 (#7043)	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	039e89f95ea31cc1de8eb4a3f7805def1e18f03f	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #8239 from gastownhall/rel151/bd132-final-pin	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	212e4c024098bd8bebc0ac44ac8e5473ed28d318	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7092 from gastownhall/ci/hotfix-1.5.1-rbe-west	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	2aeb4c56c87dc4265d693a38820381c6eb967537	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7067 from gastownhall/rel15/sup151-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	37a099cc10f0efdaa2e2253e367a0b35a56d8cf0	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7068 from gastownhall/rel15/waivers151-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	58942ca375ccf6ea4bff807b899b40e33ccb6145	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7075 from gastownhall/rel15/split151-c-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	58df3761a5fd8a6252b95517132dc1f1759cb8e8	MERGE_NOT_PATCH_CLASSIFIED	Merge #7063: hotfix/1.5.1 cherry-pick main fixes, group A	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	6838b1c146c713edaae85b93b131ed9f347bd4c6	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7073 from gastownhall/rel15/mainci151-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	6d74c5f1038b4ec1991fdc7e47a6de1c6a43d1c3	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7122 from gastownhall/rel15/bd132gc-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	8c93714c9050e306c97c6eaa7915a92da73dfb53	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7086 from gastownhall/rel15/pins151-pins-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	96f6a55dd177b7454a2f3d7920f171a0a27b5053	MERGE_NOT_PATCH_CLASSIFIED	Merge hotfix/1.5.1 (group A, #7063) into group B	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	973a62fec2fe909f475fa540f44051b4bd4c0a42	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7112 from gastownhall/rel15/split151-backport-1	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	9adecd1f3d9e2c35688a92d47fef3efc7289ffe9	MERGE_NOT_PATCH_CLASSIFIED	Merge #7065: hotfix/1.5.1 cherry-pick #7022 events rotation loss fix (group C)	0	0	0	0	0	aa66f2b601a8	NOT_REVIEWED	
+MANUAL_MERGE	9d970f7cc8472b1e5fdca0391a15ffb887af01b4	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #8238 from gastownhall/rel151/repin-core	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	a25ce2874287fab415e5ae07d0554b0042c4308e	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #6559 from gastownhall/rel15/doltkill-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	a43e09a57d0d751ce4a59fcbe8645da722c17139	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7139 from gastownhall/rel15/split151-backport-2	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	d02a306057053cc52b3730664fc0e1b4abd51869	MERGE_NOT_PATCH_CLASSIFIED	Merge hotfix/1.5.1 (groups A #7063 and B #7064) into group C	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	d13195c8caa55bc46ec3a8c0b5d6236b0480e1a3	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #8237 from gastownhall/rel151/bd132rc3-pin	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	d5f22b8dec3cbe701bc45a7fac8ede796b46a2d5	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #7091 from gastownhall/rel15/pins151-import-version-backport	0	0	0	0	0		NOT_REVIEWED	
+MANUAL_MERGE	e847db742bbcc22c4f61773dc1f7f59134b51d21	MERGE_NOT_PATCH_CLASSIFIED	Merge #7064: hotfix/1.5.1 cherry-pick main fixes, group B (#6802 chain)	0	0	0	0	0	5f559b68cd20	NOT_REVIEWED	
+MANUAL_MERGE	f41e5e05be06cc7330f0e2bc3e7160148016674a	MERGE_NOT_PATCH_CLASSIFIED	Merge pull request #8046 from gastownhall/rel15/csells-bp151	0	0	0	0	0		NOT_REVIEWED	

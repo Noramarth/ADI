@@ -28,21 +28,21 @@ ADI-026,ADOPTAT,Intenturi cross-system durabile,"Fencing / reconciliere a efecte
 ADI-027,ADOPTAT,Dependențe condiționale semantice,Invalidare selectivă a dovezilor când se schimbă contractul sau baza.,VAL-03,W039
 ADI-028,ADOPTAT,Dovezi și fixture-uri protejate,Date sintetice persistente inclusiv fake_admin; retenție și redaction.,ONB-22,W016
 ADI-029,ADOPTAT,"PCR separat, fără muncă artificială",Finalizarea este certificată și nu redeschide opțiuni infinite.,GEC-06,W037
-ADI-T001,ADOPTAT,Fork controlat Gas City + Codex ACP,"Go/Gas City core; una singură instanță scheduler; Codex login ChatGPT, fără API facturabil.",W007,W007
-ADI-T002,ADOPTAT,Cleanup verificat pe dependențe,Disable→audit→remove cu regresii; nu minimizare mecanică a fișierelor.,W011,W011
-ADI-T003,ADOPTAT,Autoritate unificată și mutații tipizate,Intent durabil și enforcement la domeniu/persistență/execuție.,W013,W013
-ADI-T004,ADOPTAT,"Izolare Linux, sandbox și credențiale",Trei frontiere; nested Podman/Codex trebuie demonstrate fără fallback full access.,W014,W014
-ADI-T005,ADOPTAT,"Persistență, recovery, verified restore",Beads/Dolt păstrate; cross-system reconcile; backup dincolo de Dolt maintenance.,W021,W021
-ADI-T006,ADOPTAT,Evidence și acceptare independentă,"IMPLEMENTING→SUBMITTED→VERIFYING→VERIFIED→ACCEPTED→PROMOTED, cu invalidări.",W024,W024
-ADI-T007,ADOPTAT,Progress global și GEC,Nu se echivalează coada READY goală cu epuizarea; intervenții consolidate.,W036,W036
-ADI-T008,ADOPTAT,Git bidirecțional și promovare,"Repo oficial izolat; workspaces separate, snapshots, signals, CAS ref.",W023,W023
-ADI-T009,ADOPTAT,Cost zero suplimentar,Quota admission fail-closed + protecție reală provider-side; fără cumpărare credite.,W030,W030
-ADI-T010,ADOPTAT,Specificație canonică → obligații,"Contract protejat distinct de AGENTS.md, Beads, Goals și rezumate.",W018,W018
-ADI-T011,ADOPTAT,Independent harness și pilot,"Validare adversarială, oracle protejat, pilot real dar dispensabil.",W045,W045
-ADI-T012,ADOPTAT,"Upstream, versioning și releases","Backport selectiv, proveniență, migrare controlată și gates anti-degradare.",W046,W046
-ADI-T013,ADOPTAT,Implementare dependency-driven,"Gates de autoritate și securitate înaintea Codex unattended; DAG, nu waterfall.",W001,W001
-ADI-T014,ADOPTAT,Operator GUI și live prompt,GUI desktop-first; live steer și revizie persistentă separate; receipts observabile.,W032,W032
-ADI-T015,FUNCȚIONAL CONFIRMAT; DETALII T015 v0.1 PROPUNERE,Creare/import/mentenanță proiect,4 intrări vizibile; audit/spec/setup intake; reguli de adopție încă în review.,W026,W026
+ADI-T001,ADOPTAT,Fork controlat Gas City + Codex ACP,"Go/Gas City core; una singură instanță scheduler; Codex login ChatGPT, fără API facturabil.",ARCH-01,W007
+ADI-T002,ADOPTAT,Cleanup verificat pe dependențe,Disable→audit→remove cu regresii; nu minimizare mecanică a fișierelor.,UP-01,W011
+ADI-T003,ADOPTAT,Autoritate unificată și mutații tipizate,Intent durabil și enforcement la domeniu/persistență/execuție.,AUTH-01,W013
+ADI-T004,ADOPTAT,"Izolare Linux, sandbox și credențiale",Trei frontiere; nested Podman/Codex trebuie demonstrate fără fallback full access.,SEC-01,W014
+ADI-T005,ADOPTAT,"Persistență, recovery, verified restore",Beads/Dolt păstrate; cross-system reconcile; backup dincolo de Dolt maintenance.,REC-01,W021
+ADI-T006,ADOPTAT,Evidence și acceptare independentă,"IMPLEMENTING→SUBMITTED→VERIFYING→VERIFIED→ACCEPTED→PROMOTED, cu invalidări.",VAL-01,W024
+ADI-T007,ADOPTAT,Progress global și GEC,Nu se echivalează coada READY goală cu epuizarea; intervenții consolidate.,GEC-01,W036
+ADI-T008,ADOPTAT,Git bidirecțional și promovare,"Repo oficial izolat; workspaces separate, snapshots, signals, CAS ref.",GIT-01,W023
+ADI-T009,ADOPTAT,Cost zero suplimentar,Quota admission fail-closed + protecție reală provider-side; fără cumpărare credite.,COST-05,W030
+ADI-T010,ADOPTAT,Specificație canonică → obligații,"Contract protejat distinct de AGENTS.md, Beads, Goals și rezumate.",SPEC-01,W018
+ADI-T011,ADOPTAT,Independent harness și pilot,"Validare adversarială, oracle protejat, pilot real dar dispensabil.",TEST-02,W045
+ADI-T012,ADOPTAT,"Upstream, versioning și releases","Backport selectiv, proveniență, migrare controlată și gates anti-degradare.",UP-01,W046
+ADI-T013,ADOPTAT,Implementare dependency-driven,"Gates de autoritate și securitate înaintea Codex unattended; DAG, nu waterfall.",GEC-03,W001
+ADI-T014,ADOPTAT,Operator GUI și live prompt,GUI desktop-first; live steer și revizie persistentă separate; receipts observabile.,GUI-04,W032
+ADI-T015,FUNCȚIONAL CONFIRMAT; DETALII T015 v0.1 PROPUNERE,Creare/import/mentenanță proiect,4 intrări vizibile; audit/spec/setup intake; reguli de adopție încă în review.,ONB-01,W026
 GUI-01,TEST REQUIRED,Operator GUI,Toate operațiunile cotidiene necesare sunt accesibile fără CLI.,GUI-01,W032
 GUI-02,TEST REQUIRED,Operator GUI,"Un proiect activ arată starea reală, obligațiile și atențiile relevante.",GUI-02,W032
 GUI-03,TEST REQUIRED,Operator GUI,"Fluxul live identifică sesiunea, turnul și prospețimea datelor.",GUI-03,W032
@@ -57,11 +57,11 @@ GUI-11,TEST REQUIRED,Operator GUI,Două taburi/clienti care trimit simultan păs
 GUI-12,TEST REQUIRED,Operator GUI,Restartul între dispatch și confirmare nu duce la reemitere duplicată.,GUI-12,W032
 GUI-13,TEST REQUIRED,Operator GUI,Schimbarea generației sesiunii nu poate livra mesajul destinatarului greșit.,GUI-13,W032
 GUI-14,TEST REQUIRED,Operator GUI,"Lipsa suportului live este indicată onest, cu fallback explicit.",GUI-14,W032
-GUI-15,TEST REQUIRED,Operator GUI,UI read-only și încercările de API fără autoritate sunt refuzate de backend.,GUI-15,W032
+GUI-15,TEST REQUIRED,Operator GUI,"În modul read-only, citirile autorizate funcționează; mutațiile din UI sau direct prin API fără autoritate sunt refuzate de backend.",GUI-15,W032
 GUI-16,TEST REQUIRED,Operator GUI,Niciun secret de autentificare Codex/ADI nu ajunge în transcript/export.,GUI-16,W032
 GUI-17,TEST REQUIRED,Operator GUI,Quota insuficientă nu declanșează acces la servicii facturabile.,GUI-17,W032
-GUI-18,TEST REQUIRED,Operator GUI,"Stările GEC, PCR și IID sunt vizibile și semantic distincte.",GUI-18,W032
-GUI-19,TEST REQUIRED,Operator GUI,Operatorul poate aplica rezoluții umane parțiale fără CLI.,GUI-19,W032
+GUI-18,TEST REQUIRED,Operator GUI,"Stările GEC, PCR și IID sunt vizibile și semantic distincte.",GUI-18,W040
+GUI-19,TEST REQUIRED,Operator GUI,Operatorul poate aplica rezoluții umane parțiale fără CLI.,GUI-19,W040
 GUI-20,TEST REQUIRED,Operator GUI,Un semnal de siguranță poate bloca efecte noi independent de livrarea steerului.,GUI-20,W032
 GUI-21,TEST REQUIRED,Operator GUI,Pierderea SSE nu modifică starea autoritativă și nu elimină operațiuni pendinte.,GUI-21,W032
 GUI-22,TEST REQUIRED,Operator GUI,"Testele GUI pot utiliza simulatoare/fake, fără acces la proiecte reale.",GUI-22,W032
@@ -84,13 +84,13 @@ ONB-14,TEST REQUIRED,Project Onboarding,"Credentialele și secretele nu sunt exp
 ONB-15,TEST REQUIRED,Project Onboarding,Importul remote nu accesează rețeaua sau resurse private fără autoritate.,ONB-15,W026
 ONB-16,TEST REQUIRED,Project Onboarding,Schimbarea codului importat invalidează selective dovezile care depind de versiunea anterioară.,ONB-16,W026
 ONB-17,TEST REQUIRED,Project Onboarding,Draftul și progresul onboardingului se recuperează după restart/crash.,ONB-17,W026
-ONB-18,TEST REQUIRED,Project Onboarding,Importul nu activează Codex unpaid-risk fără gates T004/T009/T011.,ONB-18,W026
+ONB-18,TEST REQUIRED,Project Onboarding,Importul nu activează execuția Codex cu model AI fără verificările T004/T009/T011; inventarierea offline/fake nu constituie admitere.,ONB-18,W034
 ONB-19,TEST REQUIRED,Project Onboarding,"GUI permite vizualizarea auditului, a documentelor lipsă, a blocajelor și a deciziilor.",ONB-19,W026
 ONB-20,TEST REQUIRED,Project Onboarding,O comandă de import repetată cu cheie identică este idempotentă.,ONB-20,W026
 ONB-21,TEST REQUIRED,Project Onboarding,"Proiectele fără Git, cu submodule/LFS sau cu istoric incomplet sunt diagnosticate fără presupuneri.",ONB-21,W026
 ONB-22,TEST REQUIRED,Project Onboarding,Datele sintetice persistente și fixtures sunt conservate la adoptare și cleanup.,ONB-22,W026
 ONB-23,TEST REQUIRED,Project Onboarding,"Blocajele normative sunt consolidate conform T007, nu prezentate ca aprobări separate pentru fiecare artefact.",ONB-23,W026
-ONB-24,TEST REQUIRED,Project Onboarding,Admiterea și generarea DAG-ului respectă contractul canonic T010 și independența verificării T006.,ONB-24,W026
+ONB-24,TEST REQUIRED,Project Onboarding,Admiterea și generarea DAG-ului respectă contractul canonic T010 și independența verificării T006.,ONB-24,W027
 SEC-01,TEST REQUIRED,SEC,"Workerul nu poate citi RoT, credentiale, Git oficial sau Beads fără broker.",SEC-01,W014
 SEC-02,TEST REQUIRED,SEC,"Sandbox nesting, AppArmor, seccomp și network denial sunt probate pe gazdă.",SEC-02,W014
 SEC-03,TEST REQUIRED,SEC,Root of Trust nu poate fi modificat de implementator sau de evaluator.,SEC-03,W014
@@ -195,7 +195,7 @@ UP-13,TEST REQUIRED,UP,Upgrade-urile obișnuite nu opresc proiecte independente.
 UP-14,TEST REQUIRED,UP,Vulnerabilitățile critice activează măsuri de protecție.,UP-14,W046
 UP-15,TEST REQUIRED,UP,Upgrade-ul nu necesită servicii obligatorii facturabile.,UP-15,W046
 TEST-01,TEST REQUIRED,TEST,"Fault injection în controller, Git, DB, filesystem și Codex.",TEST-01,W042
-TEST-02,TEST REQUIRED,TEST,Pilot dispensabil certificat de oracle independent.,TEST-02,W042
+TEST-02,TEST REQUIRED,TEST,Pilot dispensabil certificat de oracle independent.,TEST-02,W045
 TEST-03,TEST REQUIRED,TEST,Certificarea nu poate fi obținută de singurul implementator.,TEST-03,W042
 TEST-04,TEST REQUIRED,TEST,Suite locale nu depind de CI exclusiv/plătit.,TEST-04,W042
 OBS-01,TEST REQUIRED,OBS,"Logurile sunt sanitizate, iar stările UNKNOWN și STALE explicite.",OBS-01,W016

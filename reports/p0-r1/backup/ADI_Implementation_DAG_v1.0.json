@@ -1,0 +1,566 @@
+{
+  "schema_version": "adi.execution-dag.v1",
+  "status": "DESIGN_ONLY_NOT_EXECUTED",
+  "root_spec": "ADI-MASTER-v1.0",
+  "nodes": [
+    {
+      "id": "W001",
+      "phase": "P0",
+      "title": "Registru decizii, surse și versiuni",
+      "depends_on": [],
+      "acceptance": "Deciziile și statusurile sunt trasabile; fără presupuneri normative",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W002",
+      "phase": "P0",
+      "title": "Gas City baseline SHA + inventar release",
+      "depends_on": [
+        "W001"
+      ],
+      "acceptance": "Commit fixat, licențe, toolchain și release hash documentate",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W003",
+      "phase": "P0",
+      "title": "Inventar KEEP/HARDEN/EXTEND/DISABLE/REMOVE",
+      "depends_on": [
+        "W002"
+      ],
+      "acceptance": "Fiecare componentă relevantă are owner și justificare",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W004",
+      "phase": "P0",
+      "title": "Matrice contracte→teste și oracle design",
+      "depends_on": [
+        "W001"
+      ],
+      "acceptance": "29 concepte + T001–T015 mapate la teste verificabile",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W005",
+      "phase": "P0",
+      "title": "Preflight Linux/FS/identitate/cost",
+      "depends_on": [
+        "W001"
+      ],
+      "acceptance": "Capabilități observate, limite POSIX/NTFS și blocaje definite",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W006",
+      "phase": "P1",
+      "title": "Oracle independent protejat, bootstrap",
+      "depends_on": [
+        "W004",
+        "W005"
+      ],
+      "acceptance": "Oracle/testele protejate nu sunt modificabile de worker",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W007",
+      "phase": "P1",
+      "title": "Fork controlat la SHA fixat",
+      "depends_on": [
+        "W002",
+        "W003"
+      ],
+      "acceptance": "Build sursă reproducibil și upstream păstrat read-only",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W008",
+      "phase": "P1",
+      "title": "Bazel local și test suite baseline",
+      "depends_on": [
+        "W007",
+        "W005"
+      ],
+      "acceptance": "Teste upstream executabile local, gaps catalogate",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W009",
+      "phase": "P1",
+      "title": "GUI mock local read-only",
+      "depends_on": [
+        "W007",
+        "W008"
+      ],
+      "acceptance": "Cockpit utilizabil cu date sintetice, fără backend privilegiat",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W010",
+      "phase": "P1",
+      "title": "Pilot sintetic și scenarii adversariale",
+      "depends_on": [
+        "W004"
+      ],
+      "acceptance": "Specificație și oracle extern definite înainte de run",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W011",
+      "phase": "P1",
+      "title": "Cleanup provider și funcții inutile",
+      "depends_on": [
+        "W003",
+        "W007",
+        "W008"
+      ],
+      "acceptance": "Disable, audit dependințe, regresie; fără eliminări oarbe",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W012",
+      "phase": "P2",
+      "title": "Root of Trust și identități",
+      "depends_on": [
+        "W006",
+        "W008"
+      ],
+      "acceptance": "Politici, semnături/autoritate revocabile, separare OS",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W013",
+      "phase": "P2",
+      "title": "Mutation intents + enforcement typed",
+      "depends_on": [
+        "W012"
+      ],
+      "acceptance": "CLI/API/internal/GC nu pot ocoli aceeași autoritate",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W014",
+      "phase": "P2",
+      "title": "PoC izolarea Linux/nested sandbox",
+      "depends_on": [
+        "W005",
+        "W012"
+      ],
+      "acceptance": "Podman/namespace/AppArmor/seccomp verificate fail-closed",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W015",
+      "phase": "P2",
+      "title": "Broker OS de efecte protejate",
+      "depends_on": [
+        "W013",
+        "W014"
+      ],
+      "acceptance": "Workerul nu scrie direct în RoT, Beads, Git oficial",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W016",
+      "phase": "P2",
+      "title": "Jurnal și evidence store protejate",
+      "depends_on": [
+        "W012",
+        "W013"
+      ],
+      "acceptance": "Evidence imutabilă logic, redaction, tamper detection",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W017",
+      "phase": "P2",
+      "title": "Suite negative de autoritate și sandbox",
+      "depends_on": [
+        "W006",
+        "W013",
+        "W014"
+      ],
+      "acceptance": "Bypass adversarial refuzat; teste independente",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W018",
+      "phase": "P3",
+      "title": "Contract canonic și obligation registry",
+      "depends_on": [
+        "W013",
+        "W016"
+      ],
+      "acceptance": "Obligații versionate cu autoritate și proveniență",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W019",
+      "phase": "P3",
+      "title": "Compilation obligations→Formula v2 DAG",
+      "depends_on": [
+        "W018",
+        "W011"
+      ],
+      "acceptance": "DAG tipizat, coverage și dependențe condiționale",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W020",
+      "phase": "P3",
+      "title": "Beads/Dolt fenced state și op journal",
+      "depends_on": [
+        "W013",
+        "W016",
+        "W008"
+      ],
+      "acceptance": "CAS conditional, pending unknown, replay fără dublare",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W021",
+      "phase": "P3",
+      "title": "Backup și restore multi-store",
+      "depends_on": [
+        "W020",
+        "W017"
+      ],
+      "acceptance": "Restore din copii izolate, fixture + evidențe validate",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W022",
+      "phase": "P3",
+      "title": "Repository worker izolate + snapshots",
+      "depends_on": [
+        "W015",
+        "W016",
+        "W020"
+      ],
+      "acceptance": "Fără write referințe oficiale; recuperare WIP",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W023",
+      "phase": "P3",
+      "title": "Git signals, candidate admission, promotion",
+      "depends_on": [
+        "W022",
+        "W013"
+      ],
+      "acceptance": "Ref CAS + rollback/reconcile cross-system dovedit",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W024",
+      "phase": "P3",
+      "title": "Independent acceptance validator",
+      "depends_on": [
+        "W016",
+        "W018",
+        "W023",
+        "W017"
+      ],
+      "acceptance": "Implementatorul nu poate accepta/promova singur",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W025",
+      "phase": "P3",
+      "title": "GUI proiecte și activitate persistentă",
+      "depends_on": [
+        "W009",
+        "W018",
+        "W020"
+      ],
+      "acceptance": "UI arată stări reale, fresh/stale, no shell",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W026",
+      "phase": "P3",
+      "title": "Onboarding 4 fluxuri + intake sandbox",
+      "depends_on": [
+        "W025",
+        "W015",
+        "W018"
+      ],
+      "acceptance": "Surse snapshot read-only, fără scripts/hook-uri",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W027",
+      "phase": "P3",
+      "title": "Audit/assessment și spec reconciliation",
+      "depends_on": [
+        "W026",
+        "W019"
+      ],
+      "acceptance": "Dosar import cu fapte/draft/ambiguități și plan",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W028",
+      "phase": "P4",
+      "title": "Codex ACP steering / app-server PoC",
+      "depends_on": [
+        "W014",
+        "W008"
+      ],
+      "acceptance": "Capabilities v1/v2 verificate empiric; turn ID exact",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W029",
+      "phase": "P4",
+      "title": "Admitere cont/quota Codex",
+      "depends_on": [
+        "W015",
+        "W028"
+      ],
+      "acceptance": "Doar ChatGPT valid, unknown deny, no API keys",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W030",
+      "phase": "P4",
+      "title": "Protecție efectivă contra creditelor plătite",
+      "depends_on": [
+        "W029"
+      ],
+      "acceptance": "Dovada controlului provider-side fără credit-use; gate dur",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W031",
+      "phase": "P4",
+      "title": "Codex turn lifecycle + live steer durabil",
+      "depends_on": [
+        "W028",
+        "W029",
+        "W020",
+        "W013"
+      ],
+      "acceptance": "No accidental new turn, receipts și restart reconcile",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W032",
+      "phase": "P4",
+      "title": "GUI Prompt Studio și versiuni obiectiv",
+      "depends_on": [
+        "W031",
+        "W025"
+      ],
+      "acceptance": "GUI-01..24; live status != applied, edit diff",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W033",
+      "phase": "P4",
+      "title": "Sandbox tool subprocess + credențiale",
+      "depends_on": [
+        "W014",
+        "W028",
+        "W017"
+      ],
+      "acceptance": "Worker code nu accesează secrete/control plane",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W034",
+      "phase": "P4",
+      "title": "Admission activare Codex unattended",
+      "depends_on": [
+        "W030",
+        "W033",
+        "W031",
+        "W024"
+      ],
+      "acceptance": "Gates securitate, quota, acceptance obligatorii",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W035",
+      "phase": "P5",
+      "title": "Dynamic discovery și frontieră bounded",
+      "depends_on": [
+        "W019",
+        "W018",
+        "W020"
+      ],
+      "acceptance": "Nu există muncă inventată; fairness și coverage",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W036",
+      "phase": "P5",
+      "title": "Project state machine + GEC validator",
+      "depends_on": [
+        "W035",
+        "W021",
+        "W024"
+      ],
+      "acceptance": "READY gol nu certifică epuizare; quiescence fence",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W037",
+      "phase": "P5",
+      "title": "PCR și IID separate",
+      "depends_on": [
+        "W036",
+        "W021"
+      ],
+      "acceptance": "Completed!=human blocked!=incident",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W038",
+      "phase": "P5",
+      "title": "Human resolution dossier și aplicare parțială",
+      "depends_on": [
+        "W036",
+        "W025"
+      ],
+      "acceptance": "Blocaje deduplicate; reia tot progresul legitim",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W039",
+      "phase": "P5",
+      "title": "Semantic evidence invalidation",
+      "depends_on": [
+        "W024",
+        "W023",
+        "W035"
+      ],
+      "acceptance": "Contract/base changes invalidează dovezi relevante",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W040",
+      "phase": "P5",
+      "title": "GUI complet work/evidence/Git/decisions",
+      "depends_on": [
+        "W025",
+        "W032",
+        "W038",
+        "W039"
+      ],
+      "acceptance": "Operatorul poate gestiona fără CLI",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W041",
+      "phase": "P5",
+      "title": "Autonomous controller policy și reconciliation",
+      "depends_on": [
+        "W034",
+        "W035",
+        "W036",
+        "W039"
+      ],
+      "acceptance": "Rulare unattended până la GEC/PCR/IID/WAIT",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W042",
+      "phase": "P6",
+      "title": "Integrare fault injection cross-system",
+      "depends_on": [
+        "W017",
+        "W021",
+        "W023",
+        "W032",
+        "W041"
+      ],
+      "acceptance": "Crash, stale, double action, and recovery tests",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W043",
+      "phase": "P6",
+      "title": "Pilot end-to-end dispensabil",
+      "depends_on": [
+        "W010",
+        "W042",
+        "W027",
+        "W040"
+      ],
+      "acceptance": "Aplicație sintetică, conflict, schimbare contract, GEC/PCR",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W044",
+      "phase": "P6",
+      "title": "Teste adversariale și cost control",
+      "depends_on": [
+        "W043",
+        "W030",
+        "W042"
+      ],
+      "acceptance": "Politică, supply chain, quota, Git, prompts",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W045",
+      "phase": "P6",
+      "title": "Certificare independentă finală",
+      "depends_on": [
+        "W044",
+        "W006",
+        "W024"
+      ],
+      "acceptance": "Oracle validează obligațiile, nu verdictul ADI",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W046",
+      "phase": "P7",
+      "title": "Upstream update intake + release governance",
+      "depends_on": [
+        "W011",
+        "W023",
+        "W045"
+      ],
+      "acceptance": "Patch ledger, migrare, refuz fallback nesigur",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W047",
+      "phase": "P7",
+      "title": "Release reproducibil + manifest",
+      "depends_on": [
+        "W045",
+        "W046",
+        "W021"
+      ],
+      "acceptance": "Hash/SBOM/evidențe/teste, instalare locală",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W048",
+      "phase": "P7",
+      "title": "Runbooks, operare GUI și recovery",
+      "depends_on": [
+        "W047",
+        "W040"
+      ],
+      "acceptance": "Operator read-only/status/restore/incident documentate",
+      "kind": "implementation_work_package"
+    },
+    {
+      "id": "W049",
+      "phase": "P7",
+      "title": "Real-project admission gate",
+      "depends_on": [
+        "W047",
+        "W048",
+        "W045"
+      ],
+      "acceptance": "Verifică baseline pilot și revocare cert la update",
+      "kind": "implementation_work_package"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+=== UPSTREAM COMPARISON ===
+Stable tag: v1.5.1
+Stable commit: 4f698fe2a7eefae49e545c5e38189f1b63fb9b39
+Research commit: 6dce31bbb68e31a95482815050a0ace951be47ce
+
+=== ANCESTRY ===
+Stable release is NOT a direct ancestor
+This may reflect a separate release branch
+
+=== COMMIT DIFFERENCE ===
+Commits stable -> research: 1828
+Commits research -> stable: 172
+
+=== OVERALL FILE DIFFERENCE ===
+ 6620 files changed, 1476888 insertions(+), 112228 deletions(-)
+
+=== ADI COMPONENT INVENTORY ===
+COMPONENT                                      FILES  CHANGED
+internal/git                                      16        6
+internal/worktree                                 10        4
+internal/runtime/acp                              70       64
+internal/beads                                   609      427
+internal/citywriteauth                             7        4
+internal/opjournal                               112      112
+internal/coordclass                               15       12
+internal/readywork                                14       14
+internal/dispatch                                 53       47
+internal/convergence                              54       16
+internal/formula                                  49       22
+internal/sourceworkflow                            7        6
+internal/rollout                                  30       17
+internal/api/dashboardspa/web/frontend           264       50
+cmd/gc                                          2493     1916
+
+=== PINNED TOOLCHAIN ===
+9.3.1
+module github.com/gastownhall/gascity
+
+go 1.27.4
+
+=== W002.2 INVENTORY COMPLETE ===

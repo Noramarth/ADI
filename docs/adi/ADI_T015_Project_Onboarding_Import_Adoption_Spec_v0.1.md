@@ -9,7 +9,7 @@ conversion: "format-only, normative status unchanged"
 
 # ADI-T015 Project Creation, Import & Adoption — v0.1
 
-**Status:** cele patru funcționalități de onboarding sunt confirmate; detaliile tehnice T015 v0.1 rămân PROPUSE.
+**Status:** cele patru funcționalități de onboarding sunt confirmate; detaliile tehnice T015 v0.1, inclusiv precizarea P0-R1 privind preview-ul, rămân PROPUSE, în așteptarea aprobării explicite.
 
 # Obiectiv și poziționare
 
@@ -36,9 +36,9 @@ Acest contract completează ADI-T014 (GUI), ADI-T010 (obligații canonice), ADI-
 
 3.  **Materials:** catalog vizual pentru surse și dovezi; drag-and-drop, selecție multiplă, import din foldere; afișare statutul *available / missing / optional / disputed / not applicable*.
 
-4.  **Intake preview:** fișiere, dimensiuni, tipuri, referințe, HEAD, secret-risk, symlinks, submodule/LFS, copii duplicate, conflict cu proiecte ADI existente.
+4.  **Pre-capture metadata preview (PROPUS):** doar metadate minim necesare și sigure (identitate sursă, tip generic, estimare volum, risc evident de sursă), fără parsare de conținut, hooks sau execuție. Analiza de secrete, symlinks, submodule/LFS, duplicate și riscuri din conținut se face după captură, pe copia izolată.
 
-5.  **Read-only reconnaissance:** construiește un snapshot izolat și inventariază sursele fără să execute scripturi din proiect.
+5.  **Capture & read-only reconnaissance:** construiește un snapshot izolat, îl identifică și inventariază conținutul acestuia fără executarea scripturilor din proiect.
 
 6.  **Audit & reconciliation:** stabilește ce este verificat, ce este inferat, ce este contradictoriu, ce documente trebuie cerute și ce constrângeri sunt aplicabile.
 
@@ -128,7 +128,7 @@ Acceptă proiecte interne ADI sau externe, agentice sau legacy. Fixați baseline
 
 # Securitatea importului și protecția sursei
 
-1.  **Capture first:** importul începe pe un snapshot/copie izolată, cu sursa originală nemodificată. Numai după stabilirea autorității pot fi făcute modificări intenționate în proiectele reale.
+1.  **Capture before content inspection:** după previzualizarea minimală de metadate (fără parsare), importul propriu-zis începe pe un snapshot/copie izolată, cu sursa originală nemodificată. Numai după stabilirea autorității pot fi făcute modificări intenționate în proiectele reale.
 
 2.  **Archive safety:** previne path traversal, symlink escapes, arhive cu volum excesiv, tipuri de fișiere periculoase și execuția conținutului importat.
 
@@ -189,7 +189,7 @@ După admitere, operatorul poate trimite instrucțiuni live Codex și modifica o
 | ONB-15 | Importul remote nu accesează rețeaua sau resurse private fără autoritate. |
 | ONB-16 | Schimbarea codului importat invalidează selective dovezile care depind de versiunea anterioară. |
 | ONB-17 | Draftul și progresul onboardingului se recuperează după restart/crash. |
-| ONB-18 | Importul nu activează Codex unpaid-risk fără gates T004/T009/T011. |
+| ONB-18 | Importul nu activează execuția Codex cu model AI fără verificările T004/T009/T011; inventarierea offline/fake și proiectele sintetice nu reprezintă admitere la execuția reală. |
 | ONB-19 | GUI permite vizualizarea auditului, a documentelor lipsă, a blocajelor și a deciziilor. |
 | ONB-20 | O comandă de import repetată cu cheie identică este idempotentă. |
 | ONB-21 | Proiectele fără Git, cu submodule/LFS sau cu istoric incomplet sunt diagnosticate fără presupuneri. |

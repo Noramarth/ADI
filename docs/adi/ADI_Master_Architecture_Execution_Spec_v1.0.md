@@ -322,11 +322,14 @@ Onboardingul oferă import incremental de surse locale, arhive și URL-uri Git a
 
 ## Secvența wizardului
 
+**Propunere P0-R1, încă neadoptată în detaliile T015:** înaintea capturii este permisă exclusiv o previzualizare minimală de metadate ale sursei, fără parsare activă, fără execuție și fără acces la secrete. Inventarul de conținut, detectarea riscurilor din fișiere și reconcilierile detaliate se efectuează doar pe snapshotul izolat.
+
+
 1.  Selectarea uneia dintre cele patru căi, cu reatașare idempotentă la proiect existent când este cazul.
 
-2.  Alegerea sursei și captura unui snapshot identificabil, păstrând originalul nemodificat.
+2.  Alegerea sursei, previzualizare minimă de metadate, apoi captura unui snapshot identificabil; originalul rămâne nemodificat.
 
-3.  Import de materiale, previzualizare, duplicate, avertismente, secrete, submodule/LFS și date lipsă.
+3.  Import de materiale și previzualizare detaliată exclusiv din snapshot: duplicate, avertismente, semnale de secrete, submodule/LFS și date lipsă.
 
 4.  Recunoaștere **read-only, fără executare** a scripturilor de proiect.
 
@@ -364,10 +367,10 @@ Un `git worktree` partajează obiecte și referințe Git cu repository-ul-mamă;
 
 | **Direcție** | **Semnale** | **Efect** |
 | --- | --- | --- |
-| Git$\to$ADI | `WORKTREE_CHANGED`, `INDEX_CHANGED`, `REF_ADVANCED`, `REF_REWRITTEN` | Reevaluează state, dependențe, snapshoturi și dovezi. |
-| Git$\to$ADI | `MERGE_CONFLICT`, `INTEGRATION_BASE_CHANGED`, `PROTECTED_REF_VIOLATION` | Înregistrează cauza și blochează efectele incompatibile. |
-| ADI$\to$Git | `WORKSPACE_PREPARE`, `SNAPSHOT_REQUESTED`, `CANDIDATE_SUBMITTED` | Creează/identifică candidate și salvează WIP. |
-| ADI$\to$Git | `INTEGRATION_REQUESTED`, `PROMOTION_AUTHORIZED`, `CLEANUP_AUTHORIZED` | Execută operațiile prin broker și verifică efectul. |
+| Git → ADI | `WORKTREE_CHANGED`, `INDEX_CHANGED`, `REF_ADVANCED`, `REF_REWRITTEN` | Reevaluează state, dependențe, snapshoturi și dovezi. |
+| Git → ADI | `MERGE_CONFLICT`, `INTEGRATION_BASE_CHANGED`, `PROTECTED_REF_VIOLATION` | Înregistrează cauza și blochează efectele incompatibile. |
+| ADI → Git | `WORKSPACE_PREPARE`, `SNAPSHOT_REQUESTED`, `CANDIDATE_SUBMITTED` | Creează/identifică candidate și salvează WIP. |
+| ADI → Git | `INTEGRATION_REQUESTED`, `PROMOTION_AUTHORIZED`, `CLEANUP_AUTHORIZED` | Execută operațiile prin broker și verifică efectul. |
 
 Semnalele sunt prompt transmise și durabile unde afectează autoritatea/consistența. Hooks Git și filesystem watchers (ex. inotify) sunt surse de observație, nu frontieră de securitate. Overflow/restart implică rescan și reconciliere. Fără a executa hookuri din surse neîncredere. Semnalele informative nu întrerup nejustificat workerii independenți; semnalele safety-critical împiedică noile efecte la broker chiar dacă livrarea către agent întârzie.
 
@@ -472,7 +475,9 @@ Aceste operațiuni definesc obligații de domeniu, nu rute HTTP definitive; sche
 
 # Planul de implementare și graf de dependențe
 
-Execuția este definită de **49 de work packages** (W001–W049), cu dependențe aciclice, proprietari și condiții de ieșire. Faza reprezintă un grupaj pentru observabilitate, **nu un lock global waterfall**. Activitățile fără dependențe neîndeplinite trebuie să poată avansa în paralel. `ADI_Implementation_DAG_v1.0.json` este companionul structural, *design-only*; nu activează automat niciun worker.
+Execuția este definită de **49 de work packages** (W001–W049), cu dependențe aciclice și condiții de ieșire. Rolurile responsabile și persoanele custodiene trebuie atribuite explicit înainte de execuția fiecărui pachet; nu sunt deja codificate în DAG. Faza reprezintă un grupaj pentru observabilitate, **nu un lock global waterfall**. Activitățile fără dependențe neîndeplinite trebuie să poată avansa în paralel. `ADI_Implementation_DAG_v1.0.json` este companionul structural, *design-only*; nu activează automat niciun worker.
+
+**P0-R1 CANDIDATE:** această revizie pregătește închiderea constatărilor din audit, dar rămâne în `ARCHITECTURE_FREEZE_REVIEW`. W001–W005 și preflight-ul gazdei necesită încă dovezi proprii.
 
 ## Milestone-uri și gates
 
@@ -486,6 +491,12 @@ Execuția este definită de **49 de work packages** (W001–W049), cu dependenț
 | `P5` | Autonomous lifecycle | Discovery bounded, GEC/PCR/IID, human resolutions, semantic invalidation. |
 | `P6` | Disposable pilot | Fault injection, adversarial suite și oracle independent certificate. |
 | `P7` | Release candidate | Upstream policy, reproducible build, runbooks, real-project admission guard. |
+
+## Correctiv P0-R1: delimitarea probelor Codex și a acceptării
+
+**Acest paragraf este o propunere de corecție a planului în stadiul `ARCHITECTURE_FREEZE_REVIEW`; nu autorizează execuția.** `W028` este exclusiv o probă ACP offline/fake, fără login, fără turn AI și fără executarea uneltelor unui agent real. `W029` poate verifica logica de admitere și răspunsuri simulate, iar `W030` trebuie să demonstreze protecția financiară provider-side pentru calea de autentificare aleasă. `W033` demonstrează izolarea subproceselor cu procese sintetice. Orice intervenție Codex într-un turn real, inclusiv prin `W031`, este interzisă până când `W030` și `W033` sunt acceptate. `W034` rămâne gate-ul execuției unattended.
+
+`W017` include obligatoriu brokerul OS efectiv (`W015`) și evidence store-ul protejat (`W016`). `W023` poate construi și demonstra controlul Git pe referințe sintetice, dar nu poate promova în repository-ul oficial înainte ca validatorul independent `W024` să fie instalat și să valideze promovarea. `W037` este precondiție pentru controllerul `W041`, GUI-ul final `W040` și pilotul `W043`. `W032` validează componente GUI; acceptarea `GUI-01..24` end-to-end aparține și lui `W040/W042`, iar `ONB-01..24` se validează la componentele relevante și în `W027/W043/W049`, fără a transforma detaliile propuse T015 în norme.
 
 ## Fences și execuția timpurie a GUI
 
@@ -585,21 +596,21 @@ Registrul conține sinteze operaționale ale deciziilor aprobate. În caz de dis
 
 | **ID** | **Decizie / statut** | **Rezumat contractual** | **Work** |
 | --- | --- | --- | --- |
-| `ADI-T001` | Fork controlat Gas City + Codex ACP <br> {\scriptsize\color{adiTeal}ADOPTAT} | Go/Gas City core; una singură instanță scheduler; Codex login ChatGPT, fără API facturabil. | `W007` |
-| `ADI-T002` | Cleanup verificat pe dependențe <br> {\scriptsize\color{adiTeal}ADOPTAT} | Disable→audit→remove cu regresii; nu minimizare mecanică a fișierelor. | `W011` |
-| `ADI-T003` | Autoritate unificată și mutații tipizate <br> {\scriptsize\color{adiTeal}ADOPTAT} | Intent durabil și enforcement la domeniu/persistență/execuție. | `W013` |
-| `ADI-T004` | Izolare Linux, sandbox și credențiale <br> {\scriptsize\color{adiTeal}ADOPTAT} | Trei frontiere; nested Podman/Codex trebuie demonstrate fără fallback full access. | `W014` |
-| `ADI-T005` | Persistență, recovery, verified restore <br> {\scriptsize\color{adiTeal}ADOPTAT} | Beads/Dolt păstrate; cross-system reconcile; backup dincolo de Dolt maintenance. | `W021` |
-| `ADI-T006` | Evidence și acceptare independentă <br> {\scriptsize\color{adiTeal}ADOPTAT} | Faze independente de implementare, verificare, acceptare, promovare și invalidare. | `W024` |
-| `ADI-T007` | Progress global și GEC <br> {\scriptsize\color{adiTeal}ADOPTAT} | Nu se echivalează coada READY goală cu epuizarea; intervenții consolidate. | `W036` |
-| `ADI-T008` | Git bidirecțional și promovare <br> {\scriptsize\color{adiTeal}ADOPTAT} | Repo oficial izolat; workspaces separate, snapshots, signals, CAS ref. | `W023` |
-| `ADI-T009` | Cost zero suplimentar <br> {\scriptsize\color{adiTeal}ADOPTAT} | Quota admission fail-closed + protecție reală provider-side; fără cumpărare credite. | `W030` |
-| `ADI-T010` | Specificație canonică → obligații <br> {\scriptsize\color{adiTeal}ADOPTAT} | Contract protejat distinct de AGENTS.md, Beads, Goals și rezumate. | `W018` |
-| `ADI-T011` | Independent harness și pilot <br> {\scriptsize\color{adiTeal}ADOPTAT} | Validare adversarială, oracle protejat, pilot real dar dispensabil. | `W045` |
-| `ADI-T012` | Upstream, versioning și releases <br> {\scriptsize\color{adiTeal}ADOPTAT} | Backport selectiv, proveniență, migrare controlată și gates anti-degradare. | `W046` |
-| `ADI-T013` | Implementare dependency-driven <br> {\scriptsize\color{adiTeal}ADOPTAT} | Gates de autoritate și securitate înaintea Codex unattended; DAG, nu waterfall. | `W001` |
-| `ADI-T014` | Operator GUI și live prompt <br> {\scriptsize\color{adiTeal}ADOPTAT} | GUI desktop-first; live steer și revizie persistentă separate; receipts observabile. | `W032` |
-| `ADI-T015` | Creare/import/mentenanță proiect <br> {\scriptsize\color{adiTeal}FUNCȚII CONFIRMATE; DETALII ÎN REVIZUIRE} | 4 intrări vizibile; audit/spec/setup intake; reguli de adopție încă în review. | `W026` |
+| `ADI-T001` | Fork controlat Gas City + Codex ACP <br> ADOPTAT | Go/Gas City core; una singură instanță scheduler; Codex login ChatGPT, fără API facturabil. | `W007` |
+| `ADI-T002` | Cleanup verificat pe dependențe <br> ADOPTAT | Disable→audit→remove cu regresii; nu minimizare mecanică a fișierelor. | `W011` |
+| `ADI-T003` | Autoritate unificată și mutații tipizate <br> ADOPTAT | Intent durabil și enforcement la domeniu/persistență/execuție. | `W013` |
+| `ADI-T004` | Izolare Linux, sandbox și credențiale <br> ADOPTAT | Trei frontiere; nested Podman/Codex trebuie demonstrate fără fallback full access. | `W014` |
+| `ADI-T005` | Persistență, recovery, verified restore <br> ADOPTAT | Beads/Dolt păstrate; cross-system reconcile; backup dincolo de Dolt maintenance. | `W021` |
+| `ADI-T006` | Evidence și acceptare independentă <br> ADOPTAT | Faze independente de implementare, verificare, acceptare, promovare și invalidare. | `W024` |
+| `ADI-T007` | Progress global și GEC <br> ADOPTAT | Nu se echivalează coada READY goală cu epuizarea; intervenții consolidate. | `W036` |
+| `ADI-T008` | Git bidirecțional și promovare <br> ADOPTAT | Repo oficial izolat; workspaces separate, snapshots, signals, CAS ref. | `W023` |
+| `ADI-T009` | Cost zero suplimentar <br> ADOPTAT | Quota admission fail-closed + protecție reală provider-side; fără cumpărare credite. | `W030` |
+| `ADI-T010` | Specificație canonică → obligații <br> ADOPTAT | Contract protejat distinct de AGENTS.md, Beads, Goals și rezumate. | `W018` |
+| `ADI-T011` | Independent harness și pilot <br> ADOPTAT | Validare adversarială, oracle protejat, pilot real dar dispensabil. | `W045` |
+| `ADI-T012` | Upstream, versioning și releases <br> ADOPTAT | Backport selectiv, proveniență, migrare controlată și gates anti-degradare. | `W046` |
+| `ADI-T013` | Implementare dependency-driven <br> ADOPTAT | Gates de autoritate și securitate înaintea Codex unattended; DAG, nu waterfall. | `W001` |
+| `ADI-T014` | Operator GUI și live prompt <br> ADOPTAT | GUI desktop-first; live steer și revizie persistentă separate; receipts observabile. | `W032` |
+| `ADI-T015` | Creare/import/mentenanță proiect <br> FUNCȚII CONFIRMATE; DETALII ÎN REVIZUIRE | 4 intrări vizibile; audit/spec/setup intake; reguli de adopție încă în review. | `W026` |
 
 # DAG complet: work packages și condiții de acceptare
 
@@ -609,53 +620,53 @@ Dependențele au identități stabile. Lista este sortată topologic și verific
 | --- | --- | --- | --- | --- |
 | `W001` | `P0` | Registru decizii, surse și versiuni | — | Deciziile și statusurile sunt trasabile; fără presupuneri normative |
 | `W002` | `P0` | Gas City baseline SHA + inventar release | `W001` | Commit fixat, licențe, toolchain și release hash documentate |
-| `W003` | `P0` | Inventar componente și politici de cleanup | `W002` | Fiecare componentă relevantă are owner și justificare |
+| `W003` | `P0` | Inventar KEEP/HARDEN/EXTEND/DISABLE/REMOVE | `W002` | Fiecare componentă relevantă are owner și justificare |
 | `W004` | `P0` | Matrice contracte→teste și oracle design | `W001` | 29 concepte + T001–T015 mapate la teste verificabile |
 | `W005` | `P0` | Preflight Linux/FS/identitate/cost | `W001` | Capabilități observate, limite POSIX/NTFS și blocaje definite |
 | `W006` | `P1` | Oracle independent protejat, bootstrap | `W004` `W005` | Oracle/testele protejate nu sunt modificabile de worker |
 | `W007` | `P1` | Fork controlat la SHA fixat | `W002` `W003` | Build sursă reproducibil și upstream păstrat read-only |
-| `W008` | `P1` | Bazel local și test suite baseline | `W007` `W005` | Teste upstream executabile local, gaps catalogate |
+| `W008` | `P1` | Bazel local și test suite baseline | `W005` `W007` | Teste upstream executabile local, gaps catalogate |
 | `W009` | `P1` | GUI mock local read-only | `W007` `W008` | Cockpit utilizabil cu date sintetice, fără backend privilegiat |
 | `W010` | `P1` | Pilot sintetic și scenarii adversariale | `W004` | Specificație și oracle extern definite înainte de run |
 | `W011` | `P1` | Cleanup provider și funcții inutile | `W003` `W007` `W008` | Disable, audit dependințe, regresie; fără eliminări oarbe |
 | `W012` | `P2` | Root of Trust și identități | `W006` `W008` | Politici, semnături/autoritate revocabile, separare OS |
 | `W013` | `P2` | Mutation intents + enforcement typed | `W012` | CLI/API/internal/GC nu pot ocoli aceeași autoritate |
-| `W014` | `P2` | PoC izolarea Linux/nested sandbox | `W005` `W012` | Izolare Linux verificată, fail-closed |
+| `W014` | `P2` | PoC izolarea Linux/nested sandbox | `W005` `W012` | Podman/namespace/AppArmor/seccomp verificate fail-closed |
 | `W015` | `P2` | Broker OS de efecte protejate | `W013` `W014` | Workerul nu scrie direct în RoT, Beads, Git oficial |
 | `W016` | `P2` | Jurnal și evidence store protejate | `W012` `W013` | Evidence imutabilă logic, redaction, tamper detection |
-| `W017` | `P2` | Suite negative de autoritate și sandbox | `W006` `W013` `W014` | Bypass adversarial refuzat; teste independente |
+| `W017` | `P2` | Suite negative de autoritate și sandbox | `W006` `W013` `W014` `W015` `W016` | Bypass adversarial refuzat pe brokerul W015 și evidence store W016 reale; teste independente |
 | `W018` | `P3` | Contract canonic și obligation registry | `W013` `W016` | Obligații versionate cu autoritate și proveniență |
-| `W019` | `P3` | Compilation obligations→Formula v2 DAG | `W018` `W011` | DAG tipizat, coverage și dependențe condiționale |
-| `W020` | `P3` | Beads/Dolt fenced state și op journal | `W013` `W016` `W008` | CAS conditional, pending unknown, replay fără dublare |
-| `W021` | `P3` | Backup și restore multi-store | `W020` `W017` | Restore din copii izolate, fixture + evidențe validate |
+| `W019` | `P3` | Compilation obligations→Formula v2 DAG | `W011` `W018` | DAG tipizat, coverage și dependențe condiționale |
+| `W020` | `P3` | Beads/Dolt fenced state și op journal | `W008` `W013` `W016` | CAS conditional, pending unknown, replay fără dublare |
+| `W021` | `P3` | Backup și restore multi-store | `W017` `W020` | Restore din copii izolate, fixture + evidențe validate |
 | `W022` | `P3` | Repository worker izolate + snapshots | `W015` `W016` `W020` | Fără write referințe oficiale; recuperare WIP |
-| `W023` | `P3` | Git signals, candidate admission, promotion | `W022` `W013` | Ref CAS + rollback/reconcile cross-system dovedit |
-| `W024` | `P3` | Independent acceptance validator | `W016` `W018` `W023` `W017` | Implementatorul nu poate accepta/promova singur |
+| `W023` | `P3` | Git signals, candidate admission, promotion | `W013` `W022` | Broker Git și CAS pe referințe sintetice, candidate admission; PROMOTION reală dezactivată până când W024 certifică gate-ul independent |
+| `W024` | `P3` | Independent acceptance validator | `W016` `W017` `W018` `W023` | Implementatorul nu acceptă/promovează singur; gate independent de promovare protejată demonstrat |
 | `W025` | `P3` | GUI proiecte și activitate persistentă | `W009` `W018` `W020` | UI arată stări reale, fresh/stale, no shell |
-| `W026` | `P3` | Onboarding 4 fluxuri + intake sandbox | `W025` `W015` `W018` | Surse snapshot read-only, fără scripts/hook-uri |
-| `W027` | `P3` | Audit/assessment și spec reconciliation | `W026` `W019` | Dosar import cu fapte/draft/ambiguități și plan |
-| `W028` | `P4` | Codex ACP steering / app-server PoC | `W014` `W008` | Capabilities v1/v2 verificate empiric; turn ID exact |
-| `W029` | `P4` | Admitere cont/quota Codex | `W015` `W028` | Doar ChatGPT valid, unknown deny, no API keys |
-| `W030` | `P4` | Protecție efectivă contra creditelor plătite | `W029` | Dovada controlului provider-side fără credit-use; gate dur |
-| `W031` | `P4` | Codex turn lifecycle + live steer durabil | `W028` `W029` `W020` `W013` | No accidental new turn, receipts și restart reconcile |
-| `W032` | `P4` | GUI Prompt Studio și versiuni obiectiv | `W031` `W025` | GUI-01..24; live status != applied, edit diff |
-| `W033` | `P4` | Sandbox tool subprocess + credențiale | `W014` `W028` `W017` | Worker code nu accesează secrete/control plane |
-| `W034` | `P4` | Admission activare Codex unattended | `W030` `W033` `W031` `W024` | Gates securitate, quota, acceptance obligatorii |
-| `W035` | `P5` | Dynamic discovery și frontieră bounded | `W019` `W018` `W020` | Nu există muncă inventată; fairness și coverage |
-| `W036` | `P5` | Project state machine + GEC validator | `W035` `W021` `W024` | READY gol nu certifică epuizare; quiescence fence |
-| `W037` | `P5` | PCR și IID separate | `W036` `W021` | Completed!=human blocked!=incident |
-| `W038` | `P5` | Human resolution dossier și aplicare parțială | `W036` `W025` | Blocaje deduplicate; reia tot progresul legitim |
-| `W039` | `P5` | Semantic evidence invalidation | `W024` `W023` `W035` | Contract/base changes invalidează dovezi relevante |
-| `W040` | `P5` | GUI: muncă, dovezi, Git, decizii | `W025` `W032` `W038` `W039` | Operatorul poate gestiona fără CLI |
-| `W041` | `P5` | Autonomous controller policy și reconciliation | `W034` `W035` `W036` `W039` | Rulare unattended până la GEC/PCR/IID/WAIT |
+| `W026` | `P3` | Onboarding 4 fluxuri + intake sandbox | `W015` `W018` `W025` | Surse snapshot read-only, fără scripts/hook-uri |
+| `W027` | `P3` | Audit/assessment și spec reconciliation | `W019` `W026` | Dosar import cu fapte/draft/ambiguități și plan |
+| `W028` | `P4` | Codex ACP steering / app-server offline PoC (fake only) | `W008` `W014` | Doar protocolul/capabilitățile v1/v2 analizate și testate cu fake/replay, fără login sau turn de model AI; live probe numai după W030+W033 |
+| `W029` | `P4` | Admitere cont/quota Codex | `W015` `W028` | Validare metodă ChatGPT și logică quota cu mock; citirile reale de account status necesită autorizare separată, fără turn AI |
+| `W030` | `P4` | Protecție efectivă contra creditelor plătite | `W029` | Control provider-side contra creditelor plătite demonstrat pentru contul/calea aleasă; dacă indisponibil, fail-closed și W031 blocat |
+| `W031` | `P4` | Codex turn lifecycle + live steer durabil | `W013` `W020` `W028` `W029` `W030` `W033` | Real live turn și steer numai după W030+W033; no accidental new turn, receipts, restart reconciliation |
+| `W032` | `P4` | GUI Prompt Studio și versiuni obiectiv | `W025` `W031` | GUI Prompt Studio și diff/status; teste GUI componente; acceptarea GUI-01..24 end-to-end se finalizează la W040/W042 |
+| `W033` | `P4` | Sandbox tool subprocess + credențiale | `W014` `W017` `W028` | Sandboxul tool subprocess și frontiera credențialelor demonstrate cu procese fake, fără consum de model AI |
+| `W034` | `P4` | Admission activare Codex unattended | `W024` `W030` `W031` `W033` | Gates securitate, quota, acceptance obligatorii |
+| `W035` | `P5` | Dynamic discovery și frontieră bounded | `W018` `W019` `W020` | Nu există muncă inventată; fairness și coverage |
+| `W036` | `P5` | Project state machine + GEC validator | `W021` `W024` `W035` | READY gol nu certifică epuizare; quiescence fence |
+| `W037` | `P5` | PCR și IID separate | `W021` `W036` | Completed!=human blocked!=incident |
+| `W038` | `P5` | Human resolution dossier și aplicare parțială | `W025` `W036` | Blocaje deduplicate; reia tot progresul legitim |
+| `W039` | `P5` | Semantic evidence invalidation | `W023` `W024` `W035` | Contract/base changes invalidează dovezi relevante |
+| `W040` | `P5` | GUI complet work/evidence/Git/decisions | `W025` `W032` `W037` `W038` `W039` | Operatorul poate gestiona fără CLI; GUI-01..24 validate complet inclusiv GEC/PCR/IID și rezoluții parțiale |
+| `W041` | `P5` | Autonomous controller policy și reconciliation | `W034` `W035` `W036` `W037` `W039` | Rulare unattended până la GEC/PCR/IID/WAIT; PCR/IID trebuie efectiv implementate în W037 |
 | `W042` | `P6` | Integrare fault injection cross-system | `W017` `W021` `W023` `W032` `W041` | Crash, stale, double action, and recovery tests |
-| `W043` | `P6` | Pilot end-to-end dispensabil | `W010` `W042` `W027` `W040` | Aplicație sintetică, conflict, schimbare contract, GEC/PCR |
-| `W044` | `P6` | Teste adversariale și cost control | `W043` `W030` `W042` | Politică, supply chain, quota, Git, prompts |
-| `W045` | `P6` | Certificare independentă finală | `W044` `W006` `W024` | Oracle validează obligațiile, nu verdictul ADI |
+| `W043` | `P6` | Pilot end-to-end dispensabil | `W010` `W027` `W037` `W040` `W042` | Aplicație sintetică, conflict, schimbare contract, GEC/PCR |
+| `W044` | `P6` | Teste adversariale și cost control | `W030` `W042` `W043` | Politică, supply chain, quota, Git, prompts |
+| `W045` | `P6` | Certificare independentă finală | `W006` `W024` `W044` | Oracle validează obligațiile, nu verdictul ADI |
 | `W046` | `P7` | Upstream update intake + release governance | `W011` `W023` `W045` | Patch ledger, migrare, refuz fallback nesigur |
-| `W047` | `P7` | Release reproducibil + manifest | `W045` `W046` `W021` | Hash/SBOM/evidențe/teste, instalare locală |
-| `W048` | `P7` | Runbooks, operare GUI și recovery | `W047` `W040` | Operator read-only/status/restore/incident documentate |
-| `W049` | `P7` | Real-project admission gate | `W047` `W048` `W045` | Verifică baseline pilot și revocare cert la update |
+| `W047` | `P7` | Release reproducibil + manifest | `W021` `W045` `W046` | Hash/SBOM/evidențe/teste, instalare locală |
+| `W048` | `P7` | Runbooks, operare GUI și recovery | `W040` `W047` | Operator read-only/status/restore/incident documentate |
+| `W049` | `P7` | Real-project admission gate | `W045` `W047` `W048` | Verifică baseline pilot și revocare cert la update |
 
 # Matrice integrală GUI-01–GUI-24
 
@@ -677,7 +688,7 @@ Aceste teste provin din ADI-T014 v0.2 adoptată; formulările sunt preluate făr
 | `GUI-12` | Restartul între dispatch și confirmare nu duce la reemitere duplicată. |
 | `GUI-13` | Schimbarea generației sesiunii nu poate livra mesajul destinatarului greșit. |
 | `GUI-14` | Lipsa suportului live este indicată onest, cu fallback explicit. |
-| `GUI-15` | UI read-only și încercările de API fără autoritate sunt refuzate de backend. |
+| `GUI-15` | În modul read-only, citirile autorizate funcționează; mutațiile din UI sau direct prin API fără autoritate sunt refuzate de backend. |
 | `GUI-16` | Niciun secret de autentificare Codex/ADI nu ajunge în transcript/export. |
 | `GUI-17` | Quota insuficientă nu declanșează acces la servicii facturabile. |
 | `GUI-18` | Stările GEC, PCR și IID sunt vizibile și semantic distincte. |
@@ -711,7 +722,7 @@ Aceste teste provin din ADI-T015 v0.1, care conține cerințele funcționale con
 | `ONB-15` | Importul remote nu accesează rețeaua sau resurse private fără autoritate. |
 | `ONB-16` | Schimbarea codului importat invalidează selective dovezile care depind de versiunea anterioară. |
 | `ONB-17` | Draftul și progresul onboardingului se recuperează după restart/crash. |
-| `ONB-18` | Importul nu activează Codex unpaid-risk fără gates T004/T009/T011. |
+| `ONB-18` | Importul nu activează execuția Codex cu model AI fără verificările T004/T009/T011; inventarierea offline/fake și proiectele sintetice nu reprezintă admitere la execuția reală. |
 | `ONB-19` | GUI permite vizualizarea auditului, a documentelor lipsă, a blocajelor și a deciziilor. |
 | `ONB-20` | O comandă de import repetată cu cheie identică este idempotentă. |
 | `ONB-21` | Proiectele fără Git, cu submodule/LFS sau cu istoric incomplet sunt diagnosticate fără presupuneri. |
@@ -840,7 +851,7 @@ Aceste teste provin din ADI-T015 v0.1, care conține cerințele funcționale con
 | **Fișier** | **Rol** |
 | --- | --- |
 | `ADI_Master_Architecture_Execution_Spec_v1.0.md` | Sursă Markdown editabilă; documentul normativ pentru review (conversie fidelă din LaTeX). |
-| `ADI_Master_Architecture_Execution_Spec_v1.0.pdf` | Document de lectură, derivat din aceeași versiune. |
+| `ADI_Master_Architecture_Execution_Spec_v1.0.pdf` | Artefact istoric/opțional de lectură; nu face parte din bundle-ul Markdown canonic. |
 | `ADI_Implementation_DAG_v1.0.json` | Plan de dependențe, ordonat, *design-only*, neexecutat. |
 | `ADI_Traceability_v1.0.csv` | Trasabilitate contracte, teste și work packages; extinsă la implementare cu evidence IDs. |
 | `ADI_T014_GUI_Live_Prompt_Spec_v0.2.md` | Specificație GUI adoptată, recepția prompturilor și teste (conversie Markdown). |
@@ -850,11 +861,11 @@ Aceste teste provin din ADI-T015 v0.1, care conține cerințele funcționale con
 
 - [Gas City, commit inspectat 6dce31bbb68e31a95482815050a0ace951be47ce](https://github.com/gastownhall/gascity/tree/6dce31bbb68e31a95482815050a0ace951be47ce).
 
-- [Gas City: Testing Policy](https://github.com/gastownhall/gascity/blob/main/TESTING.md) și [Release process](https://github.com/gastownhall/gascity/blob/main/RELEASING.md).
+- [Gas City: Testing Policy](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/TESTING.md) și [Release process](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/RELEASING.md).
 
-- [Worktree lifecycle](https://github.com/gastownhall/gascity/blob/main/internal/worktree/worktree.go), [Readywork](https://github.com/gastownhall/gascity/blob/main/internal/readywork/doc.go), [Dispatch](https://github.com/gastownhall/gascity/blob/main/internal/dispatch/runtime.go).
+- [Worktree lifecycle](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/internal/worktree/worktree.go), [Readywork](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/internal/readywork/doc.go), [Dispatch](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/internal/dispatch/runtime.go).
 
-- [Gas City ACP provider](https://github.com/gastownhall/gascity/blob/main/internal/runtime/acp/protocol.go) și [Rollout registry](https://github.com/gastownhall/gascity/blob/main/internal/rollout/registry.go).
+- [Gas City ACP provider](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/internal/runtime/acp/protocol.go) și [Rollout registry](https://github.com/gastownhall/gascity/blob/6dce31bbb68e31a95482815050a0ace951be47ce/internal/rollout/registry.go).
 
 - [codex-acp: Session steering](https://github.com/agentclientprotocol/codex-acp/blob/main/docs/steering.md) și [ACP v2 client details](https://github.com/agentclientprotocol/codex-acp/blob/main/readme-dev.md).
 

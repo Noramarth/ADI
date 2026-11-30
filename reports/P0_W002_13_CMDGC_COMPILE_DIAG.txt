@@ -1,0 +1,31 @@
+ADI P0 / W002.13 - cmd/gc compile diagnostic, read-only
+UTC=2026-11-30T12:30:34.427130+00:00
+SOURCE_JSONL=/home/noramarth/projects/adi/reports/P0_W002_12_logs/GC_ROUTE_AND_KILL.jsonl
+JSONL_SHA256=29cf3a4b3dfa2f142e90a896c186dd8d2a7eeac19037b57ae33cd21de5f9ac9f
+SOURCE_STDERR=/home/noramarth/projects/adi/reports/P0_W002_12_logs/GC_ROUTE_AND_KILL.stderr.txt
+JSON_EVENTS=5 BAD_JSON_LINES=0
+GO_OUTPUT_LINES=2
+ACTIONS={'build-output': 1, 'build-fail': 1, 'start': 1, 'output': 1, 'fail': 1}
+PACKAGES={'NONE': 2, 'github.com/gastownhall/gascity/cmd/gc': 3}
+
+=== RELEVANT GO JSON OUTPUT (WITH ONE LINE OF CONTEXT) ===
+OUT[0001] github.com/gastownhall/gascity/cmd/gc: /opt/go/pkg/tool/linux_amd64/compile: signal: killed
+OUT[0002] FAIL	github.com/gastownhall/gascity/cmd/gc [build failed]
+
+=== LAST 80 GO JSON OUTPUT LINES (UNFILTERED) ===
+OUT[0001] github.com/gastownhall/gascity/cmd/gc: /opt/go/pkg/tool/linux_amd64/compile: signal: killed
+OUT[0002] FAIL	github.com/gastownhall/gascity/cmd/gc [build failed]
+
+=== LAST 60 RAW JSONL RECORDS (ACTION/PACKAGE/TEST/OUTPUT) ===
+build-output ? test= github.com/gastownhall/gascity/cmd/gc: /opt/go/pkg/tool/linux_amd64/compile: signal: killed
+build-fail ? test= 
+start github.com/gastownhall/gascity/cmd/gc test= 
+output github.com/gastownhall/gascity/cmd/gc test= FAIL	github.com/gastownhall/gascity/cmd/gc [build failed]
+fail github.com/gastownhall/gascity/cmd/gc test= 
+
+=== GO STDERR (IF PRESENT) ===
+
+=== INTERPRETATION ===
+GO compilation/test errors must be decided from the full above evidence.
+No source/test execution occurred. No Go or Podman settings changed.
+No baseline freeze; no P1 authorization.

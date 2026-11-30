@@ -1,0 +1,5 @@
+{"ImportPath":"github.com/gastownhall/gascity/cmd/gc [github.com/gastownhall/gascity/cmd/gc.test]","Action":"build-output","Output":"github.com/gastownhall/gascity/cmd/gc: /opt/go/pkg/tool/linux_amd64/compile: signal: killed\n"}
+{"ImportPath":"github.com/gastownhall/gascity/cmd/gc [github.com/gastownhall/gascity/cmd/gc.test]","Action":"build-fail"}
+{"Time":"2026-11-28T19:56:02.159858464Z","Action":"start","Package":"github.com/gastownhall/gascity/cmd/gc"}
+{"Time":"2026-11-28T19:56:02.15992207Z","Action":"output","Package":"github.com/gastownhall/gascity/cmd/gc","Output":"FAIL\tgithub.com/gastownhall/gascity/cmd/gc [build failed]\n","OutputType":"frame"}
+{"Time":"2026-11-28T19:56:02.159935235Z","Action":"fail","Package":"github.com/gastownhall/gascity/cmd/gc","Elapsed":0,"FailedBuild":"github.com/gastownhall/gascity/cmd/gc [github.com/gastownhall/gascity/cmd/gc.test]"}

@@ -1,0 +1,75 @@
+{"ImportPath":"github.com/danielgtaylor/huma/v2","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2","Action":"build-output","Output":"internal/api/city_scope.go:8:2: mkdir /gomod/cache/download/github.com/danielgtaylor: read-only file system\n"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2","Action":"build-fail"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2/adapters/humago","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2/adapters/humago","Action":"build-output","Output":"internal/api/huma_handlers_supervisor.go:18:2: mkdir /gomod/cache/download/github.com/danielgtaylor: read-only file system\n"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2/adapters/humago","Action":"build-fail"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2/sse","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2/sse","Action":"build-output","Output":"internal/api/city_scope.go:9:2: mkdir /gomod/cache/download/github.com/danielgtaylor: read-only file system\n"}
+{"ImportPath":"github.com/danielgtaylor/huma/v2/sse","Action":"build-fail"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/host","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/host","Action":"build-output","Output":"internal/api/dashboardbff/health.go:19:2: mkdir /gomod/cache/download/github.com/shirou: read-only file system\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/host","Action":"build-fail"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/load","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/load","Action":"build-output","Output":"internal/api/dashboardbff/health.go:20:2: mkdir /gomod/cache/download/github.com/shirou: read-only file system\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/load","Action":"build-fail"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/mem","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/mem","Action":"build-output","Output":"internal/api/dashboardbff/health.go:21:2: mkdir /gomod/cache/download/github.com/shirou: read-only file system\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/mem","Action":"build-fail"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/process","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/process","Action":"build-output","Output":"internal/api/dashboardbff/health.go:22:2: mkdir /gomod/cache/download/github.com/shirou: read-only file system\n"}
+{"ImportPath":"github.com/shirou/gopsutil/v4/process","Action":"build-fail"}
+{"ImportPath":"github.com/oapi-codegen/runtime","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/oapi-codegen/runtime","Action":"build-output","Output":"internal/api/genclient/client_gen.go:18:2: mkdir /gomod/cache/download/github.com/oapi-codegen: read-only file system\n"}
+{"ImportPath":"github.com/oapi-codegen/runtime","Action":"build-fail"}
+{"ImportPath":"github.com/Masterminds/semver/v3","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/Masterminds/semver/v3","Action":"build-output","Output":"internal/formula/requirements.go:10:2: mkdir /gomod/cache/download/github.com/!masterminds: read-only file system\n"}
+{"ImportPath":"github.com/Masterminds/semver/v3","Action":"build-fail"}
+{"ImportPath":"github.com/go-jose/go-jose/v4","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/go-jose/go-jose/v4","Action":"build-output","Output":"internal/webhookverify/jwt.go:14:2: mkdir /gomod/cache/download/github.com/go-jose: read-only file system\n"}
+{"ImportPath":"github.com/go-jose/go-jose/v4","Action":"build-fail"}
+{"ImportPath":"github.com/golang-jwt/jwt/v5","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/golang-jwt/jwt/v5","Action":"build-output","Output":"internal/webhookverify/jwt.go:15:2: mkdir /gomod/cache/download/github.com/golang-jwt: read-only file system\n"}
+{"ImportPath":"github.com/golang-jwt/jwt/v5","Action":"build-fail"}
+{"ImportPath":"github.com/spf13/cobra","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/spf13/cobra","Action":"build-output","Output":"internal/bdflags/helptree.go:14:2: mkdir /gomod/cache/download/github.com/spf13/cobra: read-only file system\n"}
+{"ImportPath":"github.com/spf13/cobra","Action":"build-fail"}
+{"ImportPath":"github.com/invopop/jsonschema","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/invopop/jsonschema","Action":"build-output","Output":"internal/docgen/markdown.go:11:2: mkdir /gomod/cache/download/github.com/invopop: read-only file system\n"}
+{"ImportPath":"github.com/invopop/jsonschema","Action":"build-fail"}
+{"ImportPath":"k8s.io/api/core/v1","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/api/core/v1","Action":"build-output","Output":"internal/runtime/k8s/exec.go:10:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/api/core/v1","Action":"build-fail"}
+{"ImportPath":"k8s.io/apimachinery/pkg/api/errors","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/apimachinery/pkg/api/errors","Action":"build-output","Output":"internal/runtime/k8s/provider.go:18:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/apimachinery/pkg/api/errors","Action":"build-fail"}
+{"ImportPath":"k8s.io/apimachinery/pkg/api/resource","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/apimachinery/pkg/api/resource","Action":"build-output","Output":"internal/runtime/k8s/pod.go:13:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/apimachinery/pkg/api/resource","Action":"build-fail"}
+{"ImportPath":"k8s.io/apimachinery/pkg/apis/meta/v1","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/apimachinery/pkg/apis/meta/v1","Action":"build-output","Output":"internal/runtime/k8s/exec.go:11:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/apimachinery/pkg/apis/meta/v1","Action":"build-fail"}
+{"ImportPath":"k8s.io/client-go/kubernetes","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/client-go/kubernetes","Action":"build-output","Output":"internal/runtime/k8s/exec.go:12:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/client-go/kubernetes","Action":"build-fail"}
+{"ImportPath":"k8s.io/client-go/kubernetes/scheme","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/client-go/kubernetes/scheme","Action":"build-output","Output":"internal/runtime/k8s/exec.go:13:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/client-go/kubernetes/scheme","Action":"build-fail"}
+{"ImportPath":"k8s.io/client-go/rest","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/client-go/rest","Action":"build-output","Output":"internal/runtime/k8s/exec.go:14:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/client-go/rest","Action":"build-fail"}
+{"ImportPath":"k8s.io/client-go/tools/clientcmd","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/client-go/tools/clientcmd","Action":"build-output","Output":"internal/runtime/k8s/provider.go:21:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/client-go/tools/clientcmd","Action":"build-fail"}
+{"ImportPath":"k8s.io/client-go/tools/remotecommand","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/client-go/tools/remotecommand","Action":"build-output","Output":"internal/runtime/k8s/exec.go:15:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/client-go/tools/remotecommand","Action":"build-fail"}
+{"ImportPath":"k8s.io/client-go/util/exec","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"k8s.io/client-go/util/exec","Action":"build-output","Output":"internal/runtime/k8s/provider.go:22:2: mkdir /gomod/cache/download/k8s.io: read-only file system\n"}
+{"ImportPath":"k8s.io/client-go/util/exec","Action":"build-fail"}
+{"ImportPath":"github.com/gorilla/websocket","Action":"build-output","Output":"# github.com/gastownhall/gascity/cmd/gc\n"}
+{"ImportPath":"github.com/gorilla/websocket","Action":"build-output","Output":"internal/runtime/t3bridge/provider.go:32:2: mkdir /gomod/cache/download/github.com/gorilla: read-only file system\n"}
+{"ImportPath":"github.com/gorilla/websocket","Action":"build-fail"}
+{"Time":"2026-11-28T19:40:52.347544207Z","Action":"start","Package":"github.com/gastownhall/gascity/cmd/gc"}
+{"Time":"2026-11-28T19:40:52.347576247Z","Action":"output","Package":"github.com/gastownhall/gascity/cmd/gc","Output":"FAIL\tgithub.com/gastownhall/gascity/cmd/gc [setup failed]\n","OutputType":"frame"}
+{"Time":"2026-11-28T19:40:52.347590963Z","Action":"fail","Package":"github.com/gastownhall/gascity/cmd/gc","Elapsed":0,"FailedBuild":"github.com/danielgtaylor/huma/v2"}

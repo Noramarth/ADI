@@ -1,0 +1,3581 @@
+{
+  "schema": "adi.w0026.static-signals.v1",
+  "research_pin": "6dce31bbb68e31a95482815050a0ace951be47ce",
+  "stable_pin": "4f698fe2a7eefae49e545c5e38189f1b63fb9b39",
+  "status": "EVIDENCE_ONLY_NOT_CERTIFIED",
+  "focus_commits": [
+    "0f135623e60416bf555d3d5ed0f4803c92889536",
+    "fa6751337f6e53cefc184db08fd803a57d4e6754",
+    "b54ed0394dac6dcca163190d026e971603a1aca8",
+    "750ee90205f0496907cd4804ded06d868193d1bf",
+    "4cf6497abb548956689b0beefd7a32a560e3c388",
+    "c61ed85c1dca231a8715c1d556893550917bd157",
+    "17844961fdc2b362ba60687c67c6b5104c2fb996",
+    "a7b14d4cb61a0c0e7f8446802d0e5f50eb029896",
+    "4f60dd0d78fd22cb083566c31dafe4525c504e7e",
+    "b8307276e2a92b75a840e6b77e1b00289eb4a2b3",
+    "6a817dc1b8230cc43e54dbe399a4523b4f2663a5",
+    "7ca3e4f8a34b2653b2c6317478ad9c7df65e1cf1",
+    "b95d83a7efa0e6104ec1107d333605d20f90d953",
+    "d9bc8e6385afd10bd2df94ac0305c4dd4c084da4",
+    "1125ef0923e49b913a68872b4c50a9d6a646992f",
+    "cd5a45acc3a80a2ade483131a24ca8fa1b3b87bb",
+    "3992f80e70cb59cff0ed8b81ec42bf0814768219",
+    "2affbf30c6bb2dbe8b2453190824669922605979"
+  ],
+  "checks": {
+    "boolean_source_probes": {
+      "ACP pipe classifier mentions os.ErrClosed": true,
+      "ACP closed-pipe regression test exists": true,
+      "Dolt concurrent metadata regression test exists": true,
+      "Fenced route recovery regression test exists": true
+    },
+    "go_mod_x_net_version": "0.62.0",
+    "go_mod_go_version": "1.27.4"
+  },
+  "summary": {
+    "all": 172,
+    "priority": {
+      "HIGH": 42,
+      "MEDIUM": 28,
+      "LOW": 14,
+      "LOWER_REVIEW": 68,
+      "MANUAL_MERGE": 20
+    },
+    "mainline_original_in_ancestry": 123,
+    "has_matching_test": 40,
+    "has_test_candidate": 130
+  },
+  "cases": [
+    {
+      "priority": "HIGH",
+      "stable_commit": "0065784e207b13ac3e9345e077954b1423cab07d",
+      "title": "fix(controller): count pool demand over the same legs the claim reader federates on a split city",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/demand_pool_scale_check_leg_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "0b9643be7f44f76c75f3a8fc1b6451ee626f12ad",
+      "title": "[release-only, temporary] chore(beads): pin beads v1.3.2-rc.3 for 1.5.1 validation",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go",
+        "test/integration/integration_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "0f135623e60416bf555d3d5ed0f4803c92889536",
+      "title": "fix(beads): CAS the native metadata merge; route recovery skips fenced steps and CASes gc.routed_to (#6233) (#6589)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "0262c0829b786c77d3235158569e6e7e61fa5b99"
+      ],
+      "all_mainline_leads": [
+        "0262c0829b786c77d3235158569e6e7e61fa5b99"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/route_recovery_cas_test.go",
+        "cmd/gc/route_recovery_fenced_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/route_recovery_cas_test.go",
+        "cmd/gc/route_recovery_fenced_test.go",
+        "internal/beads/native_dolt_store_close_retry_test.go",
+        "internal/beads/native_dolt_store_metadata_merge_integration_test.go",
+        "internal/beads/native_dolt_store_metadata_stress_integration_test.go",
+        "internal/beads/native_dolt_store_test.go",
+        "internal/dispatch/control_retry_test.go"
+      ],
+      "only_stable_paths": [
+        "internal/beads/native_dolt_store_metadata_lost_update_internal_test.go"
+      ],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "17844961fdc2b362ba60687c67c6b5104c2fb996",
+      "title": "fix(orphan-sweep): backport #7895 to hotfix/1.5.1 (protect foreign claims on shared rig stores by default) (#8230)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "81928b7a925f7967536904c50d8b9f2b35cee5c7"
+      ],
+      "all_mainline_leads": [
+        "81928b7a925f7967536904c50d8b9f2b35cee5c7"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/claim_identity_provenance_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/claim_identity_provenance_test.go",
+        "cmd/gc/cmd_agent_is_foreign_test.go",
+        "cmd/gc/frontdoor_di_guard_test.go",
+        "internal/bootstrap/packs/core/pack_orders_test.go",
+        "internal/session/assignee_identities_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "2affbf30c6bb2dbe8b2453190824669922605979",
+      "title": "fix(deps): bump otel log modules to v0.21.0 for GO-2026-6615 (#7056)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "58b61ecd5848494eb922986c7d14ff2724e40b74"
+      ],
+      "all_mainline_leads": [
+        "58b61ecd5848494eb922986c7d14ff2724e40b74"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/beads/bdstore_exec_internal_test.go",
+        "internal/telemetry/recorder_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "31009eeba23bb0623f9dfbd910f519a7e3884ce7",
+      "title": "fix(dispatch): move the retry counter to gc.retry_attempt and keep gc.attempt the loop iteration (#6548) (#6605)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "a630b39dbd99fdac617ece8e33d59e767adcce28"
+      ],
+      "all_mainline_leads": [
+        "a630b39dbd99fdac617ece8e33d59e767adcce28"
+      ],
+      "matching_test_paths": [
+        "internal/beadmeta/attempt_test.go",
+        "internal/dispatch/control_attempt_iteration_test.go",
+        "internal/formula/ralph_iteration_test.go",
+        "internal/runproj/detail_nodeshape_test.go"
+      ],
+      "research_test_paths": [
+        "internal/beadmeta/attempt_test.go",
+        "internal/dispatch/control_attempt_iteration_test.go",
+        "internal/dispatch/ralph_retry_iteration_test.go",
+        "internal/dispatch/retry_artifact_iteration_test.go",
+        "internal/dispatch/retry_attempt_key_test.go",
+        "internal/formula/ralph_iteration_test.go",
+        "internal/molecule/molecule_test.go",
+        "internal/runproj/detail_nodeshape_test.go",
+        "test/agents/graph-dispatch.sh",
+        "test/integration/review_formula_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "3c7d79d1f4dd5bf769b4c01694b12609736145e8",
+      "title": "fix(session): never type into a pending Claude permission prompt; answer approvals by label (#6832)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "278e904b9cd4ded4b7ee1caf9495688cf25f0efe",
+        "5cf1f45804460edf26143e9d2b2bfb75d0dcea7a"
+      ],
+      "all_mainline_leads": [
+        "278e904b9cd4ded4b7ee1caf9495688cf25f0efe",
+        "5cf1f45804460edf26143e9d2b2bfb75d0dcea7a"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_nudge_test.go",
+        "internal/api/handler_session_submit_test.go",
+        "internal/api/handler_sessions_test.go",
+        "internal/runtime/tmux/composer_clear_test.go",
+        "internal/runtime/tmux/dialog_feedback_survey_test.go",
+        "internal/runtime/tmux/interaction_test.go",
+        "internal/runtime/tmux/nudge_prompt_guard_test.go",
+        "internal/runtime/tmux/tmux_test.go",
+        "internal/session/stop_input_clear_test.go",
+        "internal/session/submit_test.go",
+        "internal/worker/handle_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "3dcfe0969e26aac651c5c65c0a5d73f2d8cc16c5",
+      "title": "fix(orphan-sweep): avoid pipefail membership misses (#6728)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f9efab91001038cc2eb5c030958fdf23eaaa7475"
+      ],
+      "all_mainline_leads": [
+        "f9efab91001038cc2eb5c030958fdf23eaaa7475"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "3f3ef978ca72cc5afe5c5a8ee1e2073a2e32d9c8",
+      "title": "chore(beads): pin beads v1.3.2 for gc 1.5.1",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go",
+        "test/integration/integration_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "4b55f28293cea61df2359cdaf9ca6a076557e88c",
+      "title": "fix(sessions): never drain a new pool worker that holds a live claim (rc1 slice) (#6665) (#6668)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "77844c68b420c7175c2a47da34b414413e02fe8c"
+      ],
+      "all_mainline_leads": [
+        "77844c68b420c7175c2a47da34b414413e02fe8c"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_lifecycle_parallel_test.go",
+        "cmd/gc/session_ownership_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "4cf6497abb548956689b0beefd7a32a560e3c388",
+      "title": "fix(security): backport fsspec CVE-2026-104851 and Go 1.26.9 / x/net v0.60.0 to hotfix/1.5.1 (#7388, #7387) (#7511)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "a070dc3586a1367944cd43ec3fddc18fe28b1ff3",
+        "6127254ac925fc0dd1e6f1d60db6caba19bc37ed"
+      ],
+      "all_mainline_leads": [
+        "a070dc3586a1367944cd43ec3fddc18fe28b1ff3",
+        "6127254ac925fc0dd1e6f1d60db6caba19bc37ed"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "4f60dd0d78fd22cb083566c31dafe4525c504e7e",
+      "title": "fix(beads): give SQLiteStore and FileStore the atomic terminal close (#6745)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f99ab5fc42269d75b5d5e9aa92771d27482439a6"
+      ],
+      "all_mainline_leads": [
+        "f99ab5fc42269d75b5d5e9aa92771d27482439a6"
+      ],
+      "matching_test_paths": [
+        "internal/beads/filestore_atomic_close_test.go",
+        "internal/beads/sqlite_store_atomic_close_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/class_store_emit_test.go",
+        "internal/beads/caching_store_conditional_test.go",
+        "internal/beads/filestore_atomic_close_test.go",
+        "internal/beads/memstore_test.go",
+        "internal/beads/native_dolt_store_metadata_cas_test.go",
+        "internal/beads/sqlite_store_atomic_close_test.go",
+        "internal/beads/sqlite_store_closed_test.go",
+        "internal/beads/sqlite_store_conformance_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "59a9adfbaeb90ef5a6fe6ddbb5e759d3230bbf46",
+      "title": "docs(changelog): 1.5.1 security note for the Claude permission-prompt guard (#6832)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "278e904b9cd4ded4b7ee1caf9495688cf25f0efe",
+        "5cf1f45804460edf26143e9d2b2bfb75d0dcea7a"
+      ],
+      "all_mainline_leads": [
+        "278e904b9cd4ded4b7ee1caf9495688cf25f0efe",
+        "5cf1f45804460edf26143e9d2b2bfb75d0dcea7a"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "5cc547ede3922cd3cdf2049b109ead78128a45f7",
+      "title": "chore(beads): pin beads v1.3.1 (#6885) (#6887)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "8870d710c0608fe8cd94fc482d19eeb71b87d578"
+      ],
+      "all_mainline_leads": [
+        "8870d710c0608fe8cd94fc482d19eeb71b87d578"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go",
+        "test/integration/integration_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "6a817dc1b8230cc43e54dbe399a4523b4f2663a5",
+      "title": "fix(storage): clear the retained work-store copies after a proven migration (#7074)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "fb076128589bb54dbd5eef402a58bd6c7ddee767"
+      ],
+      "all_mainline_leads": [
+        "fb076128589bb54dbd5eef402a58bd6c7ddee767"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/relic_census_boot_test.go",
+        "cmd/gc/storage_boot_outcome_event_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/infra_class_clear_crash_resume_test.go",
+        "cmd/gc/infra_class_clear_phase_matrix_test.go",
+        "cmd/gc/infra_class_clear_test.go",
+        "cmd/gc/infra_class_migrate_edge_payload_test.go",
+        "cmd/gc/infra_class_migrate_test.go",
+        "cmd/gc/infra_class_recover_test.go",
+        "cmd/gc/relic_census_boot_test.go",
+        "cmd/gc/storage_boot_outcome_event_test.go",
+        "internal/testpolicy/resourcecensus/census_test.go",
+        "test/acceptance/tier_b/split_storage_migrated_formula_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "70cc5ed14203b29448d38107d23add7616502d5a",
+      "title": "revert(reconciler): remove the seat-claim (#6302) and named-seat execution (#6287) backstops (#6551) (#6595)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "386211397c710066d3eab5fa6630124dfbbd719f",
+        "82d2734249069e2f93886f66a7770eed4168c681",
+        "95e23252c308ae926d206cf3237f2c9386e626d1",
+        "b70c4903ddd71ae37eb950a5f4960d3dd371338b",
+        "790ec925a907fd37fed0b08ee1a52f49fda68c47"
+      ],
+      "all_mainline_leads": [
+        "386211397c710066d3eab5fa6630124dfbbd719f",
+        "82d2734249069e2f93886f66a7770eed4168c681",
+        "95e23252c308ae926d206cf3237f2c9386e626d1",
+        "b70c4903ddd71ae37eb950a5f4960d3dd371338b",
+        "790ec925a907fd37fed0b08ee1a52f49fda68c47"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/execution_backstop_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "750ee90205f0496907cd4804ded06d868193d1bf",
+      "title": "fix(runtime): keep secret SetMeta values out of tmux argv (#6537) (#6650)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "cdf5a0fff44ed433911a66741719e25a1827ed95"
+      ],
+      "all_mainline_leads": [
+        "cdf5a0fff44ed433911a66741719e25a1827ed95"
+      ],
+      "matching_test_paths": [
+        "internal/runtime/tmux/session_env_file_test.go"
+      ],
+      "research_test_paths": [
+        "internal/runtime/ssh/provider_test.go",
+        "internal/runtime/tmux/session_env_file_integration_test.go",
+        "internal/runtime/tmux/session_env_file_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "7ca3e4f8a34b2653b2c6317478ad9c7df65e1cf1",
+      "title": "fix(session): record gc session kill's intent before stopping the runtime (#6749) (#6762)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "5a10c58da6aa64fd79346acc12b3807037b47182"
+      ],
+      "all_mainline_leads": [
+        "5a10c58da6aa64fd79346acc12b3807037b47182"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_session_kill_fence_test.go",
+        "cmd/gc/cmd_session_kill_poke_test.go",
+        "cmd/gc/nudge_dispatcher_test.go",
+        "cmd/gc/session_kill_fence_reconcile_test.go",
+        "internal/session/kill_fence_test.go"
+      ],
+      "only_stable_paths": [
+        "cmd/gc/cmd_session_kill_fence.go"
+      ],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "877196c56a6a0aba770b7a34cc3fb1f5fdfdff22",
+      "title": "fix(split-storage): backport post-1.5.0 split-store fixes to hotfix/1.5.1 (batch 3) (#7502)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [
+        "cmd/gc/relic_census_boot_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/build_desired_state_test.go",
+        "cmd/gc/class_store_emit_test.go",
+        "cmd/gc/demand_serve_agreement_test.go",
+        "cmd/gc/relic_census_boot_test.go",
+        "cmd/gc/split_topology_conformance_test.go",
+        "cmd/gc/split_topology_env_test.go",
+        "cmd/gc/storage_boot_conditional_writes_test.go",
+        "cmd/gc/storage_boot_test.go",
+        "cmd/gc/store_rollout_test.go",
+        "internal/api/handler_beads_infra_federation_test.go",
+        "internal/beads/beadstest/conformance_skips_test.go",
+        "internal/beads/conditional_writes_inspect_test.go",
+        "internal/beads/conditional_writes_resolve_internal_test.go",
+        "internal/beads/export_test.go",
+        "internal/beads/factory_test.go",
+        "internal/beads/filestore_test.go",
+        "internal/beads/memstore_test.go",
+        "internal/beads/sqlite_store_conditional_capability_test.go",
+        "internal/beads/sqlite_store_conformance_test.go",
+        "internal/beads/sqlite_store_graph_cook_contention_test.go",
+        "internal/beads/sqlite_store_ready_test.go",
+        "internal/beads/sqlite_store_revision_differential_test.go",
+        "internal/session/store_patch_fence_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "8caab8ec5ce1e35e698dd0e4a09e7a7e1607661d",
+      "title": "fix: protect beads initialization during concurrent migrations (#6658)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "863c89b0e83a90badb66c1df7240b0b38d25c0df"
+      ],
+      "all_mainline_leads": [
+        "863c89b0e83a90badb66c1df7240b0b38d25c0df"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/dolt_start_managed_test.go",
+        "cmd/gc/gc_beads_bd_force_reinit_guard_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "93ee0831929938e8a22f1fe609a1d63b06043fcc",
+      "title": "fix(reaper): skip the session-prune backup gate when bd prune has nothing to delete (#6284) (backport #8206) (#8224)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "aaaff91d5da3e459527eedd7483e273ed30b05bc"
+      ],
+      "all_mainline_leads": [
+        "aaaff91d5da3e459527eedd7483e273ed30b05bc"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "a454831eedc7c7fd40f4b2fc5d0e7d2276b36e50",
+      "title": "fix(bd): ignore a stale or relative ambient BD_BIN instead of failing closed (#6550) (#6571)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "13be50abb05b0feebf3a8a976985fc498cd30355"
+      ],
+      "all_mainline_leads": [
+        "13be50abb05b0feebf3a8a976985fc498cd30355"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/bd_env_test.go",
+        "cmd/gc/cmd_bd_test.go",
+        "cmd/gc/order_dispatch_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "a7b14d4cb61a0c0e7f8446802d0e5f50eb029896",
+      "title": "fix(work): hand-backport revision-guarded release from #7384 to 1.5.1 (without #7021) (#7581)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "5139b90c346b75426da5a1ce66bda1c99f8a394c",
+        "042193bad63367f0a0892e30e19ed893430096bb"
+      ],
+      "all_mainline_leads": [
+        "5139b90c346b75426da5a1ce66bda1c99f8a394c",
+        "042193bad63367f0a0892e30e19ed893430096bb"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/work_assignment_release_race_test.go",
+        "internal/beads/conditional_writes_resolve_internal_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "a7c6f217d3611b92673f3d0d5d239bc8a408bff8",
+      "title": "fix(pool): restore <template>-<beadID> runtime names without the vcjr9 leak (#6549) (#6570)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f9b8b2ebf02220d11e0e8e1b9d9faafa38715334"
+      ],
+      "all_mainline_leads": [
+        "f9b8b2ebf02220d11e0e8e1b9d9faafa38715334"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/pool_fresh_slot_compat_test.go",
+        "cmd/gc/session_name_lookup_test.go",
+        "test/acceptance/tier_c/fresh_install_spawn_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/build_desired_state_test.go",
+        "cmd/gc/pool_fresh_slot_compat_test.go",
+        "cmd/gc/pool_session_identifier_lock_test.go",
+        "cmd/gc/pool_session_name_churn_test.go",
+        "cmd/gc/pool_session_name_holder_test.go",
+        "cmd/gc/session_beads_test.go",
+        "cmd/gc/session_name_lookup_test.go",
+        "cmd/gc/session_reconciler_test.go",
+        "cmd/gc/startup_health_materialization_test.go",
+        "test/acceptance/tier_c/fresh_install_spawn_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "a9e598adf6a4b04bde53e5571b559e0dfa9b4933",
+      "title": "fix(beads): run bd recompute-blocked once per scope after a bd upgrade (#7087)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "bf395c1fe4c6369cf6eb107c6ae96dbfce760d89"
+      ],
+      "all_mainline_leads": [
+        "bf395c1fe4c6369cf6eb107c6ae96dbfce760d89"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/beads_blocked_repair_integration_test.go",
+        "cmd/gc/beads_blocked_repair_test.go",
+        "internal/beads/bdstore_blocked_repair_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/beads_blocked_repair_integration_test.go",
+        "cmd/gc/beads_blocked_repair_test.go",
+        "internal/beads/bdstore_blocked_repair_test.go",
+        "test/acceptance/beads_blocked_repair_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "af584cc07ff2279b2a90d2c7f9a3065cbe6c53f8",
+      "title": "[release-only, temporary] chore(beads): pin beads v1.3.2-rc.2 for 1.5.1 RC Gate (#7535)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go",
+        "test/integration/integration_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "b1624ffee11f8d766e0077de2f1eb90709dad461",
+      "title": "fix(beads): never re-issue SQLite bead ids (strict suffix parse, no wrap, leading floor) (#6834)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "e244b16f3a764e0654f0784cba648a98e0aed54c"
+      ],
+      "all_mainline_leads": [
+        "e244b16f3a764e0654f0784cba648a98e0aed54c"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_storage_repair_sequence_test.go",
+        "internal/beads/sqlite_sequence_test.go",
+        "internal/beads/sqlite_store_dsn_test.go",
+        "internal/beads/sqlite_store_hardening_test.go",
+        "internal/storebinding/sqlite/graph_frontdoor_test.go",
+        "internal/storebinding/sqlite/sqlite_fence_release_linux_test.go",
+        "internal/storebinding/sqlite/sqlite_sequence_floor_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_storage_repair_sequence_test.go",
+        "internal/beads/sqlite_sequence_test.go",
+        "internal/beads/sqlite_store_dsn_test.go",
+        "internal/beads/sqlite_store_graph_cook_contention_test.go",
+        "internal/beads/sqlite_store_hardening_test.go",
+        "internal/beads/sqlite_store_sequence_floor_process_linux_test.go",
+        "internal/storebinding/sqlite/graph_frontdoor_test.go",
+        "internal/storebinding/sqlite/sqlite_fence_release_linux_test.go",
+        "internal/storebinding/sqlite/sqlite_sequence_floor_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "b54ed0394dac6dcca163190d026e971603a1aca8",
+      "title": "fix(acp): treat os.ErrClosed as an agent-exit pipe write error (#6540)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "af2b084ff0b143d5a642c5cdd27e1b4d516c8859"
+      ],
+      "all_mainline_leads": [
+        "af2b084ff0b143d5a642c5cdd27e1b4d516c8859"
+      ],
+      "matching_test_paths": [
+        "internal/runtime/acp/pipe_error_test.go"
+      ],
+      "research_test_paths": [
+        "internal/runtime/acp/pipe_error_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "b8307276e2a92b75a840e6b77e1b00289eb4a2b3",
+      "title": "fix(split-storage): backport close-gate/cascade census legs and per-id relic refusal to hotfix/1.5.1 (#7480, #7487, #7430) (#7582)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "d57f949728e540a7d17e6190cf62d2d4c74e092b",
+        "60d6f0f850955ead7427587021b0d94adb1cf0db",
+        "4b8c9234349e4e31cdb7b637060b421e868294e9"
+      ],
+      "all_mainline_leads": [
+        "d57f949728e540a7d17e6190cf62d2d4c74e092b",
+        "60d6f0f850955ead7427587021b0d94adb1cf0db",
+        "4b8c9234349e4e31cdb7b637060b421e868294e9"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/assigned_work_class_binding_test.go",
+        "cmd/gc/assigned_work_residency_test.go",
+        "cmd/gc/assigned_work_scope_test.go",
+        "cmd/gc/by_id_relic_proof_test.go",
+        "cmd/gc/pool_session_name_test.go",
+        "cmd/gc/session_beads_close_atomic_test.go",
+        "cmd/gc/session_beads_current_claim_clear_test.go",
+        "cmd/gc/session_beads_handoff_orphan_test.go",
+        "cmd/gc/session_beads_mail_release_test.go",
+        "cmd/gc/session_beads_test.go",
+        "cmd/gc/session_kill_fence_reconcile_test.go",
+        "cmd/gc/session_ownership_test.go",
+        "cmd/gc/session_reconciler_test.go",
+        "cmd/gc/split_store_cascade_test.go",
+        "cmd/gc/split_store_closeread_test.go",
+        "cmd/gc/split_store_work_legs_test.go",
+        "cmd/gc/work_assignment_write_test.go"
+      ],
+      "only_stable_paths": [
+        "cmd/gc/session_work_guard.go",
+        "cmd/gc/split_store_work_legs_hotfix_helpers_test.go"
+      ],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "b95d83a7efa0e6104ec1107d333605d20f90d953",
+      "title": "fix(beads): keep gc-owned proxied scopes out of bd's user-level shared server (#6697) (#6705)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f8d656f5d273308ad88add4e8c2439a69f407c2b"
+      ],
+      "all_mainline_leads": [
+        "f8d656f5d273308ad88add4e8c2439a69f407c2b"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/beads_provider_script_shared_server_linux_test.go",
+        "internal/beads/contract/shared_server_test.go",
+        "internal/doctor/checks_proxied_shared_server_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/beads_provider_script_shared_server_linux_test.go",
+        "cmd/gc/beads_shared_server_test.go",
+        "internal/beads/contract/shared_server_test.go",
+        "internal/doctor/checks_proxied_shared_server_test.go",
+        "test/acceptance/beads_proxied_default_test.go",
+        "test/acceptance/beads_proxied_shared_server_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "c58ab66ed26d0f6410347f12f40b73269b3e6d06",
+      "title": "fix(core): run reaper, jsonl-export and backup through gc bd on every topology (#6751) (#6804)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "cdde41abc9a39c4cb033ac8cae5a0d9f8c738cea"
+      ],
+      "all_mainline_leads": [
+        "cdde41abc9a39c4cb033ac8cae5a0d9f8c738cea"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/order_outcome_test.go",
+        "internal/beads/bdstore_exact_batch_test.go",
+        "internal/doctor/checks_dolt_backup_test.go",
+        "internal/orders/exec_outcome_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_bd_batch_guard_test.go",
+        "cmd/gc/embed_builtin_packs_test.go",
+        "cmd/gc/order_outcome_test.go",
+        "examples/bd/dolt/backup_order_test.go",
+        "examples/bd/dolt/dog_exec_scripts_test.go",
+        "examples/bd/dolt/port_resolve_test.go",
+        "examples/bd/dolt/proxied_scope_test.go",
+        "internal/beads/bdstore_exact_batch_test.go",
+        "internal/bootstrap/packs/core/pack_assets_test.go",
+        "internal/doctor/checks_dolt_backup_test.go",
+        "internal/events/order_payloads_test.go",
+        "internal/orders/exec_outcome_test.go",
+        "internal/testpolicy/resourcecensus/census_test.go",
+        "scripts/dolt_version_pin_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "c61ed85c1dca231a8715c1d556893550917bd157",
+      "title": "fix(security): backport #7579 x/net v0.60.0 for rebuilt gh, dolt and bd to hotfix/1.5.1 (#7621)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "01286f8a43c68d972f5e05ed12eef04503fac02f"
+      ],
+      "all_mainline_leads": [
+        "01286f8a43c68d972f5e05ed12eef04503fac02f"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "d06ba8bafabc9dfe082cba1f658aa00b89c08978",
+      "title": "test: harden three RC Gate flakes (events RLIMIT_FSIZE, metadata stress bound, ssh tmux socket) (#6675) (#6680)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "70546c6b10674a41287fb946d68dff80c948ab0f"
+      ],
+      "all_mainline_leads": [
+        "70546c6b10674a41287fb946d68dff80c948ab0f"
+      ],
+      "matching_test_paths": [
+        "internal/events/recorder_shortwrite_unix_test.go"
+      ],
+      "research_test_paths": [
+        "internal/beads/native_dolt_store_metadata_stress_integration_test.go",
+        "internal/events/recorder_shortwrite_unix_test.go",
+        "internal/runtime/ssh/conformance_integration_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "d97e6f377e83de3d21854cbe5d5d85ac57ec4f01",
+      "title": "fix(beads): emit bead.deleted for every deleted id, so a burned run leaves the run census (#5934) (backport #8207) (#8223)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "feeb3300293be6bffe07c95db44ee7abd80af6cd"
+      ],
+      "all_mainline_leads": [
+        "feeb3300293be6bffe07c95db44ee7abd80af6cd"
+      ],
+      "matching_test_paths": [
+        "internal/beads/caching_store_delete_events_test.go"
+      ],
+      "research_test_paths": [
+        "internal/beads/caching_store_delete_events_test.go",
+        "internal/runproj/projector_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "d9bc8e6385afd10bd2df94ac0305c4dd4c084da4",
+      "title": "fix: gc 1.5.1 supervisor core fixes (split from #6881) (#7076)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f176ae42f54d31eaa4ab5ba61606c8abfdd1182c",
+        "9d1f0159f3c1821af479ed85134be8cd3c8a4ca7"
+      ],
+      "all_mainline_leads": [
+        "f176ae42f54d31eaa4ab5ba61606c8abfdd1182c",
+        "9d1f0159f3c1821af479ed85134be8cd3c8a4ca7"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/api_contract_extmsg_test.go",
+        "cmd/gc/api_contract_supervisor_test.go",
+        "cmd/gc/api_contract_waivers_test.go",
+        "cmd/gc/api_contract_workflow_test.go",
+        "cmd/gc/cmd_nudge_poll_due_work_gate_test.go",
+        "cmd/gc/demand_serve_passed_step_test.go",
+        "internal/api/apicontract/apicontract_test.go",
+        "internal/api/apicontract/testenv_import_test.go",
+        "internal/api/bead_close_event_test.go",
+        "internal/api/handler_patches_test.go",
+        "internal/api/handler_sessions_closed_state_test.go",
+        "internal/api/huma_handlers_sling_dashboard_test.go",
+        "internal/api/response_cache_config_test.go",
+        "internal/beads/caching_store_overlay_test.go",
+        "internal/beads/caching_store_ready_outcome_test.go",
+        "internal/config/revision_test.go",
+        "internal/events/multiplexer_test.go",
+        "internal/extmsg/types_wire_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/api_contract_agents_test.go",
+        "cmd/gc/api_contract_async_helpers_test.go",
+        "cmd/gc/api_contract_async_test.go",
+        "cmd/gc/api_contract_beads_test.go",
+        "cmd/gc/api_contract_config_mail_test.go",
+        "cmd/gc/api_contract_extmsg_test.go",
+        "cmd/gc/api_contract_harness_test.go",
+        "cmd/gc/api_contract_rigs_events_test.go",
+        "cmd/gc/api_contract_sessions_test.go",
+        "cmd/gc/api_contract_suite_test.go",
+        "cmd/gc/api_contract_supervisor_test.go",
+        "cmd/gc/api_contract_waivers_test.go",
+        "cmd/gc/api_contract_workflow_test.go",
+        "cmd/gc/api_state_test.go",
+        "cmd/gc/bd_close_actor_test.go",
+        "cmd/gc/city_registry_test.go",
+        "cmd/gc/cmd_nudge_poll_due_work_gate_test.go",
+        "cmd/gc/cmd_nudge_test.go",
+        "cmd/gc/demand_serve_passed_step_test.go",
+        "cmd/gc/infra_class_clear_test.go",
+        "cmd/gc/nudge_poller_city_stop_test.go",
+        "cmd/gc/session_demand_only_singleton_test.go",
+        "cmd/gc/sling_remote_test.go",
+        "internal/api/apicontract/apicontract_test.go",
+        "internal/api/apicontract/testenv_import_test.go",
+        "internal/api/bead_close_event_test.go",
+        "internal/api/global_stream_dynamic_test.go",
+        "internal/api/handler_agents_rig_template_test.go",
+        "internal/api/handler_patches_test.go",
+        "internal/api/handler_provider_readiness_test.go",
+        "internal/api/handler_sessions_closed_state_test.go",
+        "internal/api/handler_sling_cli_parity_test.go",
+        "internal/api/handler_sling_graph_binding_test.go",
+        "internal/api/handler_sling_test.go",
+        "internal/api/huma_handlers_sling_dashboard_test.go",
+        "internal/api/response_cache_config_test.go",
+        "internal/api/session_create_demand_only_test.go",
+        "internal/beads/bdstore_test.go",
+        "internal/beads/beads_test.go",
+        "internal/beads/caching_store_close_event_test.go",
+        "internal/beads/caching_store_overlay_test.go",
+        "internal/beads/caching_store_ready_outcome_test.go",
+        "internal/beads/caching_store_reconcile_census_test.go",
+        "internal/beads/class_store_test.go",
+        "internal/config/revision_test.go",
+        "internal/events/multiplexer_test.go",
+        "internal/extmsg/types_wire_test.go",
+        "internal/nudgepoller/poller_test.go",
+        "internal/session/named_config_test.go",
+        "test/acceptance/beads_cli_contract_test.go"
+      ],
+      "only_stable_paths": [
+        "internal/beads/native_dolt_store_ready_outcome_test.go"
+      ],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "dd95e7fd60100f470b7a0f3e4aa5fde9e8cfbc7b",
+      "title": "fix(escalate): backport #6363 to hotfix/1.5.1 (deduplicate unchanged backup and reaper incidents) (#8218)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "2796da2919d4608b1d06e6640a59594d51ca6481"
+      ],
+      "all_mainline_leads": [
+        "2796da2919d4608b1d06e6640a59594d51ca6481"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_mail_test.go",
+        "examples/bd/dolt/backup_order_test.go",
+        "internal/bootstrap/packs/core/escalate_script_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "dedbb25ad365eb6aaf711e98a88e0a62920429a5",
+      "title": "fix(dispatch): stop passing retry attempts from aborting their scope (#6534) (#6648)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "792305a916a47a8219f7ba40451c52e9a8258b46",
+        "44aabe04a56163a6aac48e2738ea711bc713bfc4"
+      ],
+      "all_mainline_leads": [
+        "792305a916a47a8219f7ba40451c52e9a8258b46",
+        "44aabe04a56163a6aac48e2738ea711bc713bfc4"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/dispatch/control_integration_test.go",
+        "internal/dispatch/runtime_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "e0cb0c5e4f53339061747370b58e30eb96fdc67d",
+      "title": "chore(beads): pin beads v1.3.1-rc.2 (#6824) (#6829)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "0b94547bef9c0f0c76be74e0dcdf29c0e90c2f5b"
+      ],
+      "all_mainline_leads": [
+        "0b94547bef9c0f0c76be74e0dcdf29c0e90c2f5b"
+      ],
+      "matching_test_paths": [
+        "internal/doctor/checks_dolt_backup_proxied_test.go"
+      ],
+      "research_test_paths": [
+        "internal/doctor/checks_dolt_backup_proxied_test.go",
+        "scripts/container_tool_security_test.go",
+        "test/acceptance/beads_migrate_proxied_test.go",
+        "test/acceptance/beads_proxied_default_test.go",
+        "test/integration/integration_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "ea79917d9db27779f7a6336102b59c20b7335676",
+      "title": "fix(reconciler): honor stable pool aliases in awake, drain and reuse guards (#6766)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "eb4c8d7db0519f4a8db36d0464cae1e4c6bb2e51"
+      ],
+      "all_mainline_leads": [
+        "eb4c8d7db0519f4a8db36d0464cae1e4c6bb2e51"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/pool_alias_assignment_test.go",
+        "cmd/gc/session_alias_assignment_guard_test.go",
+        "cmd/gc/session_w3_split_equiv_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "ecbae9f9d2644930b75c8231fceeda56ef3b1a34",
+      "title": "fix(reaper): preserve durable extmsg records (#6385) (#6587)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "c660bc2bcd80b1809895587a66c3eba66c7e05b5"
+      ],
+      "all_mainline_leads": [
+        "c660bc2bcd80b1809895587a66c3eba66c7e05b5"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "edff726d80fc69dcdecf54d217ba8023595f2c00",
+      "title": "fix(core): give the orphan-sweep order a timeout below its 5m interval (backport #8205) (#8219)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "0297e3d17cdff3b0ce0c1930f15fa11f70ffc149"
+      ],
+      "all_mainline_leads": [
+        "0297e3d17cdff3b0ce0c1930f15fa11f70ffc149"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/bootstrap/packs/core/pack_orders_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "HIGH",
+      "stable_commit": "fa6751337f6e53cefc184db08fd803a57d4e6754",
+      "title": "fix(session): fence ACP startup ownership and pending-create rollback (#6114)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "81363b907feef15731ec38f69092a0fdf3a6be84"
+      ],
+      "all_mainline_leads": [
+        "81363b907feef15731ec38f69092a0fdf3a6be84"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_lifecycle_parallel_test.go",
+        "cmd/gc/session_pending_create_fence_test.go",
+        "cmd/gc/session_reconciler_test.go",
+        "internal/runtime/acp/startup_test.go",
+        "internal/session/store_start_fence_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "02a37513dc3796a0ce936df35f3f65e88f9d7d1a",
+      "title": "fix(pool): backport #7763 to hotfix/1.5.1 (foreign <rig>/<name> claims are unobservable, not dead) (#8210)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "7edc2b5661d23d5dab5fe2fb3c58b3cb8e361b85"
+      ],
+      "all_mainline_leads": [
+        "7edc2b5661d23d5dab5fe2fb3c58b3cb8e361b85"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/pool_orphan_foreign_identity_test.go",
+        "internal/session/assignee_identities_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "02c398e15b19598ab466cd8c809bbd0d357163f8",
+      "title": "test(controller): drive the #6019 pool-demand leg tests through hotfix's buildDesiredState",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/demand_pool_scale_check_leg_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "0efc61872c59afa1828eddbe1ee57f9ae3793743",
+      "title": "fix(orders): order history has_output reflects recorded output; a timed-out order says it timed out (backport #8208) (#8222)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "2230eea0a29f08a94a1bffb2881a863f65c41651"
+      ],
+      "all_mainline_leads": [
+        "2230eea0a29f08a94a1bffb2881a863f65c41651"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_order_test.go",
+        "cmd/gc/order_dispatch_test.go",
+        "internal/api/handler_orders_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "1125ef0923e49b913a68872b4c50a9d6a646992f",
+      "title": "fix(stop): fail closed when gc stop cannot confirm every session stopped (#6764)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "82fb15a653ebae64140e90bba3c7739235c51efb"
+      ],
+      "all_mainline_leads": [
+        "82fb15a653ebae64140e90bba3c7739235c51efb"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_stop_test.go",
+        "cmd/gc/main_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "1e07a03d9ee7e4e4532c4fb12063a4bc5a43d89e",
+      "title": "fix(tmux): target sessions by exact name, never by prefix (#6876)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "83df7b8ae1461d6e4f6bac1f78454b560ee5418a"
+      ],
+      "all_mainline_leads": [
+        "83df7b8ae1461d6e4f6bac1f78454b560ee5418a"
+      ],
+      "matching_test_paths": [
+        "internal/runtime/tmux/session_env_file_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_runtime_drain_test.go",
+        "internal/runtime/tmux/exact_target_integration_test.go",
+        "internal/runtime/tmux/exact_target_test.go",
+        "internal/runtime/tmux/executor_test.go",
+        "internal/runtime/tmux/interaction_test.go",
+        "internal/runtime/tmux/nudge_poke_hidden_test.go",
+        "internal/runtime/tmux/session_env_file_test.go",
+        "internal/runtime/tmux/startcrash_redaction_test.go",
+        "internal/runtime/tmux/tmux_unit_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "1f03a281c29e7348ee769a52bf47bfc1589ce137",
+      "title": "fix(execgrace): backport #7018 SIGTERM cancellation (+ #7108 execgrace test fix) to hotfix/1.5.1 (#7953)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "968e8754b7f17ad0ea65284f2c6f0e60eafd957d",
+        "37aa5a424abed6196806f1fa806f3ad7ade93227"
+      ],
+      "all_mainline_leads": [
+        "968e8754b7f17ad0ea65284f2c6f0e60eafd957d",
+        "37aa5a424abed6196806f1fa806f3ad7ade93227"
+      ],
+      "matching_test_paths": [
+        "internal/execgrace/apply_unix_test.go"
+      ],
+      "research_test_paths": [
+        "internal/execgrace/apply_unix_test.go",
+        "internal/runtime/exec/exec_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [
+        "internal/runtime/setupcommand.go"
+      ],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "274c1cfb70ec5b4ad30c5791ad695d793cda93a7",
+      "title": "chore(packs): [release-only] pin the bundled packs to a hotfix/1.5.1 commit",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "2a223a3dc404a22a4dce2187a0ad241661e4d1cf",
+      "title": "docs: correct wisp_ttl, exec provider, Claude option_defaults, order override and API reference claims (backport #8212) (#8221)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "ca17c379f6f321c70303df94f3f720361e52ad95"
+      ],
+      "all_mainline_leads": [
+        "ca17c379f6f321c70303df94f3f720361e52ad95"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "39172bf7f187784b41435ba3643aead35148e8b8",
+      "title": "test: rebase test-inventory baselines for the 1.5.1 pick set (mechanical)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/runtime_tmux_manifest_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "3992f80e70cb59cff0ed8b81ec42bf0814768219",
+      "title": "fix(deps): backport #8165 to hotfix/1.5.1 (Go 1.26.10 for GO-2026-6809, certifi 2026.10.19) (#8235)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "b941bd330f411c115bb339c63465fa68b358dcf3"
+      ],
+      "all_mainline_leads": [
+        "b941bd330f411c115bb339c63465fa68b358dcf3"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "3ee35bccff247a4a987c6f0658c90f8081acf261",
+      "title": "fix(tmux): stop feedback-survey dismissal from submitting stray input (#7013)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "248c0c0bc1bfc84ba791026990280940d85f20d6"
+      ],
+      "all_mainline_leads": [
+        "248c0c0bc1bfc84ba791026990280940d85f20d6"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/tmux/dialog_feedback_survey_integration_test.go",
+        "internal/runtime/tmux/dialog_feedback_survey_test.go",
+        "internal/runtime/tmux/exact_target_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "40404c6cfd6e93d2d56e63b6764a122495e735ac",
+      "title": "[release-only] chore(pins): re-pin bundled core pack to 505dcdcbce after #7498 (#7820)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "4525e666190753fe00769dbe5206b3f210dd2ddf",
+      "title": "fix(controller): backport #7023 to hotfix/1.5.1 (drop duplicate bead.updated events only, hand-port) (#8228)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "a79c26b6c8de183ebee91919388824306b86f143"
+      ],
+      "all_mainline_leads": [
+        "a79c26b6c8de183ebee91919388824306b86f143"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cache_notification_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "4ac4a815e3c445eb2774465f80c69abf67e1c16b",
+      "title": "fix(controller): probe each city leg for named-session partial retention",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/demand_pool_scale_check_leg_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "58dfd3c9dfd75fa7c22ab66490959e23ed08e059",
+      "title": "fix(runtime): confirm the workspace-trust dialog only from a frame with the cursor on the trust row (#6547) (#6594)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "e94c367203cafe86ccf9417e900b93922224ea39"
+      ],
+      "all_mainline_leads": [
+        "e94c367203cafe86ccf9417e900b93922224ea39"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/dialog_trust_closed_loop_test.go",
+        "internal/runtime/dialog_trust_selection_test.go",
+        "internal/runtime/tmux/startup_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "5c9fd037c93282c236c2f111ecb3c08bfac68511",
+      "title": "fix(packs): embedded pins at the latest releases; superseded bundled pins never fetch June content (#7070)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "529ee83c9f790e601b83dc0b49f8f5cfd6d6c458"
+      ],
+      "all_mainline_leads": [
+        "529ee83c9f790e601b83dc0b49f8f5cfd6d6c458"
+      ],
+      "matching_test_paths": [
+        "internal/packman/bundled_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/import_state_doctor_check_test.go",
+        "internal/config/bundled_import_test.go",
+        "internal/packman/bundled_test.go",
+        "scripts/check_embedded_pins_test.go",
+        "scripts/container_tool_security_test.go",
+        "scripts/dolt_version_pin_test.go",
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "7bf0235d277cdc239a0c1313b26370acf8917a67",
+      "title": "test(workflow): adapt the #6129 child-source test to hotfix/1.5.1's signature",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_convoy_dispatch_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "80189e3fc5d7828509ca840ed2faeb5f455b13a2",
+      "title": "fix(bd): serve gc bd show --watch in proxied mode (#6681) + tutorial gc pack binding (#6676) (#6686)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f69622e41bf0ee3e2bbd553d7e2fb177b0fe42d3",
+        "19f258b3270767ab7d4d7f310bf44958b0d10300"
+      ],
+      "all_mainline_leads": [
+        "f69622e41bf0ee3e2bbd553d7e2fb177b0fe42d3",
+        "19f258b3270767ab7d4d7f310bf44958b0d10300"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_bd_show_watch_test.go",
+        "test/acceptance/tutorial_goldens/tutorial01_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "82f3052d1b56045dc1e595f8cd4c34b335367cd1",
+      "title": "fix(api): /agents reports live bounded-pool workers and no provider for the control dispatcher (backport #8211) (#8216)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "3dc8c58967d4f2682f4c1cd63a35f44d190b1b95"
+      ],
+      "all_mainline_leads": [
+        "3dc8c58967d4f2682f4c1cd63a35f44d190b1b95"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/api/handler_agents_control_dispatcher_test.go",
+        "internal/api/handler_agents_pool_liveness_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "9f28c61e6b60629f848d62aff3b1ea626b675bd4",
+      "title": "fix(tmux): stop steady invalidation from starving StateCache into all-absent (#6800)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f9b624b805136ca36e579ccc508a3ad338ffe713"
+      ],
+      "all_mainline_leads": [
+        "f9b624b805136ca36e579ccc508a3ad338ffe713"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/tmux/state_cache_superseded_refresh_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "a99f9067bdbe181103bd82bb6bece293867b6353",
+      "title": "fix(session): roll back drifted pending creates so a creating row stops holding its alias (#6744) (#6755)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "9065afbd7c7c59cfe7b9a1ed3d43758dcbfd0390"
+      ],
+      "all_mainline_leads": [
+        "9065afbd7c7c59cfe7b9a1ed3d43758dcbfd0390"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/session_refresh_async_gate_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_session_reset_test.go",
+        "cmd/gc/session_async_start_drift_test.go",
+        "cmd/gc/session_refresh_async_gate_test.go",
+        "internal/session/lifecycle_transition_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "ba848d6928f8ed88720f71781239642f281c9eb5",
+      "title": "fix(packs): serve gascity/roles as a bundled subpack of the gascity pack (ga-73eoo) (#7005)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "a913e735bdecd3b5a198def0a141f49774490091"
+      ],
+      "all_mainline_leads": [
+        "a913e735bdecd3b5a198def0a141f49774490091"
+      ],
+      "matching_test_paths": [
+        "internal/packman/install_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/init_provider_readiness_test.go",
+        "internal/builtinpacks/registry_test.go",
+        "internal/config/bundled_import_test.go",
+        "internal/packman/install_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "bae3ebb2b4f9c49e60cbb134b4b086b37ac8661d",
+      "title": "[release-only] chore(pins): re-pin bundled core pack to 2e643dc2eb after the LEGO backports",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "bb47a7d25b2a9f5c66ab6e09c48473cd639f283c",
+      "title": "fix(identity): re-stamp ready-tier claims and recognise bead-id pool claims in sling (#6640) (#6644)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1337499b71e1a77eaedb295945822349a49b73e7"
+      ],
+      "all_mainline_leads": [
+        "1337499b71e1a77eaedb295945822349a49b73e7"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/hook_claim_legacy_restamp_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/hook_claim_legacy_restamp_test.go",
+        "internal/sling/sling_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "be90359536918c4efb481cc9973b1b2736bf50aa",
+      "title": "fix(doctor): never start a stopped proxied store (#6817) (#6823)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "084b3e7cc9127337b90275a289bd0b19f2ca3fa1"
+      ],
+      "all_mainline_leads": [
+        "084b3e7cc9127337b90275a289bd0b19f2ca3fa1"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_doctor_proxied_backup_coverage_test.go",
+        "internal/doctor/store_liveness_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_doctor_proxied_backup_coverage_test.go",
+        "cmd/gc/doctor_store_gate_test.go",
+        "internal/doctor/store_liveness_test.go",
+        "test/acceptance/doctor_stopped_store_test.go",
+        "test/acceptance/helpers/beads_topology.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "c7228d6172eb176691570d6375130f16515543a0",
+      "title": "fix(sling): route a --formula root through the store that minted it on a split city (#7059)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1855be42a3d52b0cdd847467ccfba0a4712a4b3c"
+      ],
+      "all_mainline_leads": [
+        "1855be42a3d52b0cdd847467ccfba0a4712a4b3c"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/sling_formula_split_route_test.go",
+        "internal/api/handler_sling_graph_binding_test.go",
+        "internal/sling/sling_formula_split_route_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "e3e76c30448a5bf9b212b5b1c71e7d53da7d7061",
+      "title": "fix(controller): state the pool-demand tick doctrine, surface plan errors, pin the relic case",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/demand_pool_scale_check_leg_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MEDIUM",
+      "stable_commit": "ebee7df32bb73de584b478484045cf87c0fa6b1b",
+      "title": "fix(api): /runs shows formula-v1 steps and /sessions?state=closed lists closed sessions (backport #8209) (#8225)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "cff13efe0f6834210a3347b851ccc26d38c330ca"
+      ],
+      "all_mainline_leads": [
+        "cff13efe0f6834210a3347b851ccc26d38c330ca"
+      ],
+      "matching_test_paths": [
+        "internal/runproj/filter_test.go"
+      ],
+      "research_test_paths": [
+        "internal/api/cache_read_model_tier_test.go",
+        "internal/api/handler_sessions_test.go",
+        "internal/api/huma_handlers_runs_test.go",
+        "internal/runproj/filter_test.go",
+        "internal/session/info_store_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "0e1e2e31f7c23a96f781c9c27773abafc2d8c7d3",
+      "title": "test: renew approved v1.5 runtime waivers through October 31 (#6634) (#6641)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "51460d847a5314a89c1af134233a4d42c9fd4419"
+      ],
+      "all_mainline_leads": [
+        "51460d847a5314a89c1af134233a4d42c9fd4419"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "1ee10bb0b18b017ca18b42db3993426c008c54dc",
+      "title": "fix(pricing): backport #6384 and #7713 to hotfix/1.5.1 (Claude 5 family and Opus 5.5 prices) (#8213)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "d361d41919fbed8adec3b8074df0796a169b5637",
+        "35fc9bb2ee7f02de0ac9bcb28d9aed5470097516"
+      ],
+      "all_mainline_leads": [
+        "d361d41919fbed8adec3b8074df0796a169b5637",
+        "35fc9bb2ee7f02de0ac9bcb28d9aed5470097516"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/pricing/defaults_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "2e643dc2eb5ff84d9853ecaa6961a87a8e4043ae",
+      "title": "fix(escalate): backport #8231 to hotfix/1.5.1 (keep alerting through an escalate.sh override that predates incident keys) (#8232)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "ab2ff1edd17e66d3cb53320eef7af33b32fa875c"
+      ],
+      "all_mainline_leads": [
+        "ab2ff1edd17e66d3cb53320eef7af33b32fa875c"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "examples/bd/dolt/backup_order_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "2fdca453195c413f5a0446f63f90d61826288063",
+      "title": "build(bazel): register herdr errorcode_test.go for the #6637 backport",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "b191701a787a8acb0e8bcc2c2e26176bb278859f"
+      ],
+      "all_mainline_leads": [
+        "b191701a787a8acb0e8bcc2c2e26176bb278859f"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "36357380ec595db0ccc9bbd6ccf3a739b9a7c748",
+      "title": "test(testenv): drop GC_TEST_ALLOW_HOST_CLAUDE from the hotfix env-read baseline",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "4f698fe2a7eefae49e545c5e38189f1b63fb9b39",
+      "title": "chore: release v1.5.1 (#8260)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "617ea2849ae0b1f62d4fac6469a3264ab9b1d7ec",
+      "title": "docs(changelog): gc 1.5.1 release notes (#7819)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "742dc64d5978471fdf55bd50979639c53c9ed982",
+      "title": "fix(runtime): an exec adapter's start or provision that exits 2 is a failure (backport #8204) (#8220)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "330f8b4a0b367c012b27330c69f5b3c1fd346479"
+      ],
+      "all_mainline_leads": [
+        "330f8b4a0b367c012b27330c69f5b3c1fd346479"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/exec/exec_test.go",
+        "internal/runtime/runtimecontract/runner_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "a0f4b43d94258de613cc3fedcdd549e53507dc84",
+      "title": "ci(bazel): hotfix/1.5.1 executes on rbe-west, not the retired cherry loopback farm",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "ac91e898c6ec7b54c14242ca66602b33eef92a98",
+      "title": "ci(bazel): stop forwarding the runner's HOME and PATH into rbe-west test actions",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/herdr/redaction_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "c1362ffbfe7b989cf0942b74d23471812a4add28",
+      "title": "fix(dolt): backport #7997 and #7993 to hotfix/1.5.1 (compactor skips rigs on another Dolt endpoint; shared-database docs) (#8215)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "b0e03c924bda883253c5f5fb833db517c8618c2c",
+        "4a1068a1da6d89890c7fa9ba130c73e0ca1eac42"
+      ],
+      "all_mainline_leads": [
+        "b0e03c924bda883253c5f5fb833db517c8618c2c",
+        "4a1068a1da6d89890c7fa9ba130c73e0ca1eac42"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "examples/bd/dolt/compact_history_protection_real_dolt_test.go",
+        "examples/bd/dolt/compact_rig_endpoint_real_dolt_test.go",
+        "examples/bd/dolt/compact_rig_endpoint_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "cd5a45acc3a80a2ade483131a24ca8fa1b3b87bb",
+      "title": "fix(doltorphan): never delete a live Dolt data dir when lsof times out (backport #7138) (#7507)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1fd5c3dc585882d1b9e50c32aea6f26fd2b9b75c"
+      ],
+      "all_mainline_leads": [
+        "1fd5c3dc585882d1b9e50c32aea6f26fd2b9b75c"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/doltorphan/sweep_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "d0dde80e410744a287a63a1ef8d3df4b5f485345",
+      "title": "test(census): bank the hotfix all-source baselines CI measures",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "test/test-resources.toml"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOW",
+      "stable_commit": "f66474617d2bb7fbe51a3d746da5f3ceab2b8517",
+      "title": "chore: release v1.5.0 (#7043)",
+      "patch_identity": "NO_PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "0098d6c499d3f2d15fdf51a13f8f535c93994e7a",
+      "title": "docs(changelog): record v1.5.0-rc1 follow-up fixes (#6707)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "05d708c7297b661105ab96358a622750bc40a910",
+      "title": "fix(processenv): keep valid secrets.env entries, skip multi-line quoted blocks, redact parse errors (#6043) (#6558)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "10f0f0d33046d47cd7f4ee0610823b8d2d6c57a2"
+      ],
+      "all_mainline_leads": [
+        "10f0f0d33046d47cd7f4ee0610823b8d2d6c57a2"
+      ],
+      "matching_test_paths": [
+        "internal/processenv/envfile_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_supervisor_test.go",
+        "internal/processenv/envfile_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "0ee15a916e32096c14628b5a093b83452ae04bf1",
+      "title": "fix(reconciler): keep killed and dormant rows out of the dead-runtime corpse close (#6752) (#6768)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "8d11f3f99311aef2de7ce0aa00eb952b0457241a"
+      ],
+      "all_mainline_leads": [
+        "8d11f3f99311aef2de7ce0aa00eb952b0457241a"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_beads_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "10ede7907da6cf847362638bb5bd8353242a3226",
+      "title": "fix(identity): key own-work lookups on the claim identity, not the session name (#6632) (#6639)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "543f3bc789e59355c8ba6ea24595f3c5ffb5c0ba"
+      ],
+      "all_mainline_leads": [
+        "543f3bc789e59355c8ba6ea24595f3c5ffb5c0ba"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "examples/bd/dolt/stale_db_formula_test.go",
+        "test/agents/graph-dispatch.sh"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "110063944cdf524390ce328ba7613622a54cda60",
+      "title": "fix(session): close controller session rows through the fenced atomic close (#6784)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "97949b7155ba0fc24b0bb914e68196eb6a103d6c"
+      ],
+      "all_mainline_leads": [
+        "97949b7155ba0fc24b0bb914e68196eb6a103d6c"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_beads_close_atomic_test.go",
+        "internal/session/store_close_terminal_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "15144b404c348628a10c1f6bd3b1b2bde0ec7052",
+      "title": "fix(session): close session rows atomically through the store's fenced terminal close (#6747)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "31c017f4b1cae97afc8ac325f428f0a017cddff0"
+      ],
+      "all_mainline_leads": [
+        "31c017f4b1cae97afc8ac325f428f0a017cddff0"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/session/store_close_backends_test.go",
+        "internal/session/store_close_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "15b4b0a726b4d2413b79654c39d480db078c4a8c",
+      "title": "test(gc): wait for zombie-aware exit in provider-owned stop lifecycle test (#6545) (#6556)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1b2f83eb46fab8f4d136be78605f52e1aac6b5e3"
+      ],
+      "all_mainline_leads": [
+        "1b2f83eb46fab8f4d136be78605f52e1aac6b5e3"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/beads_provider_lifecycle_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "167c85d6b8ff592d7b7d49eacfd2e6e26b3d7ab7",
+      "title": "test(runtime): step trust-dialog closed-loop tests on a virtual clock (#6610) (#6633)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "fe56586a4974fbbf7739b9ce0284560eb06bce55"
+      ],
+      "all_mainline_leads": [
+        "fe56586a4974fbbf7739b9ce0284560eb06bce55"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/dialog_trust_closed_loop_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "1a7a01ebb6a612f122d9c334eabc49fd514c06e9",
+      "title": "test(maintenance): register the legacy backup at the canonical city path (#6836) (#6843)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "9f9c2e30133c9cfa375195cabbebe70c2930dea9"
+      ],
+      "all_mainline_leads": [
+        "9f9c2e30133c9cfa375195cabbebe70c2930dea9"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "1fce0ef4e995c23d99a52ded878dd771f6622a3e",
+      "title": "fix(doctor): gc doctor --json's ok field reflects real blocking-failure state (#5950) (#6006)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "93bb944970d9d1b69297c006b8ec06cbebaf2737"
+      ],
+      "all_mainline_leads": [
+        "93bb944970d9d1b69297c006b8ec06cbebaf2737"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_doctor_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_doctor_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "216a5d906128c7fcf9ffe5752ef7f91dd7204fa1",
+      "title": "fix(events): single-owner rotation, handle identity checks and a shared lock file stop event loss on rotation (mc-zndi7.58) (#7022)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "aa66f2b601a8314b635894d8aa2779e43c141db3"
+      ],
+      "all_mainline_leads": [
+        "aa66f2b601a8314b635894d8aa2779e43c141db3"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/providers_cli_recorder_test.go",
+        "cmd/gc/providers_events_roles_test.go",
+        "cmd/gc/providers_events_rotation_test.go",
+        "internal/emergency/emergency_test.go",
+        "internal/events/recorder_readonly_test.go",
+        "internal/runtime/t3bridge/watch_latest_seq_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/providers_cli_recorder_test.go",
+        "cmd/gc/providers_events_roles_test.go",
+        "cmd/gc/providers_events_rotation_test.go",
+        "internal/emergency/emergency_test.go",
+        "internal/events/recorder_handle_test.go",
+        "internal/events/recorder_readonly_test.go",
+        "internal/events/recorder_rotation_race_test.go",
+        "internal/runtime/t3bridge/watch_latest_seq_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "21d0008f4cc0467dd6d40e07be9959b7b4c496d5",
+      "title": "fix(import): resolve registry pack --version against registry releases (#7071)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "ef87b591115624cd48a44ff7424391a8cd6676ba"
+      ],
+      "all_mainline_leads": [
+        "ef87b591115624cd48a44ff7424391a8cd6676ba"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_import_registry_version_test.go",
+        "internal/importsvc/registry_release_test.go",
+        "internal/packman/resolve_test.go",
+        "internal/packregistry/content_hash_test.go",
+        "internal/packregistry/source_lookup_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_import_registry_version_test.go",
+        "cmd/gc/main_test.go",
+        "internal/importsvc/importsvc_test.go",
+        "internal/importsvc/registry_release_test.go",
+        "internal/packman/registry_release_test.go",
+        "internal/packman/resolve_test.go",
+        "internal/packregistry/content_hash_test.go",
+        "internal/packregistry/source_lookup_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "21d4950e866a4f148b3b1468aca64931d074e3a0",
+      "title": "fix(bdflags): teach the update bool-flag set --force (#5969)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "680a7a47e0272800650f1a2131acde683979b42b"
+      ],
+      "all_mainline_leads": [
+        "680a7a47e0272800650f1a2131acde683979b42b"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_bd_update_force_test.go",
+        "internal/bdflags/update_force_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_bd_update_force_test.go",
+        "internal/bdflags/update_force_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "244c67212ad280e0d5d2bb09617a08b26ef273fd",
+      "title": "fix(workflow): read delete-source descendants and workflow-id roots at TierBoth",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_convoy_dispatch_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "25141e8438b0a489369a60d9bf2206c3a908ab99",
+      "title": "Close pending-create rows on terminal provider errors (#6583)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "2eb08ff80dfbe312ebdebbc7e091a5a36945c8d0"
+      ],
+      "all_mainline_leads": [
+        "2eb08ff80dfbe312ebdebbc7e091a5a36945c8d0"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_lifecycle_parallel_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "26cd0c0ecd048e6c1ea45401fecd455f13e97599",
+      "title": "fix(formulas): append work-bead notes instead of replacing them (#6412) (#6572)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "26edc81272e8df4904604f614f1346371f6ab28f"
+      ],
+      "all_mainline_leads": [
+        "26edc81272e8df4904604f614f1346371f6ab28f"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/polecat_report_formula_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_agent_script_test.go",
+        "cmd/gc/polecat_report_formula_test.go",
+        "internal/bootstrap/core_formula_report_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "28bbb8975ce57b79f2416ef078afbede38d70d35",
+      "title": "fix(init): retry timed-out dolt identity/version probes with longer budgets (#7044)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "9fc7860118c511336f844c7ee0ef781d67b80324"
+      ],
+      "all_mainline_leads": [
+        "9fc7860118c511336f844c7ee0ef781d67b80324"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/init_provider_readiness_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "28fe720f618587331c467bfcdbaffca388fd02b5",
+      "title": "Preserve running sessions during session-bead cleanup (#6596) (#6660)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "0d6d46a589ad2c6ec2abf38f303fe40a8dec5ced"
+      ],
+      "all_mainline_leads": [
+        "0d6d46a589ad2c6ec2abf38f303fe40a8dec5ced"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_beads_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "2acf11cd61581310ecd775671ed1e4ac1ea4ffb3",
+      "title": "fix(workflow): follow ephemeral child sources in delete-source at TierBoth",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_convoy_dispatch_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "2bcfedde44fb7fc862d1cee35b48d741dc19eda8",
+      "title": "fix(core): skip reaper and jsonl-export on bd-owned proxied cities (#6696) (#6700)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "9a28f394c0ddfdab19e908bf4c10a42ad40522ad"
+      ],
+      "all_mainline_leads": [
+        "9a28f394c0ddfdab19e908bf4c10a42ad40522ad"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "3b923ae1047dbd42bba837c158ea8a0a3afb2838",
+      "title": "fix(storage): resolve the boot plan on every gc storage status exit path (#5233)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "41c3275a681f48b684f34258c84829997dcfa1c6"
+      ],
+      "all_mainline_leads": [
+        "41c3275a681f48b684f34258c84829997dcfa1c6"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/storage_boot_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "3c97317d472be5fa5fdf641614d15bddb6214f12",
+      "title": "fix: close terminal formula steps before drain acknowledgement (#6992)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "6d8a9cb0321ca56e03a26b8165a8b7c8ca948989"
+      ],
+      "all_mainline_leads": [
+        "6d8a9cb0321ca56e03a26b8165a8b7c8ca948989"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/core_formula_drain_ack_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "3ec525a186641d6cf7190bac76cbb3f397b4c48d",
+      "title": "fix(dolt): keep session identity out of the managed server's environment",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/dolt_scope_watchdog_sweep_test.go",
+        "cmd/gc/dolt_scope_watchdog_test.go",
+        "cmd/gc/dolt_start_managed_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "4b54ee094490af8ba56178bafebea8accc465809",
+      "title": "reviewer round 1: commit converged-round edits",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/dolt_scope_watchdog_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "4d247640f10494af16fd853e96ed84aea8f7c2e7",
+      "title": "fix(security): bump gc-mcp-mail pyjwt, urllib3 and GitPython past image-gate CVEs (#7058)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "59b3e1f4ebd3fe8a39116afd84784279f0f1a7f6"
+      ],
+      "all_mainline_leads": [
+        "59b3e1f4ebd3fe8a39116afd84784279f0f1a7f6"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "scripts/container_tool_security_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "4f0b7aa914b47cd63245d0c157f595a38995abf3",
+      "title": "test(integration): keep restart-timeout drift test on the same gc binary (backport #7132) (#7947)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "e55798f4c4019d11d3527526b742be106abdc0f1"
+      ],
+      "all_mainline_leads": [
+        "e55798f4c4019d11d3527526b742be106abdc0f1"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "test/integration/start_drift_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "505dcdcbce087c7b29c6a6eeb4ca37fe646b5e42",
+      "title": "fix(reaper): backport #7136 UTC_TIMESTAMP() age gates to hotfix/1.5.1 (#7498)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "618784d40bdf6cc192ce0d6a7326589a50c34d7a"
+      ],
+      "all_mainline_leads": [
+        "618784d40bdf6cc192ce0d6a7326589a50c34d7a"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/bootstrap/packs/core/pack_assets_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "518efcdea228dbe60bec6106ff42003dc6b53bfd",
+      "title": "fix(reconciler): stop a stale status heal from reverting a concurrent suspend, kill, or close (#6756)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "a7e73d6d4e26a340ed28f6b9e695389fe1a17601"
+      ],
+      "all_mainline_leads": [
+        "a7e73d6d4e26a340ed28f6b9e695389fe1a17601"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_reconcile_test.go",
+        "cmd/gc/session_reconciler_test.go",
+        "cmd/gc/session_reconciler_tick_budget_test.go",
+        "internal/session/store_patch_fence_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "56d7d8b295b890a3e613f2987cbf97fa994b4081",
+      "title": "fix(dolt): fence city infrastructure out of the orphan kill paths",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_start_drift_test.go",
+        "cmd/gc/dolt_scope_watchdog_sweep_test.go",
+        "cmd/gc/dolt_start_managed_test.go",
+        "internal/runtime/proctable/infrastructure_argv_test.go",
+        "internal/session/orphan_infrastructure_fence_linux_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "5cb30ca4205756c545a09ca22d725d53da356e43",
+      "title": "Retry herdr agent start when a fresh pane is busy (#6637)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "b191701a787a8acb0e8bcc2c2e26176bb278859f"
+      ],
+      "all_mainline_leads": [
+        "b191701a787a8acb0e8bcc2c2e26176bb278859f"
+      ],
+      "matching_test_paths": [
+        "internal/runtime/herdr/errorcode_test.go"
+      ],
+      "research_test_paths": [
+        "internal/runtime/herdr/errorcode_test.go",
+        "internal/runtime/herdr/panebinding_provider_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "5e51ef94920b9c3fbc841afd7d2142faa992967c",
+      "title": "fix(session): roll back pending creates through the fenced atomic close (#6802)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "5f559b68cd202a81697865ace46ef397896ab404"
+      ],
+      "all_mainline_leads": [
+        "5f559b68cd202a81697865ace46ef397896ab404"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/session_rollback_pending_create_atomic_test.go",
+        "internal/session/store_rollback_pending_create_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "62bd399e4ba1f8babe0d6dea5f0c960012d03b41",
+      "title": "fix(workflow): read workflow descendants at TierBoth through the live handle",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_convoy_dispatch_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "6745220435b97bb9e0070ab88e9606fdd345ee47",
+      "title": "fix: wake drained named sessions for routed or named demand (#6692)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "9b1405d58a2cd460d198f5142abdd2dc7960f4b2"
+      ],
+      "all_mainline_leads": [
+        "9b1405d58a2cd460d198f5142abdd2dc7960f4b2"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/compute_awake_set_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "6b6aa4d7486bfc55ee09ebf744086cb5064c053e",
+      "title": "fix(stop): hold the controller lock through bead-store shutdown (#6742)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "09db13c5ae60570558792bc540b5ff89028ae4a8"
+      ],
+      "all_mainline_leads": [
+        "09db13c5ae60570558792bc540b5ff89028ae4a8"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_stop_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "6c37cf7b2b4020c5e171d82e5895cb7755a792cb",
+      "title": "fix(beads): read bd 1.3.1 nested config keys; drop stale proxied-backup refusal text (#6814) (#6816)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "573c85464b01ceaa59fa4829a744fd8d1fb83821"
+      ],
+      "all_mainline_leads": [
+        "573c85464b01ceaa59fa4829a744fd8d1fb83821"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_doctor_proxied_backup_coverage_test.go",
+        "cmd/gc/gc_beads_bd_config_value_test.go",
+        "internal/beads/contract/files_bd_nested_config_test.go",
+        "internal/doctor/checks_dolt_backup_proxied_test.go",
+        "internal/doctor/checks_proxied_backup_coverage_test.go",
+        "internal/doctor/checks_proxied_external_backup_test.go",
+        "test/acceptance/doctor_proxied_backup_coverage_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_doctor_proxied_backup_coverage_test.go",
+        "cmd/gc/gc_beads_bd_config_value_test.go",
+        "examples/bd/dolt/health_test.go",
+        "internal/api/dashboardbff/samplers_test.go",
+        "internal/beads/contract/files_bd_nested_config_test.go",
+        "internal/beads/contract/files_test.go",
+        "internal/doctor/checks_dolt_backup_proxied_test.go",
+        "internal/doctor/checks_proxied_backup_coverage_test.go",
+        "internal/doctor/checks_proxied_external_backup_test.go",
+        "test/acceptance/doctor_proxied_backup_coverage_test.go",
+        "test/acceptance/helpers/BUILD.bazel",
+        "test/acceptance/helpers/beads_topology.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "704e244d7f817accc437491cc6fcaabc73cf007a",
+      "title": "fix(start): take the controller lock before starting the bead-store provider (#6789)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "6c2d4dca38828456aeb2a2a2743a55f6c3f709eb"
+      ],
+      "all_mainline_leads": [
+        "6c2d4dca38828456aeb2a2a2743a55f6c3f709eb"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_reload_test.go",
+        "cmd/gc/cmd_start_controller_lock_test.go",
+        "cmd/gc/cmd_stop_test.go",
+        "cmd/gc/controller_test.go",
+        "cmd/gc/order_dynamic_integration_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "74347981407df0913102ed01ba66f65b26fd368b",
+      "title": "ci: run codeql/complexity/container-scan/govulncheck/mac-regression on hotfix/** (backport #7055) (#7494)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "622a03815b41edf5238aa1123e389ed982a7fd50"
+      ],
+      "all_mainline_leads": [
+        "622a03815b41edf5238aa1123e389ed982a7fd50"
+      ],
+      "matching_test_paths": [
+        "scripts/workflow_pr_branch_filter_test.go"
+      ],
+      "research_test_paths": [
+        "scripts/workflow_pr_branch_filter_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "759b5446ab44e7fa8bcf56b301828e9db1bd12d0",
+      "title": "fix(nudge): close only the handle a nudge frame opened, never the storage routes' shared engine (#5980) (#6553)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "00fa3d60873c0b9e9f9ac737541587cd49562ed9"
+      ],
+      "all_mainline_leads": [
+        "00fa3d60873c0b9e9f9ac737541587cd49562ed9"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_nudge_test.go",
+        "cmd/gc/nudge_store_ownership_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "79e22e52cfb9e2e45c889fca94815cd9a8bab190",
+      "title": "fix(beads): batch the blocked-outcome blocker read in native Ready (was one storage read per candidate) (#6497) (#6590)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "edb2fbf2d292b7398cbe2c9313fcc569a7e9e434"
+      ],
+      "all_mainline_leads": [
+        "edb2fbf2d292b7398cbe2c9313fcc569a7e9e434"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [
+        "internal/beads/native_dolt_store_ready_outcome_test.go"
+      ],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "7f7fd9387a33c3e62f138dbcf7c83bb3ce1c5d67",
+      "title": "test(gc): poll the supervisor env snapshot without a fixed sleep",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_start_drift_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "84380ac62d861da6ca82dfe510ee3aae6e14603c",
+      "title": "docs(changelog): record v1.5.0 rc1 backported fixes (#6782)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "8680df623f457a7eeb277f3dd525dc5b9f89fbeb",
+      "title": "fix(supervisor): detect a supervisor running a different gc binary in init/start/status (#7046)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "4f518b62a965a10e7f7e17fd2cfc8c2de21417f2"
+      ],
+      "all_mainline_leads": [
+        "4f518b62a965a10e7f7e17fd2cfc8c2de21417f2"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_start_drift_test.go",
+        "cmd/gc/drift_client_test.go",
+        "cmd/gc/supervisor_binary_mismatch_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "9622a219e615c1d1249b78d25a19c3814fc5a0a8",
+      "title": "fix(tmux): recover a staged draft whose submit was swallowed by paste ingest (#6739) (#6767)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f740137a70bfd70629a12b5105e584bb8705c9fd"
+      ],
+      "all_mainline_leads": [
+        "f740137a70bfd70629a12b5105e584bb8705c9fd"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/tmux/nudge_staged_draft_integration_test.go",
+        "internal/runtime/tmux/nudge_submit_confirm_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "96dda3c231e5839580341ef17427d06dbf6d9031",
+      "title": "fix(beads): initialize verified-empty stores without force reinit (#6709)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "a4ea8ee883ce05e680210ef64bed45e716986356"
+      ],
+      "all_mainline_leads": [
+        "a4ea8ee883ce05e680210ef64bed45e716986356"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/gc_beads_bd_force_reinit_guard_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "9a3594029b848cb2f53dace6f17ae17ece5d9415",
+      "title": "fix(sling): refuse a reserved coordination-class id instead of minting a bead titled with it (#5975)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "7edf7b2aa3827c1aca84b565d457c3a78840403a"
+      ],
+      "all_mainline_leads": [
+        "7edf7b2aa3827c1aca84b565d457c3a78840403a"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/sling_reserved_class_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "9c1ac0b36c451eb66b2018e70980e80b5232b9d2",
+      "title": "fix(init): isolate gc init from a parent .beads workspace (#6701) (#6703)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "3596cd351f310a3deaab5d3b9488207456f1f256"
+      ],
+      "all_mainline_leads": [
+        "3596cd351f310a3deaab5d3b9488207456f1f256"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/beads_provider_script_scope_lifecycle_linux_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "9cb584ae00748a40d421956f1c0fe55424088ee5",
+      "title": "fix(pool): align claim and close actor identity (#6324) (#6591)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1d9bceca2a74879cd2316f88058d3e915f599246",
+        "c153c77b86546266fedea88ea0c07254c6efba4c"
+      ],
+      "all_mainline_leads": [
+        "1d9bceca2a74879cd2316f88058d3e915f599246",
+        "c153c77b86546266fedea88ea0c07254c6efba4c"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/hook_claim_legacy_restamp_test.go",
+        "cmd/gc/hook_claim_occupant_identity_test.go",
+        "internal/session/lifecycle_actor_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/hook_claim_legacy_restamp_test.go",
+        "cmd/gc/hook_claim_occupant_identity_test.go",
+        "cmd/gc/pool_slot_unaliased_test.go",
+        "cmd/gc/session_beads_test.go",
+        "cmd/gc/session_lifecycle_parallel_test.go",
+        "internal/beads/bdstore_transfer_if_current_test.go",
+        "internal/session/assignee_identities_test.go",
+        "internal/session/lifecycle_actor_test.go",
+        "test/integration/e2e_helpers_test.go",
+        "test/integration/e2e_multi_test.go",
+        "test/integration/e2e_pool_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "a0a414e847c23db5c4c4f4a907b03fbea892377d",
+      "title": "docs(extmsg): rewrite connected-clients guide for the shipped API (#6826)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "74b925486372fedac8f222dcd0571a0225f9c5b7"
+      ],
+      "all_mainline_leads": [
+        "74b925486372fedac8f222dcd0571a0225f9c5b7"
+      ],
+      "matching_test_paths": [
+        "test/docsync/connected_clients_test.go"
+      ],
+      "research_test_paths": [
+        "test/docsync/connected_clients_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "a108b7914faf176f88210faadcddf6150590fcfb",
+      "title": "fix(hook): fail closed when a work-store adoption re-stamp fails (post-merge #6324) (#6597) (#6609)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1d9bceca2a74879cd2316f88058d3e915f599246",
+        "c153c77b86546266fedea88ea0c07254c6efba4c"
+      ],
+      "all_mainline_leads": [
+        "1d9bceca2a74879cd2316f88058d3e915f599246",
+        "c153c77b86546266fedea88ea0c07254c6efba4c"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/hook_claim_legacy_restamp_test.go",
+        "cmd/gc/session_model_phase0_runtime_env_spec_test.go",
+        "internal/session/lifecycle_actor_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/claim_class_route_test.go",
+        "cmd/gc/hook_claim_legacy_restamp_test.go",
+        "cmd/gc/session_model_phase0_runtime_env_spec_test.go",
+        "internal/session/lifecycle_actor_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "ab70382f26a302a608a61cbd63806f59a55834eb",
+      "title": "feat(doctor): offer to rebind the Gas City pack import as gc (#6683) (#6685)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "da70e46bfb1605d702def022e70d8cac7108d2a2"
+      ],
+      "all_mainline_leads": [
+        "da70e46bfb1605d702def022e70d8cac7108d2a2"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/gascity_pack_binding_doctor_check_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/gascity_pack_binding_doctor_check_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "b1a47ea91a3c69a117cc751d4a422f8ff98b996b",
+      "title": "docs(tutorial): match 01 sample city.toml to gc init output (#7045)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f44152a7934dfe6b3312a72685e9fc7598478547"
+      ],
+      "all_mainline_leads": [
+        "f44152a7934dfe6b3312a72685e9fc7598478547"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "b3923380a308de0cfb95442649fae6fa4b856992",
+      "title": "test: renew approved acp and hybrid runtime waivers for gc 1.5.1 (#7051)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "00aae9eaf15ad10da5c6110c5098be053c7f4b2f"
+      ],
+      "all_mainline_leads": [
+        "00aae9eaf15ad10da5c6110c5098be053c7f4b2f"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "b9b221c294469dd342de07516f3c91f9cda1361d",
+      "title": "fix(gc): report a fenced infrastructure root once per process",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/dolt_scope_watchdog_sweep_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "be6a0bc8a0190f284677c4e80ae37a551fe84ab5",
+      "title": "test(acceptance): make the idle-bead probe wait for its own order wisp (#6612) (#6635)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "6f770bf87f92df771ffa2aa9e7a8eb369d0b4df8"
+      ],
+      "all_mainline_leads": [
+        "6f770bf87f92df771ffa2aa9e7a8eb369d0b4df8"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "test/acceptance/tier_b/idle_bead_stability_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "c19d29ba6eb7d0bd1ea78494a78b6ccf43ae77a2",
+      "title": "Fix managed provider hook gc lookup (#6579)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "392bd913436a1a31d3d1fd101524aa7c77aa7b68"
+      ],
+      "all_mainline_leads": [
+        "392bd913436a1a31d3d1fd101524aa7c77aa7b68"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/doctor_codex_hooks_test.go",
+        "internal/hooks/overlay_provider_hook_path_shape_test.go",
+        "test/packlint/managed_prompt_hook_timeout_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/doctor_codex_hooks_test.go",
+        "internal/hooks/hooks_test.go",
+        "internal/hooks/overlay_provider_hook_path_shape_test.go",
+        "test/packlint/managed_prompt_hook_timeout_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "c49b45594a0c92cf6eab7c1c59bff86e3e18b8fd",
+      "title": "fix(beads): register required custom types on upgraded stores without narrowing them (#6557) (#6588)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "6be5dbf0eb83cc26f71c8bf0a5d6a36ca98ed708"
+      ],
+      "all_mainline_leads": [
+        "6be5dbf0eb83cc26f71c8bf0a5d6a36ca98ed708"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/beads_provider_custom_types_env_test.go",
+        "cmd/gc/gc_beads_bd_config_commit_test.go",
+        "internal/beads/native_dolt_store_test.go",
+        "internal/doctor/checks_custom_types_bd_pin_test.go",
+        "internal/doctor/checks_custom_types_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "c4ce6e6b217203c238e0ebafdf4d9ad91cb49751",
+      "title": "fix(backstop): bind the stalled latch to its incarnation and name every hold (#5701)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "408b96ec506983003723b79f53fae805938e4260"
+      ],
+      "all_mainline_leads": [
+        "408b96ec506983003723b79f53fae805938e4260"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/execution_backstop_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "c4da6fd75ecd7b9119009d8ba29977877dad4ce9",
+      "title": "fix(dolt): never flatten adopted or shared Dolt history in the compactor (#6554) (#6585)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "91876e84a3f552f9ee2dafb3ca9e217b64bc8761"
+      ],
+      "all_mainline_leads": [
+        "91876e84a3f552f9ee2dafb3ca9e217b64bc8761"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "examples/bd/dolt/compact_backup_remotes_test.go",
+        "examples/bd/dolt/compact_history_protection_real_dolt_test.go",
+        "examples/bd/dolt/compact_history_protection_test.go",
+        "examples/bd/dolt/compact_no_sync_test.go",
+        "examples/bd/dolt/compact_notify_cadence_test.go",
+        "examples/bd/dolt/compact_real_dolt_test.go",
+        "examples/bd/dolt/dog_exec_scripts_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "ce85bea5288e0d4d32dd30014a500792f9acd61a",
+      "title": "fix(tmux): copy-on-write StateCache eviction to stop fatal map race (#6735) (#6761)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "79794578fa45b216fa9b1a35f104affdd37dda06"
+      ],
+      "all_mainline_leads": [
+        "79794578fa45b216fa9b1a35f104affdd37dda06"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/runtime/tmux/state_cache_test.go",
+        "scripts/runtime_tmux_manifest_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "d148b58e651dbe2df5286ee0d938edd615e56817",
+      "title": "docs(changelog): record v1.5.0 release blockers (#6603)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "d1680a699b855866f5181d513ae2e9d9d5ab5cfb",
+      "title": "fix(mcp): skip agents on non-MCP harnesses instead of failing city start (#6661)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "3e067abe384ba8d9a475c8641e24bad4f65ba40c"
+      ],
+      "all_mainline_leads": [
+        "3e067abe384ba8d9a475c8641e24bad4f65ba40c"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/mcp_supervisor_test.go",
+        "cmd/gc/mcp_unsupported_harness_test.go",
+        "cmd/gc/template_resolve_mcp_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "d75ceb271180bca21c5b1736806bf9fb703d70b8",
+      "title": "fix(beads): stop large graph cooks failing with SQLITE_BUSY_SNAPSHOT (517) (#6827)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "c6a92d4373d2c18e760318c42287904cec902909",
+        "d7c0007087c512c4c6583145a66bd27cf4c93fb5"
+      ],
+      "all_mainline_leads": [
+        "c6a92d4373d2c18e760318c42287904cec902909",
+        "d7c0007087c512c4c6583145a66bd27cf4c93fb5"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "internal/beads/sqlite_store_graph_cook_contention_test.go",
+        "internal/beads/sqlite_store_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "d810063ad070b6a48ecc7048739b58982563a85b",
+      "title": "fix(supervisor): start the installed launchd job instead of forking on macOS (#7048)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "d61b25100ad44850c92e84ae41338b808632565f"
+      ],
+      "all_mainline_leads": [
+        "d61b25100ad44850c92e84ae41338b808632565f"
+      ],
+      "matching_test_paths": [
+        "cmd/gc/cmd_supervisor_launchd_start_test.go"
+      ],
+      "research_test_paths": [
+        "cmd/gc/cmd_supervisor_fork_env_test.go",
+        "cmd/gc/cmd_supervisor_launchd_start_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_EXACT_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "dd5b3c54744b494c905289de8e7c8c65f0477c8c",
+      "title": "fix(sessions): never kill a live worker on an uncorroborated orphan verdict (#6649) (#6662)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "da84dbfedca3134936775cbd8a9f40733286b384"
+      ],
+      "all_mainline_leads": [
+        "da84dbfedca3134936775cbd8a9f40733286b384"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/dolt_scope_watchdog_sweep_test.go",
+        "cmd/gc/session_beads_test.go",
+        "internal/beads/bdstore_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "eaa88d34791d765a9b4c7c90441d6233d28fbcfa",
+      "title": "fix(convergence): stop reclassifying genuine gate verdicts as blind reads (post-merge #6341) (#6527) (#6647)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "f50ce58ca5b6cb4d9dc9ad993b621ae72dcd6628",
+        "c41c5cfa073939bc4ccfa5169b86124f588d6d88"
+      ],
+      "all_mainline_leads": [
+        "f50ce58ca5b6cb4d9dc9ad993b621ae72dcd6628",
+        "c41c5cfa073939bc4ccfa5169b86124f588d6d88"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/doctor_gate_sandbox_test.go",
+        "internal/convergence/gate_infra_test.go",
+        "internal/dispatch/ralph_check_infra_blind_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "f662323023a62ef522bfa2c5a36477d6076e8fd5",
+      "title": "Fix proxied Dolt readiness checks in integration tests (#6569) (#6608)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "51eb05c8946697103665c53dc96649277e3bab69"
+      ],
+      "all_mainline_leads": [
+        "51eb05c8946697103665c53dc96649277e3bab69"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "test/integration/helpers_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "fcbd03903f12f5c230ed70568e19ce6802e21e64",
+      "title": "fix(gc): purge closed session beads from the sqlite infra ledger (#6689) (#6698)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "93a24f0354333480d81372ea0076b277a4a3b3f7"
+      ],
+      "all_mainline_leads": [
+        "93a24f0354333480d81372ea0076b277a4a3b3f7"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/city_runtime_test.go",
+        "cmd/gc/infra_class_migrate_test.go",
+        "cmd/gc/wisp_gc_batch_test.go",
+        "cmd/gc/wisp_gc_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "LOWER_REVIEW",
+      "stable_commit": "fd973a5cfc4e9d62a34a415ad1a2a24657b0d2f9",
+      "title": "fix(bd): probe residence for unserved by-id reads so a relocated bead is never answered from the retained copy (#7066)",
+      "patch_identity": "PATCH_EQUIVALENT",
+      "mainline_leads_in_ancestry": [
+        "1beedddd77a3116f103bfdb63a944120431194a7"
+      ],
+      "all_mainline_leads": [
+        "1beedddd77a3116f103bfdb63a944120431194a7"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [
+        "cmd/gc/cmd_bd_by_id_test.go"
+      ],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_WITH_TEST",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "039e89f95ea31cc1de8eb4a3f7805def1e18f03f",
+      "title": "Merge pull request #8239 from gastownhall/rel151/bd132-final-pin",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "212e4c024098bd8bebc0ac44ac8e5473ed28d318",
+      "title": "Merge pull request #7092 from gastownhall/ci/hotfix-1.5.1-rbe-west",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "2aeb4c56c87dc4265d693a38820381c6eb967537",
+      "title": "Merge pull request #7067 from gastownhall/rel15/sup151-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "37a099cc10f0efdaa2e2253e367a0b35a56d8cf0",
+      "title": "Merge pull request #7068 from gastownhall/rel15/waivers151-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "58942ca375ccf6ea4bff807b899b40e33ccb6145",
+      "title": "Merge pull request #7075 from gastownhall/rel15/split151-c-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "58df3761a5fd8a6252b95517132dc1f1759cb8e8",
+      "title": "Merge #7063: hotfix/1.5.1 cherry-pick main fixes, group A",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "6838b1c146c713edaae85b93b131ed9f347bd4c6",
+      "title": "Merge pull request #7073 from gastownhall/rel15/mainci151-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "6d74c5f1038b4ec1991fdc7e47a6de1c6a43d1c3",
+      "title": "Merge pull request #7122 from gastownhall/rel15/bd132gc-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "8c93714c9050e306c97c6eaa7915a92da73dfb53",
+      "title": "Merge pull request #7086 from gastownhall/rel15/pins151-pins-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "96f6a55dd177b7454a2f3d7920f171a0a27b5053",
+      "title": "Merge hotfix/1.5.1 (group A, #7063) into group B",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "973a62fec2fe909f475fa540f44051b4bd4c0a42",
+      "title": "Merge pull request #7112 from gastownhall/rel15/split151-backport-1",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "9adecd1f3d9e2c35688a92d47fef3efc7289ffe9",
+      "title": "Merge #7065: hotfix/1.5.1 cherry-pick #7022 events rotation loss fix (group C)",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [
+        "aa66f2b601a8314b635894d8aa2779e43c141db3"
+      ],
+      "all_mainline_leads": [
+        "aa66f2b601a8314b635894d8aa2779e43c141db3"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "9d970f7cc8472b1e5fdca0391a15ffb887af01b4",
+      "title": "Merge pull request #8238 from gastownhall/rel151/repin-core",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "a25ce2874287fab415e5ae07d0554b0042c4308e",
+      "title": "Merge pull request #6559 from gastownhall/rel15/doltkill-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "a43e09a57d0d751ce4a59fcbe8645da722c17139",
+      "title": "Merge pull request #7139 from gastownhall/rel15/split151-backport-2",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "d02a306057053cc52b3730664fc0e1b4abd51869",
+      "title": "Merge hotfix/1.5.1 (groups A #7063 and B #7064) into group C",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "d13195c8caa55bc46ec3a8c0b5d6236b0480e1a3",
+      "title": "Merge pull request #8237 from gastownhall/rel151/bd132rc3-pin",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "d5f22b8dec3cbe701bc45a7fac8ede796b46a2d5",
+      "title": "Merge pull request #7091 from gastownhall/rel15/pins151-import-version-backport",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "e847db742bbcc22c4f61773dc1f7f59134b51d21",
+      "title": "Merge #7064: hotfix/1.5.1 cherry-pick main fixes, group B (#6802 chain)",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [
+        "5f559b68cd202a81697865ace46ef397896ab404"
+      ],
+      "all_mainline_leads": [
+        "5f559b68cd202a81697865ace46ef397896ab404"
+      ],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    },
+    {
+      "priority": "MANUAL_MERGE",
+      "stable_commit": "f41e5e05be06cc7330f0e2bc3e7160148016674a",
+      "title": "Merge pull request #8046 from gastownhall/rel15/csells-bp151",
+      "patch_identity": "MERGE_NOT_PATCH_CLASSIFIED",
+      "mainline_leads_in_ancestry": [],
+      "all_mainline_leads": [],
+      "matching_test_paths": [],
+      "research_test_paths": [],
+      "only_stable_paths": [],
+      "evidence_class": "SOURCE_LEAD_NO_TEST_MATCH",
+      "semantic_disposition": "NOT_REVIEWED"
+    }
+  ]
+}

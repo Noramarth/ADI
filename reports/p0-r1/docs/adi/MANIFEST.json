@@ -1,0 +1,39 @@
+{
+  "format": "ADI-development-docs",
+  "version": "1.0-P0-R1-review",
+  "status": "P0_R1_CANDIDATE_NOT_ADOPTED",
+  "candidate_of": "ADI-MASTER-v1.0",
+  "items": [
+    {
+      "file": "ADI_Implementation_DAG_v1.0.json",
+      "bytes": 15670,
+      "sha256": "f53610b7ab09e10f312d1dd8cfff3b3f0434a322f10cc176f7795f71faf4041e"
+    },
+    {
+      "file": "ADI_Master_Architecture_Execution_Spec_v1.0.md",
+      "bytes": 84182,
+      "sha256": "0db58a46e9e72ff524eb1bf77e8cca7794a5e6a2cf2a434f73db1ad3c05df93c"
+    },
+    {
+      "file": "ADI_T014_GUI_Live_Prompt_Spec_v0.2.md",
+      "bytes": 24898,
+      "sha256": "6a05dba385de26ee3a076ee463e348f94f28527e103297be9a24983682d2d7a5"
+    },
+    {
+      "file": "ADI_T015_Project_Onboarding_Import_Adoption_Spec_v0.1.md",
+      "bytes": 21627,
+      "sha256": "7821f92980b7a941bca5fcf0e0d621515e19397f478fba0023ff5567e3d663c9"
+    },
+    {
+      "file": "ADI_Traceability_v1.0.csv",
+      "bytes": 23302,
+      "sha256": "f08fb8efff6d09aeb942bd96b4d8e9678f357446ce35bfaceadc4b84c4e7056f"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3598,
+      "sha256": "a5b01c92cecae2e3ddf0ffa40a0073b230d18f70ebb0b8ab4462b7187844df3a"
+    }
+  ],
+  "note": "Review-only remediation; docs are not release-authorized; T015 details remain proposed."
+}
